@@ -1,0 +1,1161 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX tern: <https://w3id.org/tern/ontologies/tern/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<http://linked.data.gov.au/def/tern-cv/2fd44aca-168f-4177-b393-0688ce38102c>
+    a skos:Collection ;
+    dcterms:created "2020-05-06T07:36:16.549000+00:00"^^xsd:dateTime ;
+    dcterms:description "Collection of methods to conduct surveys." ;
+    dcterms:modified "2026-07-02T00:30:50"^^xsd:dateTime ;
+    skos:member
+        <http://linked.data.gov.au/def/tern-cv/2111ff4b-a75e-4079-8e0f-97d6e197d915> ,
+        <http://linked.data.gov.au/def/tern-cv/2c31bfc2-a557-4926-ac51-cd0e27214d7b> ,
+        <http://linked.data.gov.au/def/tern-cv/4c489862-0348-4ed8-afae-ed5bb296b034> ,
+        <http://linked.data.gov.au/def/tern-cv/7ca60204-4134-4102-b382-41fb239d9911> ,
+        <http://linked.data.gov.au/def/tern-cv/8aa34050-362d-408f-b9d0-5bb3a4c48ba0> ,
+        <http://linked.data.gov.au/def/tern-cv/b8059e54-e8d3-44cc-8d17-a84606f1d68b> ,
+        <http://linked.data.gov.au/def/tern-cv/c1848d20-c59d-4979-b4e9-5d0f87434ed3> ,
+        <http://linked.data.gov.au/def/tern-cv/cb6eb060-ed98-439b-ab97-266486c5243d> ,
+        <http://linked.data.gov.au/def/tern-cv/f1d408dd-f13d-41a4-b9e8-9be9ecb72c3d> ;
+    skos:prefLabel "Methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/08ce2308-bfc5-4f53-bd79-1dd36cca7291>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2020-06-23T06:37:50.425000+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Hutchinson, M.F. and Xu, T. 2010. ANUCLIM Version 6.1 User Guide. Fenner School of Environment and Society, Australian National University, Canberra. Available for free download at https://fennerschool.anu.edu.au/files/anuclim61.pdf"@en ;
+    skos:definition "Average monthly total precipitation for the Australian continent between 1976-2005."@en ;
+    skos:prefLabel "ANUCLIM derived rainfall data"@en ;
+    schema:citation "Hutchinson, M.F. and Xu, T. 2010. ANUCLIM Version 6.1 User Guide. Fenner School of Environment and Society, Australian National University, Canberra. Available for free download at https://fennerschool.anu.edu.au/files/anuclim61.pdf"@en ;
+    tern:equipment "ANUCLIM Version 6.1 software package." ;
+    tern:instructions "Modelled by fitting a trivariate thin plate smoothing spline function of longitude, latitude and vertically exaggerated elevation to the square roots of observed and estimated monthly 1976-2005 rainfall means from 11,697 Bureau of Meteorology stations. Missing monthly precipitation values were estimated by regression with the long term station that provided estimates of the 1976-2005 monthly means with with the least standard error. This was applied to each station with at least 10 years of record between 1931 and 2012. Automated quality controls were applied to the regression process to remove poor quality data. Thus, an average of 66 values per month were removed, giving an average of 11631 data points for each month. These were commonly associated with stations with an old or short period of record, or with an imprecise location. Station elevations were 0.05 degree local averages of grid values from the GEODATA 9 second DEM version 3 as provided by eMAST_ANUClimate_fx_el05_v1m0. The mean absolute error of individual cross validation residuals provided by the spline analysis at 3518 stations with near complete records, of at least 28 years, is 3.9 mm (6.6% of the mean). A comprehensive assessment of the analysis and the factors contributing to the quality of the final interpolated monthly mean precipitation grids is in preparation." ;
+    tern:purpose "To compute the average monthly total precipitation for Australia using the ANUclimate software package." ;
+    tern:scope "For the Australian continent between 1976-2005." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/0b6a90b0-be5c-41e1-aa34-0bc36fe4415a>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "This method describes the detailed procedures used to collect vegetation data from permanent monitoring plots across the Three Parks Savanna Fire-effects Plot Network in Kakadu, Litchfield and Nitmiluk National Parks. The surveys assess vegetation composition, diversity and structure across different vegetation strata to support long-term monitoring of vegetation change and the effects of fire regimes." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Russell-Smith, J., Gillespie, G., & Jacklyn, P. (2017). Three Parks Savanna Fire-effects Plot Network: Plot-based Vegetation Sampling Data, Northern Territory, Australia, 1994-2016 [Data set]. ANU Data Commons. https://doi.org/10.25911/5c3d75bbca1c0" ;
+    skos:altLabel "vegetation sampling methods in Three Parks Savanna"@en ;
+    skos:prefLabel "Three Parks Savanna vegetation sampling methods"@en ;
+    schema:citation "Russell-Smith, J., Gillespie, G., & Jacklyn, P. (2017). Three Parks Savanna Fire-effects Plot Network: Plot-based Vegetation Sampling Data, Northern Territory, Australia, 1994-2016 [Data set]. ANU Data Commons. https://doi.org/10.25911/5c3d75bbca1c0" ;
+    tern:equipment "Diameter tape, Calipers, 50 m tape measure, Sunto Optical height meter" ;
+    tern:instructions """<h1><strong>Three Parks Savanna Fire-Effects Network</strong></h1>
+<p>The Three Parks Savanna Fire-Effects Network was established in 1994 with the primary aim of training management staff and assisting with the development of adaptive approaches to conservation-based fire management in regional savanna systems.</p>
+<h2><strong>Experiment and site details</strong></h2>
+<p>Vegetation sampling was conducted in 220 plots located across the Three Parks Savanna Fire-effects Plot Network, of which 133 are in Kakadu National Park, 41 in Litchfield National Park and 46 in Nitmiluk National Park. The plots were established in 1995 at the end of the wet season period to facilitate flora identification before herbaceous plants senesce. There have been up to 5 different time sets of data collected but not every site has been revisited each time. Fire recording by photo and ground observation is undertaken at the end of every fire season early, late and wet season. Note: plot 95 in Kakadu National Park was lost after the first visit.</p>
+<p>A quantitative assessment was conducted of all vegetation species in three major strata within individual 800 square meter plots (figure 1). Plots are positioned to investigate environmental changes in areas of interest by land managers and may reveal environmental dynamics. Plots are located in a variety of landform and vegetation type / habitats and conditions, and may be in vicinity of intensively managed sites such as camp grounds and other tourist attractions. Areas also include ecotones and patches of fire-sensitive vegetation such as stands of Callitris and sandstone heaths. The full program assesses fire regimes and their impacts on plant and vertebrate biodiversity components. The program consists of two complementary elements – mapping of fire histories based upon interpretation of satellite imagery, and assessment of vegetation and faunal components at a large series of permanent monitoring plots located across respective parks. Monitoring plot establishment and resampling exercises are conducted either at the end of the wet season period to facilitate flora identification (i.e. before herbaceous plants wither, or the vegetation is burnt), or late dry season due to access logistical restrictions, for example floodplain sites. Sampling is designed to assess all levels of habitat strata including non-woody and woody species diversity.</p>
+<figure><img src="https://w3id.org/tern/static/Three Parks Savanna Fire-Effects Plot Network/latest/Three Parks Savanna vegetation sampling/plot_layout_three_parks.png" alt="ant sampling"/>
+<figcaption>Figure 1. Permanant plot design</figcaption>
+</figure>
+<p> </p>
+<h3><strong>Plot layout</strong></h3>
+<p>Within each individual plot (40 m x 20 m), the GPS location of the plot is permanently marked by a central metal star picket. Plots that were relocated by helicopter have a round large white lid on top to assist sighting the plot from air.  A permanent photo picket with number plate is placed 10 metres inside the plot parallel with the plot sides.  The corners and inner transects are marked by metal droppers.  Within each plot, an inner subplot (40 m x 10 m) was delineated with measuring tapes. Two 50 metre tapes were laid out 5 metres either side of the central photo picket, parallel to the longer central axis, starting at zero on the left-hand side heading to the back of the plot, again at zero on the right-hand side heading to the top of the plot. Note: some plots are not strictly 40 metres long due to plot landscape constraints. </p>
+<h2><strong>Vegetation sampling</strong></h2>
+<h3><strong>Ground stratum</strong></h3>
+<p>40 quadrats (1m x 1m) were systematically located along every second metre of the inner transects. The quadrat transects are always on the side of a measuring tape and orientated towards the centre of the plot.  Within each quadrat, total percentage foliage cover of non-woody species (%), total litter cover (%), total rock cover (%) and the percent cover of each grass or herb species present were recorded.  A tree Canopy Closure Index (CCI) for each quadrat was assessed and classified into one of three cover classes (0 = no canopy, 1 = &lt; 50% canopy, 2 = &gt; 50% canopy). Note: most plots have 40 quadrats on either side of the plot, however there is some variation due to rocks &amp; other limitations.</p>
+<h3><strong>Shrub stratum</strong></h3>
+<p>All woody shrub individuals (Diameter at Breast Height (DBH) less than 5cm) were counted in 3 height classes (&lt; 50 cm; 50 cm - 2 m; &gt; 2).  Counts of individuals by species height &lt; 50 cm class were undertaken along 1 m wide transects that define the ground stratum quadrats for the length of the plot. For consistency, shrubs in the &lt; 50 cm height class were only recorded along the entire 1 m transects defining the ground stratum quadrats. Counts of individuals of each species height 50cm-2m and &gt;2m were undertaken in the internal area of the plot equivalent to 40 x 10 m.</p>
+<h3><strong>Tree stratum</strong></h3>
+<p>All stems of woody species (DBH &gt; 5cm) occurring within the whole plot were labelled with numbered metal tags and identified to species. The canopy height (m) was estimated with a clinometer (Sunto Optical height meter).  The diameter at breast height was recorded for each tree/stem ≥ 5 cm DBH using a diameter tape or calipers.  Scarring on trees from fires was recorded on an increasing severity scale of 0 to 5:  0 = no scarring, 1 = charcoal on surface of bark only, 2 = scarring damage to cambium, 3 = scarring on trunk over large area, 4 = severe scarring on trunk over large area likely to result in death and 5 = dead. Fire scars were recorded only once per tree.</p>
+<h3><strong>Species diversity</strong></h3>
+<p>Within each plot, percent relative species abundance (the number of individuals of the species divided by the total number of individuals, calculated for each plot and each visit) and percent Relative species richness (the number of distinct species per plot in each visit divided by the total number of distinct species found in each site) were also calculated.</p>
+<h3><strong>Above-ground woody biomass calculations</strong></h3>
+<p>Stem and plot-level above-ground woody biomass was calculated using allometric regressions published in: Williams et al. 2005 (<a href="https://www.publish.csiro.au/bt/BT04149">https://www.publish.csiro.au/bt/BT04149</a>). </p>"""^^rdf:HTML ;
+    tern:purpose "Deliver research infrastructure to inform how to effectively manage imposed fire regimes in tropical savanna landscapes" ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/0d89056b-c575-412a-ae34-a7a6b620426e>
+    a
+        skos:Concept ,
+        tern:Method ;
+    rdfs:label "Digital Cover Photography" ;
+    dcterms:created "2020-09-09T18:08:23+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source """Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21 pp28-30. TERN Australian SuperSite Network. Cairns, Australia. 
+http://dx.doi.org/10.4227/05/56134C1310F16, adapted from Nicolas Boulain and Derek Eamus, University of Technology, Sydney""" ;
+    skos:definition "core 1 ha - one hectare plot" ;
+    skos:prefLabel "Digital Cover Photography" ;
+    schema:citation """Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21 pp28-30. TERN Australian SuperSite Network. Cairns, Australia. 
+http://dx.doi.org/10.4227/05/56134C1310F16, adapted from Nicolas Boulain and Derek Eamus, University of Technology, Sydney""" ;
+    tern:equipment """<ul>
+<li>100 m tape measures (ideally x 3)</li>
+<li>Camera</li>
+<li>Tripod or monopod</li>
+<li>GPS – preferably differential, or GPS accessory interfaced camera.</li>
+<li>Vertical camera mount</li>
+<li>2 axis bubble levels</li>
+<li>Field sheet</li>
+<li>Compass</li>
+</ul>
+"""^^rdf:HTML ;
+    tern:instructions """<ol start="1">
+<ol>
+<li><strong><em> Lay out plot</em></strong> <br/> <br/>
+<p>This protocol is designed for data to be collected in conjunction with fixed marked 100 m transects in the core 1 ha.</p>
+</li>
+<li><strong><em> Take a GPS reading at the beginning and end of each transect.</em></strong> <br/> <br/>
+<p>It is best to use survey-grade differentially corrected GPS if possible. The horizontal error from a handheld GPS can be in the range of 2 m to 10 m and can cause problems when validating high spatial resolution products, such as airborne LiDAR.</p>
+</li>
+<li>
+<p><strong><em>Record site details on field sheet</em></strong></p>
+<p>Record the following details on the field sheet:</p>
+<ul>
+<li>
+<p>Plot name/Transect number (starting from SW corner)</p>
+</li>
+<li>
+<p>Field operator names/initialsDate</p>
+</li>
+<li>
+<p>Start time</p>
+</li>
+<li>
+<p>Camera and lens details</p>
+</li>
+<li>
+<p>Height photos taken at</p>
+</li>
+<li>
+<p>Orientation of camera to north</p>
+</li>
+<li>
+<p>Photo format <strong>(raw)</strong></p>
+</li>
+</ul>
+<p> </p>
+</li>
+<li><strong><em> Take photos </em></strong> <br/> </li>
+</ol>
+<p style="padding-left: 30px;"><strong>Ensure photos are stored in the raw format.</strong> Take photos at 10 m intervals along each transect.<strong> Make sure all required photo details (photo numbers, height and time) are recorded on the field sheet in the appropriate location. </strong></p>
+<p style="padding-left: 30px;">Ensure that the camera date and time are set correctly so that image EXCIF data is correct and that the following settings are used for the photographs:</p>
+<ul style="list-style-type: circle;">
+<li>
+<p><strong>Exposure </strong>‐ Exposure set at ‐1 (1 f-­‐stop below automatic exposure and at automatic exposure). </p>
+</li>
+<li>
+<p><strong>Format </strong>‐ Set the camera to take the photos in <strong>raw format.</strong></p>
+</li>
+<li>
+<p><strong>Image Resolution‐ </strong>ensure the total number of pixels in the image is as high as possible (e.g. 12 MP). Take photos in raw format as this will default to the cameras maximum resolution.</p>
+</li>
+<li>
+<p><strong>Level camera </strong>‐ Make sure that the camera is reasonably level. Ideally the camera should be within 10 degrees of horizontal. Slope doesn't matter for DCP because of the narrow FOV lens. The camera doesn't 'see' very far uphill or downhill. Don’t work on steep slopes (&gt; 15<sup>o</sup>). If available, use a tripod with a bubble to level the camera. If the terrain is lumpy use a monopod.</p>
+</li>
+<li>
+<p><strong>Alignment </strong>‐ Align the camera so that magnetic north is aligned with the top of the photograph.</p>
+</li>
+<li>
+<p><strong>Camera height </strong>‐ Images should be taken at a standard reference height that is appropriate for the site. Typically this is at breast height (1.3 m above the height of the ground surface). However, if there is an understory at this height, it is good to have photos above the understory and below it (e.g. at 1.4 m -­‐ if 1.3 m is the height of the understory, and 0.5 m). Also, if branches extend to the ground (like at a jack pine sites), then it is good to take the photo from as close to the ground as possible to capture most of the leaf area. </p>
+</li>
+</ul>
+</ol>"""^^rdf:HTML ;
+    tern:purpose "To collect digital cover photography as an indirect measure of vegetation cover metrics such as Plant and Leaf Area Index (PAI and LAI), foliage projective cover or crown cover." ;
+    tern:scope "DCP is recommended for medium stature single or dual strata vegetation and for mulga environments. Photographs are taken along nine 100 m transects (10 m spacing) at 10 m intervals in the core 1 ha, totaling 81 positions." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/0f7b2bf3-9529-4b2b-b9d5-3d7c06863389>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "All vegetation species at a site are surveyed and identified to species level to record floristic composition, with voucher specimens collected at select sites to verify taxonomic identifications." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Dugan, L. E., Wojciechowski, M. F. and Landrum, L. R. (2007). A large scale plant survey: efficient vouchering with identification through morphology and DNA analysis. Taxon 56(4), 1238–1244. https://doi.org/10.2307/25065915" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "White, A., Sparrow, B., Leith, E. and Foulkes, J. (2012) AusPlots Rangelands Survey Protocols Manual, Version 1.2.9. The University of Adelaide Press. ISBN 978-1-922064-38-7." ;
+    skos:altLabel "Veg species list"@en ;
+    skos:definition "All vegetation species at a site are surveyed and identified to species level to record floristic composition, with voucher specimens collected at select sites to verify taxonomic identifications." ;
+    skos:prefLabel "Vegetation species list"@en ;
+    schema:citation
+        "Dugan, L. E., Wojciechowski, M. F. and Landrum, L. R. (2007). A large scale plant survey: efficient vouchering with identification through morphology and DNA analysis. Taxon 56(4), 1238–1244. https://doi.org/10.2307/25065915" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "White, A., Sparrow, B., Leith, E. and Foulkes, J. (2012) AusPlots Rangelands Survey Protocols Manual, Version 1.2.9. The University of Adelaide Press. ISBN 978-1-922064-38-7." ;
+    tern:instructions "<p><strong>Vegetation species survey</strong></p><p>Within each site, all vegetative species were surveyed and identified to species. In three sites (Warra Tall Eucalypt, Cumberland Plain and Calperum Mallee), voucher specimens were collected for some species and are stored in herbariums for future reference, following vouchering guidelines in the AusPlots Rangelands Survey Protocols Manual (White et al. 2012) and the method described by Dugan et al. (2007) for morphological and DNA analysis.</p>"^^rdf:HTML ;
+    tern:purpose "To establish the floristic composition of a site to support understanding of species' roles in ecosystem function and to identify species-rich areas, which can help prioritise conservation efforts, particularly refugia in arid zone ecosystems. Tracking species richness over time provides an indicator of environmental pressure: a decline in richness at a plot, or across comparable plots, can signal degradation and inform conservation measures or broader understanding of ecosystem processes. Identification to species level, with vouchering at select sites for verification, ensures records are reliable and comparable across sites and over time." ;
+    tern:scope "A complete inventory of vegetation species is required to determine species richness and community composition in a specific area." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/16f25771-0b84-494f-8cf9-8ecf6f41fc96>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "Methods used to survey bird occurrence and/or abundance to provide a description of the bird community in the survey sites" ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "BirdLife Australia. n.d.'How-to' Guides.' Birdata. https://birdata.birdlife.org.au/how-to-guides." ,
+        "Department of Climate Change, Energy, the Environment and Water (DCCEEW). 2010. Survey Guidelines for Australia's Threatened Birds: Guidelines for Detecting Birds Listed as Threatened under the EPBC Act. Canberra: Australian Government. https://www.dcceew.gov.au/sites/default/files/documents/survey-guidelines-birds-april-2017.pdf." ,
+        "Warra LTER. n.d. 'Welcome' Warra Long-term Ecological Research Site.https://warra.com/" ;
+    skos:altLabel "Bird occurrence surveys"@en ;
+    skos:definition "Methods used to survey bird occurrence and/or abundance to provide a description of the bird community in the survey sites" ;
+    skos:prefLabel "Bird surveys"@en ;
+    tern:instructions """<figure>
+<p><strong>Bird survey data methods</strong></p>
+<p>Bird surveys were conducted in 14 TERN operated sites. </p>
+<p><strong>Birdlife survey technique</strong></p>
+<p>Seven sites (Alice Mulga, Calperum Mallee, Whroo Dry Eucalypt, Wombat Stringybark Eucalypt, Robson Creek, Great Western woodlands and Boyagin Wandoo Woodland) performed the surveys in accordance to the <a href="https://birdata.birdlife.org.au/wp-content/uploads/2015/04/Survey-Techniques-Guide.pdf">Birdlife Survey Technique</a>.  This technique involves searching for birds in a two-hectare area for 20 minutes. The recommended shape for the two hectares is 100 m x 200 metres. You can use other shapes, such as a circle with a radius of 80 metres, or a strip 400 m long x 50 m wide (Figure 1.). All birds seen, heard and flying overhead were recorded within the two-hectare area.</p>
+<p><img src="https://w3id.org/tern/static/birdlife-survey-manual/latest/bird-survey-techniques/birdlife_2ha_20min_search.png" alt="ant sampling"/></p>
+</figure>
+<figure>
+<figcaption>Figure 1. 2-hectare search plot examples</figcaption>
+<figcaption>
+<figcaption>
+<p> </p>
+<p><strong>Individual survey techniques</strong></p>
+<p>For the remaining sites, bird surveys were conducted using site specific methods, which are outlined below:</p>
+<p><strong>Litchfield Savanna site</strong>: Bird surveys at the Litchfield Savanna site were conducted in May 2015 across four plots using a using a combination of line transects and point counts. Three walking transects were performed in the mornings and then again in the afternoons for each plot. Bird surveys were established to detect the maximum number of species by targeting the different habitat types surrounding the tower. Transect distance ranged from 3 – 6 km, with a total of 29 kms walked during the survey period. Point counts were performed every 500 m along the transect and all bird species heard and/or seen were recorded. Survey duration lasted between two and four hours based on the overall bird activity and as detectability decreased over time (due to the time of day and temperature).</p>
+<p><strong>Karawatha Peri-Urban site:</strong> Bird surveys at the Karawatha Peri-urban site were conducted by walking a 250 m x 40 m plot with sight and aural detections included. Counts lasted a total of 20 minutes. Replicated surveys of plots throughout the site were made on three separate occasions during the sample period. All surveys were conducted during the early morning beginning 30 minutes after sunrise continuing through for 3-4 hours. Surveys were not undertaken in periods of rain, high wind or high cloud cover. All birds viewed flying directly above the canopy were not included as present within the forest.</p>
+<p><strong>Samford Peri-Urban site: </strong>Bird surveys at the Samford Peri-Urban 1 ha site were conducted between 2013 - 2017. Area search methodology was used for all surveys based on protocols described by <a href="https://www.dcceew.gov.au/sites/default/files/documents/survey-guidelines-birds-april-2017.pdf">DCCEEW (2010)</a>.  Area searches involved searching a set route for a minimum of one hour, recording all species seen and numbers of those species, including species flying over if they have the potential to use the property, and recording weather conditions such as wind direction and strength, cloud cover and rainfall.<strong> </strong></p>
+<p><strong>Cumberland Plain site: </strong>Bird surveys were conducted at the Cumberland Plain site along a 1 km transect at points located at 100 m intervals. For 5 minutes at each interval point, all individual birds either seen or heard were recorded. Observers faced in different directions to maximise visual coverage of the surrounding area, but focused on the same point when extra assistance was needed to identify or observe a bird. If it is believed the bird calling is the same bird seen or heard within the 5 minute duration, it was not re-recorded.</p>
+<p><strong>Warra Tall Eucalypt site:</strong> Bird surveys at the Warra Tall Eucalypt site were conducted between 2008 - 2016 along the “Bird Track” within the Warra Long-Term Ecological Research site <a href="https://warra.com/">(warra.com)</a>. The Bird Track survey route is situated in Eucalyptus obliqua primary (unlogged) forest. Bird surveys were conducted at 20 plots positioned at approximately 50m intervals along the Bird Track.  All birds seen or heard within a 5-minute sample period at each plot were recorded, noting their identity based on visual or aural cues. Visits to all plots lasted a total of 3 hours and were restricted to days with fine weather.  Weather conditions were based on the Beaufort Wind Scale.</p>
+<p><strong>Tumbarumba Wet Eucalypt site:</strong> Bird surveys were conducted at the Tumbarumba Wet Eucalypt site between 2014 - 2015. Bird surveys were conducted in 6 plots, with all birds either seen or heard recorded within an 80 m radius from the centre each plot for a duration of 20 mins.</p>
+<p><strong>Daintree Rainforest, Cape Tribulation site:</strong> Bird surveys at the Daintree Rainforest, Cape Tribulation site were conducted in 2014. Bird surveys were carried out at for 30 minutes at each of the three sampling points along a 400m transect. At each point on the transect, all individual birds either seen or heard were recorded. If it is believed the bird calling is the same bird seen or heard 10 minutes into the survey it was not re-recorded.</p>
+</figcaption>
+</figcaption></figure>"""^^rdf:HTML ;
+    tern:purpose "Bird surveys are conducted to provide a description of the bird community, including its richness and composition and to establish a baseline description to monitor changes in bird community dynamics over time in the survey plots." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/1ae719f6-93f2-494c-822d-2631b1d3e6c3>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2020-10-28T06:28:50"^^xsd:dateTime ;
+    dcterms:description "A method for measuring the composition of the ground surface at a plot by recording the substrate present at a large number of fixed points along transects. At each point, a staff-mounted laser pointer marks the exact sampling location on the ground; the observer records what is present at that point, moving aside any vegetation or litter to expose the true ground surface, and classifies it into one of eight fixed categories: bare, outcrop/bedrock, rock, gravel, cryptogam, litter, coarse woody debris, or unknown. Repeated across a grid of points, this produces a quantitative estimate of the proportion of the plot covered by each substrate type." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Friedel, M.H. and Shaw, K. (1987a). Evaluation of methods for monitoring sparse patterned vegetation in arid rangelands. I. Herbage. Journal of Environmental Management." ,
+        "Friedel, M.H. and Shaw, K. (1987b). Evaluation of methods for monitoring sparse patterned vegetation in arid rangelands. II. Woody vegetation. Journal of Environmental Management." ,
+        "Lodge, G.M. and Gleeson, A.C. (1979). Reproducibility of the dry-weight-rank method for measuring pasture composition. Journal of the British Grassland Society." ,
+        "Stehman, S.V., Wickham, J.D., et al. (2009). Estimating accuracy of land-cover composition from two-stage cluster sampling." ,
+        "Vittoz, P. and Guisan, A. (2007). How reliable is the monitoring of permanent vegetation plots? A test with multiple observers. Journal of Vegetation Science." ,
+        "Watson, I. and Novelly, P. (2004). Making the biodiversity monitoring system sustainable: design issues blurring the boundary between science and management. Ecological Management and Restoration." ,
+        "White, A, Sparrow, B., Leitch, E., Foulkes, J., Flitton, R., Lowe, A.J., Caddy-Retalic, S. (2012). AusPlots Rangelands Survey Protocols Manual. Version 1.2.9 Terrestrial Ecosystem Research Network and The University of Adelaide Press. https://doi.org/10.25901/5f2ca309cc9c2" ;
+    skos:definition "A method for measuring the composition of the ground surface at a plot by recording the substrate present at a large number of fixed points along transects. At each point, a staff-mounted laser pointer marks the exact sampling location on the ground; the observer records what is present at that point, moving aside any vegetation or litter to expose the true ground surface, and classifies it into one of eight fixed categories: bare, outcrop/bedrock, rock, gravel, cryptogam, litter, coarse woody debris, or unknown. Repeated across a grid of points, this produces a quantitative estimate of the proportion of the plot covered by each substrate type." ;
+    skos:prefLabel "ground cover method" ;
+    schema:citation
+        "Lodge, G.M. and Gleeson, A.C. (1979). Reproducibility of the dry-weight-rank method for measuring pasture composition. Journal of the British Grassland Society." ,
+        "Stehman, S.V., Wickham, J.D., et al. (2009). Estimating accuracy of land-cover composition from two-stage cluster sampling." ,
+        "Vittoz, P. and Guisan, A. (2007). How reliable is the monitoring of permanent vegetation plots? A test with multiple observers. Journal of Vegetation Science." ,
+        "Watson, I. and Novelly, P. (2004). Making the biodiversity monitoring system sustainable: design issues blurring the boundary between science and management. Ecological Management and Restoration." ,
+        "White, A, Sparrow, B., Leitch, E., Foulkes, J., Flitton, R., Lowe, A.J., Caddy-Retalic, S. (2012). AusPlots Rangelands Survey Protocols Manual. Version 1.2.9 Terrestrial Ecosystem Research Network and The University of Adelaide Press. https://doi.org/10.25901/5f2ca309cc9c2" ;
+    tern:hasParameter
+        <http://linked.data.gov.au/def/tern-cv/4392769d-ab14-4575-af5a-103e133eee3f> ,
+        <http://linked.data.gov.au/def/tern-cv/8b26b66b-9e39-47eb-807f-621f1119377d> ,
+        <http://linked.data.gov.au/def/tern-cv/998a886b-d40d-43cd-ac1a-0a682018b4e5> ,
+        <http://linked.data.gov.au/def/tern-cv/ab4ef0b1-bae1-476e-84c5-612e18282022> ,
+        <http://linked.data.gov.au/def/tern-cv/b053c016-d21f-4180-aaf5-f7f6f892325d> ,
+        <http://linked.data.gov.au/def/tern-cv/b31f9f9d-090f-46e7-b03c-36ca696621f5> ,
+        <http://linked.data.gov.au/def/tern-cv/cbff6d0c-c239-4858-8139-9fbd8c8646df> ,
+        <http://linked.data.gov.au/def/tern-cv/e06a20d2-ad09-4cf8-bb4b-9ebd66ed10b7> ,
+        <http://linked.data.gov.au/def/tern-cv/e3b19733-defc-417d-9513-f9260b9553af> ,
+        <http://linked.data.gov.au/def/tern-cv/e9d2e691-dd18-4a38-a987-2fa48c7d5562> ;
+    tern:instructions "<ol> <li>Lay out the transect tape for the first of ten transects across the plot.</li> <li>At each 1 m point along the tape, hold the staff vertically so the laser pointer marks the exact sampling location on the ground.</li> <li>Fire the laser and observe what it marks at ground level. If vegetation or litter is sitting above the true surface, move it aside to expose what is actually there.</li> <li>Identify and record the substrate category on the app (see Appendix: Substrate categories).</li> <li>Repeat steps 2–4 at every 1 m point along the transect (101 points).</li> <li>Repeat for all 10 transects (1,010 points total per plot).</li></ol>"^^rdf:HTML ;
+    tern:purpose " Ground cover is a key indicator of land condition, erosion risk and landscape function, but visual estimation of ground cover is subjective and inconsistent between observers. This method replaces visual estimation with an objective, point-based measurement: cover is calculated from the proportion of a large, fixed number of sample points that intersect each substrate class, rather than an observer's judgement of area covered. This approach was chosen over rapid visual assessment because it is repeatable across observers and over repeat visits, allowing genuine change to be detected rather than observer variability. Standardising the point count and sampling geometry ensures ground cover values are comparable across plots, regions and time within a continental monitoring network. Sampling intensity follows published guidance on point-intercept design in structurally variable, often sparse vegetation (Lodge and Gleeson 1979; Friedel and Shaw 1987a, 1987b; Watson and Novelly 2004; Vittoz and Guisan 2007; Stehman et al. 2009), which found a minimum of around 1,000 points per plot necessary to reliably characterise cover and resolve change between visits. Point-based ground cover data are also directly suited to calibrating and validating cover estimates derived from remote sensing." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/1eca43a4-0fba-4b69-88bd-a0ab76ebe5ca>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Karan, M,Cleverly, J.,Moore, C., Weigand N. (2021). TERN Phenocam Deployment Guide 2021 v1.1. Cairns, Australia." ;
+    skos:prefLabel "CCFC RGB/IR Phenocamera Set Up" ;
+    schema:citation "Karan, M,Cleverly, J.,Moore, C., Weigand N. (2021). TERN Phenocam Deployment Guide 2021 v1.1. Cairns, Australia." ;
+    tern:equipment """<ul>
+<li>CCFC Phenocamera</li>
+<li>CCFC Phenocamera power cable</li>
+<li>CCFC Phenocamera ethernet cable</li>
+<li>Camera mount</li>
+<li>Camera or App (eg. ‘GPS Camera’) that can overlay images with compass direction, or camera + compass + notepad</li>
+<li>Inclinometer/protractor to measure camera angle</li>
+</ul>"""^^rdf:HTML ;
+    tern:instructions """
+  <p><strong>Phenocamera installation</strong><br/>A 360 panoramic image of the installation site will be used by the data user group, in consultation with site leader, to determine the ideal, long-term positioning of the camera. The tree layer needs an oblique view (30-60 from zenith) to capture sufficient number of trees and sampling of landscape cover while the understory should be nadir view or slightly oblique (0-30 degree). <br/>For the understory cameras, key species or the location of the soil moisture/temperature array will dictate the location of the camera.<br/> <br/><strong>Inclination</strong><br/>For initial camera set up, incline the camera to between 30 and 60 degrees for OVERSTORY camera and less than 30 degrees from vertical for UNDERSTORY cameras, while minimising any obstructions or shadows from tower/equipment in the field of view.</p>
+<p><img src="https://w3id.org/tern/static/supersites-veg-protocol/v1.21.0/ccfc_camera_inclination.png" alt="CCFC camera inclination"/></p>
+<p> </p>
+<p><strong>Orientation/Azimuth</strong><br/>The camera orientation/camera azimuth will affect light backscattering (image will show a bright region where the sun is reflected and all shadows will be hidden) and/or light forwardscattering (sun opposite to the observer) resulting in mirror-like reflection from the leaves and bright object edges. <br/> <br/>It is preferred to seasonally maintain backscatter conditions, by facing the camera towards South. Having the sun facing into the camera (camera facing North) is less desirable as it is difficult to separate the different vegetation components (wood, leaves, and shadows among others).</p>
+<p>In summary, the camera azimuth position is a compromise for each individual flux-tower site as it is necessary to balance the needs of the cameras with the EC, which usually has priority. </p>
+<p><strong>Camera name</strong> <br/>CCFC-xxxx where “xxxx” is the serial number</p>
+<p><strong>Power</strong><br/>The camera has been setup to allow deployment with the lowest power usage, as the camera will wake up itself to take pictures only, but otherwise stays powered down.</p>
+<p><strong>Communication</strong> <br/>Ethernet is set to DHCP.</p>
+<p><strong>Images</strong><br/>The camera is set up to take 2592x1440 RGB and NDVI images every 30 minutes between 10:00 and 14:00 local time and adds information to the images assuming an overstorey and oblique field of view. They are stored:<br/>• on the camera itself (rolling 14GB memory, so ~14000 images or ~1500 days will be kept locally, oldest will be overwritten if memory is full)<br/>• sent to an SFTP server which is being automatically monitored by TERN </p>
+<p> </p>
+"""^^rdf:HTML ;
+    tern:purpose "Collect time series of vegetation phenological observations" ;
+    tern:scope " Vegetaion phenological data  are collected to understand ecosystems annual cycles. Phenological timeseries can be used for ground-truthing remote sensing data products, for studies of climate change impacts on terrestrial ecosystems, and as a standard for earth system models." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/2111ff4b-a75e-4079-8e0f-97d6e197d915>
+    a skos:Collection ;
+    dcterms:created "2020-06-23T06:30:00.087000+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-08-13T23:45:26"^^xsd:dateTime ;
+    dcterms:source "Hutchinson, M.F. and Xu, T. 2010. ANUCLIM Version 6.1 User Guide. Fenner School of Environment and Society, Australian National University, Canberra. Available for free download at https://fennerschool.anu.edu.au/files/anuclim61.pdf"@en ;
+    skos:definition "A collection of climate analysis and modelling methods derived from the ANUCLIM Version 6.1 software package. These methods use climate surfaces to generate climate variables, bioclimatic parameters, and related indices for applications including species distribution modelling, climate analysis, and plant growth modelling." ;
+    skos:member
+        <http://linked.data.gov.au/def/tern-cv/08ce2308-bfc5-4f53-bd79-1dd36cca7291> ,
+        <http://linked.data.gov.au/def/tern-cv/29eae5ae-df2b-4cf2-9911-28f4594016d6> ,
+        <http://linked.data.gov.au/def/tern-cv/8714be2a-c53b-435a-abe4-f2393a741185> ;
+    skos:prefLabel "ANUCLIM methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/26f2f7dd-e47e-4b71-b02d-abc6a4f52e73>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "Describes the method for mapping and permanently tagging all stems ≥10 cm DBH (or ≥5 cm in lightly forested/mallee mulga areas) within 20 m × 20 m subplots, including tagging materials, point of measurement (POM) marking conventions, and conversion of subplot positions to geographic coordinates." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "Wood, S., H. Stephens, J. Foulkes, E. Ebsworth, and D. Bowman. 2014. Ausplots forest monitoring network: Survey protocols manual. Terrestrial Ecosystems Research Network, Australia. https://www.tern.org.au/wp-content/uploads/TERN-Forests-Field-Manual_web.pdf" ;
+    skos:altLabel "Sampling layout and stem mapping"@en ;
+    skos:definition "Describes the method for mapping and permanently tagging all stems ≥10 cm DBH (or ≥5 cm in lightly forested/mallee mulga areas) within 20 m × 20 m subplots, including tagging materials, point of measurement (POM) marking conventions, and conversion of subplot positions to geographic coordinates." ;
+    skos:prefLabel "Sampling design and stem mapping"@en ;
+    schema:citation
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "Wood, S., H. Stephens, J. Foulkes, E. Ebsworth, and D. Bowman. 2014. Ausplots forest monitoring network: Survey protocols manual. Terrestrial Ecosystems Research Network, Australia. https://www.tern.org.au/wp-content/uploads/TERN-Forests-Field-Manual_web.pdf" ;
+    tern:instructions "<p><strong>Plot layout</strong></p><p>For the majority of sites, the 1 ha plot was separated into 20 m x 20 m subplots to ensure no stems were missed during sampling.  10 m x 10 m subplots were used the Alice Mulga, Boyagin Wandoo Woodlands, Gingin Banksia Woodlands and Whroo Dry Eucalypt sites.  Calperum Mallee and Tumbarumba sites sampled stems along 10 x transects (100 m long x 10 m wide). Subplots were not used in three sites: Wombat Stringybark Eucalypt, Litchfield Tropical Savanna and Cumberland Plain.   </p><p><strong>Stem Mapping</strong></p><p>Each stem ≥ 10 cm diameter was tagged and permanently marked for re-measurement.  Each stem was identified to species level were possible (voucher samples were collected for identification if required). The location of each stem was either recorded using a GPS (longitude and latitude WGS 84) or using  X and Y coordinates realting to the position of the stem within an individual subplot or transect.</p><p><strong>Stem description</strong> </p><p>The condition of each stem was recorded, including the status of the tree (alive, dead or resprouting) and live tree condition when measured (e.g.  burnt, snapped, leaning, multi-stem, rough, near dead, missing).</p><p>For the Karawatha Peri-Urban site, crown cover class and growth stage for each mapped stem was also recorded following the protocols in Wood et al. (2014).</p>"^^rdf:HTML ;
+    tern:purpose "Systematic stem mapping within subplots ensures no individuals are missed and allows accurate re location and re measurement of the same stems in future surveys, which is critical for tracking growth, mortality, and recruitment over time. Consistent tagging and POM conventions (such as avoiding nails and marking above buttresses or deformities) reduce measurement error and ensure that repeat measurements at a site, and comparisons across SuperSites, reflect true biological change rather than methodological inconsistency." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/29eae5ae-df2b-4cf2-9911-28f4594016d6>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2020-06-23T06:40:12.642000+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Hutchinson, M.F. and Xu, T. 2010. ANUCLIM Version 6.1 User Guide. Fenner School of Environment and Society, Australian National University, Canberra. Available for free download at https://fennerschool.anu.edu.au/files/anuclim61.pdf"@en ;
+    skos:definition "Average daily incident solar radiation of each month, for the Australian continent between 1970-2016."@en ;
+    skos:prefLabel "ANUCLIM derived solar radiation data"@en ;
+    schema:citation "Hutchinson, M.F. and Xu, T. 2010. ANUCLIM Version 6.1 User Guide. Fenner School of Environment and Society, Australian National University, Canberra. Available for free download at https://fennerschool.anu.edu.au/files/anuclim61.pdf"@en ;
+    tern:equipment "ANUCLIM Version 6.1 software package." ;
+    tern:instructions "Modelled by expressing observed monthly solar radiation as normalised anomalies with respect to a standard Angstrom equation that expresses monthly solar radiation in terms of astonomically determined parameters and relative sunshine duration, as described in Hutchinson et al. (1984). The monthly anomalies were interpolated by trivariate thin plate smoothing spline functions of longitude, latitude and the proportion of wet days in the month using ANUSPLIN Version 4.5. This anomaly method provided a more direct, and more statistically robust, representation of the impact of precipitation on solar radiation than the method described in Hutchinson et al. (1984). The proportion of wet days, as provided by ANUClimate_v1-0_rainfall-proportion-greater-than-threshold_monthly_0-01deg_1970-2016, acted as simple surrogate for relative sunshine duration. There were on average 645 observed solar radiation totals for each month between 1970 and 1996 at 64 stations across Australia obtained from the Bureau of Meteorology. Automated quality assessment rejected on average 9 data values per month with extreme studentised residuals. The root mean square of all individual cross validation residuals provided by the spline analysis was 1.15 MJ m-2 day-1 (6% of the mean). A comprehensive assessment of the analysis and the factors contributing to the quality of the final interpolated monthly solar radiation grids is in preparation." ;
+    tern:purpose "To compute the average daily incident solar radiation of each month for Australia using the ANUclimate software package. Monthly solar radiation regulates rates of plant growth." ;
+    tern:scope "For the Australian continent between 1970-2016." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/2c31bfc2-a557-4926-ac51-cd0e27214d7b>
+    a skos:Collection ;
+    dcterms:modified "2026-08-11T00:30:53"^^xsd:dateTime ;
+    dcterms:source "Natural Resources Commission (2021) Project FE3: Mobile laser scanning of NSW native forests. NSW Government. Available at: https://www.nsw.gov.au/departments-and-agencies/natural-resources-commission/forest-programs/cross-tenure/project-fe3" ;
+    skos:altLabel "NSW LIDAR survey"@en ;
+    skos:definition "Methods used in Project FE3: Mobile laser scanning of NSW native forests, part of the Cross‑tenure forest monitoring programme (2019–22) run by the Natural Resources Commission of NSW Government)" ;
+    skos:member <http://linked.data.gov.au/def/tern-cv/7a3f0244-7831-491c-8a02-feaac46744fe> ;
+    skos:prefLabel "NSW LIDAR survey methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/3c179a23-f2eb-4ff2-a461-afa536be0317>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "Vegetation structure is assessed through a one-off structural description (dominant growth form, cover, height and top species per stratum) combined with repeated measures of stem abundance and cover, using forest-based methods (direct stem measurement, Gentry transects, seedling transects) or rangeland-based methods (basal wedge measurements, point intercept, structural summary) depending on plot type." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Executive Steering Committee for Australian Vegetation Information (ESCAVI) (2003). Australian Vegetation Attribute Manual: National Vegetation Information System (Version 6.0). Department of the Environment and Heritage, Canberra. Available at: https://www.dcceew.gov.au/environment/land/native-vegetation/national-vegetation-information-system" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ;
+    skos:altLabel "NVIS vegetation survey"@en ;
+    skos:definition "Vegetation structure is assessed through a one-off structural description (dominant growth form, cover, height and top species per stratum) combined with repeated measures of stem abundance and cover, using forest-based methods (direct stem measurement, Gentry transects, seedling transects) or rangeland-based methods (basal wedge measurements, point intercept, structural summary) depending on plot type." ;
+    skos:prefLabel "Vegetation structure survey"@en ;
+    schema:citation
+        "Executive Steering Committee for Australian Vegetation Information (ESCAVI) (2003). Australian Vegetation Attribute Manual: National Vegetation Information System (Version 6.0). Department of the Environment and Heritage, Canberra. Available at: https://www.dcceew.gov.au/environment/land/native-vegetation/national-vegetation-information-system" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ;
+    tern:instructions """<p><strong>Vegetation Structure</strong></p>
+<p>A once-off general structural description according to the National Vegetation Information System (NVIS) (Version 6.0) (ESCAVI, 2003) was carried out within the core 1 ha plots at 10 TERN operated sites. Dominant growth form, cover, height and species (up to 5 species in order of dominance) for up to 3 sub-stratum per traditional strata (Ground, Mid and Upper).The dominant growth form, cover, height and species per traditional strata (Ground, Mid and Upper) were recorded.</p>
+<p><strong>NVIS Vegetation Hierarchy</strong></p>
+<p>The NVIS framework provides a comprehensive means of describing and representing vegetation types, based on establishing relationships between structural and floristic data in a relational database management system. The NVIS vegetation hierarchy is based on six levels from the highest level of Level 1 (Class) through to the species, growth forms, height and cover recorded in each (sub-)stratum at NVIS Level 6 (Sub-Association level) as shown in Table 1.</p>
+<p>Table 1. The NVIS vegetation hierarchy</p>
+<p><img src="https://w3id.org/tern/static/NVIS-manual/latest/NVIS-vegetation_structure/NVIS_hierarchy_codes.png" alt="NVIS_codes"/></p>
+<p><strong>Structural Information</strong></p>
+<p><strong> </strong>The stratum and substratum are described by individual codes (Table 2).  When describing the stratum at Level 4 (the Sub-Formation) the data codes U, M and G are automatically obtained from U1, M1 and G1 respectively.  Level 5 descriptions are manually-interpreted into a maximum of three strata to give the species, growth forms and structural data from any of the substrata (in the Level 6 description) to best describe the vegetation type at Level 5.   </p>
+<p>Table 2. NVIS (sub-)stratum codes and descriptions</p>
+<p><img src="https://w3id.org/tern/static/NVIS-manual/latest/NVIS-vegetation_structure/NVIS_codes_table.png" alt="NVIS_codes"/></p>
+<p><strong> </strong></p>
+<p><strong>Dominant Growth Form</strong></p>
+<p> The dominant growth forms (Table 3) in each stratum and sub-stratum of a vegetation type are recorded. The dominance of a growth form can be indicated by its relative biomass (or other suitable and available data, such as cover). Growth forms must be ranked in order of decreasing dominance. </p>
+<p>Table 3. Growth forms defined for the NVIS</p>
+<p><img src="https://w3id.org/tern/static/NVIS-manual/latest/NVIS-vegetation_structure/NVIS_growth_form_table_1.png" alt="NVIS_codes"/></p>
+<p><img src="https://w3id.org/tern/static/NVIS-manual/latest/NVIS-vegetation_structure/NVIS_growth_form_table_2.png" alt="NVIS_codes"/></p>
+<p> </p>
+<p><strong>Height Class</strong></p>
+<p> The NVIS framework compiles a maximum number of eight height classes (Table 4) relating to specific growth forms (Table 3). Height classes are used to describe each stratum and substratum of vegetation found at the Level 6 (Sub-Association). The height refers to the ‘top height’ of the stratum. </p>
+<p>Table 4. Height classes for specific growth forms defined for the NVIS</p>
+<p><img src="https://w3id.org/tern/static/NVIS-manual/latest/NVIS-vegetation_structure/Height_class_table.png" alt="NVIS_codes"/></p>
+<p><strong>Cover </strong>Percent cover is estimated for each stratum and sub-stratum using either projected foliage cover or crown cover.  The values obtained from each method correspond to a cover code in table 5. </p>
+<p>Table 5. Cover class codes defined for the NVIS</p>
+<p><img src="https://w3id.org/tern/static/NVIS-manual/latest/NVIS-vegetation_structure/NVIS_cover_codes_table.png" alt="NVIS_codes"/></p>"""^^rdf:HTML ;
+    tern:purpose "Sampling vegetation structure provides a comprehensive means of describing and representing vegetation information based on establishing relationships between structural and floristic data. The vegetation community is the most commonly-used method for defining and communicating a species’ distribution by relating the species’ observation points and the vegetation type in which they are situated." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/486e50a8-79b5-4083-b702-706bc455b3d3>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "Method of determining a taxon's conservation status. Species names are matched against the relevant conservation list (e.g. the IUCN Red List or the EPBC Act list). The conservation status nomenclature and definitions applied are those of the relevant jurisdiction (i.e. the list source)."@en ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Australian Government Department of the Environment. (n.d.). EPBC Act list of threatened fauna. https://www.environment.gov.au/cgi-bin/sprat/public/publicthreatenedlist.pl?wanted=fauna" ,
+        "Australian Government Department of the Environment. (n.d.). EPBC Act list of threatened flora. https://www.environment.gov.au/cgi-bin/sprat/public/publicthreatenedlist.pl?wanted=flora" ,
+        "Australian National Species List (auNSL), Centre for Australian National Biodiversity Research, Canberra, Australia. https://www.biodiversity.org.au/nsl/services/" ,
+        "International Union for Conservation of Nature. (n.d.). The IUCN Red List of Threatened Species. https://www.iucnredlist.org/" ;
+    skos:altLabel "IUCN Red List & EPBC Act threat status identification" ;
+    skos:definition "Method of determining a taxon's conservation status. Species names are matched against the relevant conservation list (e.g. the IUCN Red List or the EPBC Act list). The conservation status nomenclature and definitions applied are those of the relevant jurisdiction (i.e. the list source)."@en ;
+    skos:prefLabel "Conservation status identification"@en ;
+    tern:purpose "Checking the conservation status of the taxon" ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/4c489862-0348-4ed8-afae-ed5bb296b034>
+    a skos:Collection ;
+    dcterms:created "2022-03-28T03:24:40"^^xsd:dateTime ;
+    dcterms:modified "2025-09-19T04:21:19"^^xsd:dateTime ;
+    skos:member
+        <http://linked.data.gov.au/def/tern-cv/486e50a8-79b5-4083-b702-706bc455b3d3> ,
+        <http://linked.data.gov.au/def/tern-cv/526319d0-0210-42b0-bd4c-fa18585ab6f2> ,
+        <http://linked.data.gov.au/def/tern-cv/fd083167-3cbf-4f7e-a611-4550a5926a8b> ;
+    skos:prefLabel "General ecological field survey methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/526319d0-0210-42b0-bd4c-fa18585ab6f2>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2022-03-28T05:10:04"^^xsd:dateTime ;
+    dcterms:description "Match the scientific name of a taxa to an accepted taxon in National Species List (NSL)."@en ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Australian National Species List (auNSL), Centre for Australian National Biodiversity Research, Canberra, Australia. https://www.biodiversity.org.au/nsl/services/" ;
+    skos:definition "Match the scientific name of a taxa to an accepted taxon in National Species List (NSL)."@en ;
+    skos:note "NSL stands for National Species List."@en ;
+    skos:prefLabel "NSL name match"@en ;
+    tern:purpose "Matching data taxon names to the ALA taxonomy resolves name variants (synonyms, misspellings, outdated names) to a single accepted taxon concept, enabling consistent aggregation, hierarchical search, and linkage to associated data (e.g., distribution, conservation status) across datasets." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/53d1ec58-c01d-428b-90ca-5bb04901a881>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "A pitfall-trapping method used to sample ant abundance and diversity within permanent vegetation survey plots. Ants are Australia's dominant faunal group by biomass and energy flow, occupying all trophic levels, and are widely used as invertebrate bioindicators for environmental assessment and monitoring. This protocol was developed for use across TERN's plot-based ecosystem surveillance network to provide a standardised, repeatable measure of ant community composition and abundance for long-term ecological monitoring."@en ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Karan, M. and Andersen, A. 2014. TERN Ant Monitoring Protocol.https://www.tern.org.au/wp-content/uploads/Ant-Protocols-used-for-Austn-Transects-Network-in-2013-2014.pdf" ;
+    skos:altLabel "ant survey"@en ;
+    skos:definition "A pitfall-trapping method used to sample ant abundance and diversity within permanent vegetation survey plots. Ants are Australia's dominant faunal group by biomass and energy flow, occupying all trophic levels, and are widely used as invertebrate bioindicators for environmental assessment and monitoring. This protocol was developed for use across TERN's plot-based ecosystem surveillance network to provide a standardised, repeatable measure of ant community composition and abundance for long-term ecological monitoring."@en ;
+    skos:prefLabel "Ant abundance survey"@en ;
+    schema:citation "Karan, M. and Andersen, A. 2014. TERN Ant Monitoring Protocol.https://www.tern.org.au/wp-content/uploads/Ant-Protocols-used-for-Austn-Transects-Network-in-2013-2014.pdf" ;
+    tern:equipment "Pitfall traps (4 cm plastic medical specimen containers with ethylene glycol or propylene glycol), measuring tapes, specimen jars." ;
+    tern:instructions """<p><strong>Pitfall traps</strong>: Ants are readily sampled for monitoring purposes using pitfall traps. Pitfall traps are especially effective in open habitats, where the great majority of ant species are trappable. Pitfall traps capture less of the fauna in tropical rainforests (which support a high diversity of specialist arboreal taxa) but have still proven effective for environmental assessment and monitoring in these habitats. Pitfall traps have been used to sample ants at thousands of sites from throughout Australia over the past 30 years. Pitfall traps are standard 4 cm plastic medical specimen containers with ethylene glycol or propylene glycol (to a depth of 1 cm) placed in the bottom to preserve the samples. Twenty pitfall traps are placed in a standard grid (4 x 5) with 10 m spacings within the core 1 ha in permanent positions marked with PVC tubes (or inverted traps). If the position on the grid is occupied by a tree or rock, then the trap is placed adjacent to it. Trapping is conducted over 3 days with traps sealed with screw cap at the end of the period. Remove any dirt, plant material or other debris. Contaminating material can stain the ants if left with them for extended periods. It is especially important that the tubes be stored in the dark as light will cause colours to fade and the cuticle or integument will deteriorate over time, greatly reducing the usefulness of the material for taxonomic studies and making identifications difficult or impossible. Ensure traps are buried with lips completely flush with the soil surface. Light rain does not interfere with trapping, however heavy rain may wash out traps through surface flow. If this happens it is best to repeat the sampling. Sampling is conducted twice each year, in March/April and October/November.  </p><p><strong>Labelling of Trap Jars:</strong> Site name or code: eg.\\\\\\&quot;Calperum Mallee SuperSite\\\\\\&quot; or \\\\\\&quot;CLPM\\\\\\&quot; Plot location: e.g., core_1ha Trap Jar Location: a number or coordinate that relates to the position of the jar. eg A1, A2, A3 etc. Make sure the location and description of the layout is in the metatdata record. Dates of Trapping: Date range that traps were deployed YYYYMMDD-YYYYMMDD eg 20141119-20141121 Name of Collector: for QA/QC</p> <p><strong>Management of Samples:</strong> The sealed traps will be sent for processing, identification and curation of samples at CSIRO’s Tropical Ecosystems Research Centre in Darwin (Emeritus Professor Alan Andersen FAA), This laboratory holds the most comprehensive collection of Australian ants (currently 5,900 species), and has Australia’s leading capability in ant biogeography, community ecology and the use of ants as bio-indicators in land management. This laboratory is managing the TERN ant sampling program. Non-ant bycatch will be stored for future reference. When taxonomic identification is complete a reference collection will be sent back to each site.</p><figure><img src="https://w3id.org/tern/static/ecosystem-processes-manual/latest/ant-manual/ant_survey_diagram.png" alt="ant sampling"/>
+<figcaption>Figure 1. Example of ant trap layout. The 4 x 5 grid (10 m spacing) can be located anywhere within the core 1ha</figcaption>
+</figure>"""^^rdf:HTML ;
+    tern:purpose "Ants are Australia’s dominant faunal group in terms of biomass and energy flow. They occupy all trophic levels, act as ecosystem engineers, feature in many mutualistic interactions with plants, and are a key food resource for many vertebrates. Ants are also Australia’s best studied insect group in terms of biogeography and community dynamics. They are the most widely used invertebrate bio-indicators in environmental assessment and monitoring." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/546c7ed2-e01d-4aae-ad7f-c02eac2ec99e>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2021-12-10T00:56:40"^^xsd:dateTime ;
+    dcterms:description "Method of determining a taxon's current conservation status using state/territory-level conservation status lists. Species names are automatically updated using ALA's (Atlas of Living Australia) taxonomic services before matching, and the conservation status nomenclature and definitions applied follow those of the relevant jurisdiction." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Atlas of Living Australia. (n.d.). Taxonomy in the ALA. https://support.ala.org.au/support/solutions/articles/6000261677-taxonomy-in-the-ala" ,
+        "Australian Government Department of the Environment. (n.d.). EPBC Act list of threatened fauna. https://www.environment.gov.au/cgi-bin/sprat/public/publicthreatenedlist.pl?wanted=fauna" ;
+    skos:definition "Method of determining a taxon's current conservation status using state/territory-level conservation status lists. Species names are automatically updated using ALA's (Atlas of Living Australia) taxonomic services before matching, and the conservation status nomenclature and definitions applied follow those of the relevant jurisdiction." ;
+    skos:prefLabel "conservation status matching"@en ;
+    tern:instructions "Current taxa conservation status is assesed using the state/territory-level conservation status lists. The names of species are automatically updated using ALA's taxonomic services. Conservation status nomenclature and definition follows those of the relevant jurisdiction." ;
+    tern:purpose "Checking the conservation status of the taxon." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/559b3eae-82d5-4c5a-a7a1-c6f00164fb13>
+    a
+        skos:Concept ,
+        tern:Method ;
+    rdfs:label "Vivotek Network Camera Set Up" ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    skos:definition "core 1 ha - one hectare plot" ;
+    skos:prefLabel "Vivotek Network Camera Set Up" ;
+    schema:citation "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    tern:equipment """<ul>
+<li>Vivotek Network Camera (IP8362)</li>
+<li>SD card.</li>
+</ul>"""^^rdf:HTML ;
+    tern:instructions """
+<h5>Camera properties</h5>
+<p>Lens Field of View Low, High, Max: 43 Degrees</p>
+<p><img src="https://w3id.org/tern/static/supersites-veg-protocol/v1.21.0/wingscapes_camera_properties.PNG" alt="Wingscapes Field of View" width="80%"/></p>
+<h5>Camera &quot;program&quot;</h5>
+<p><img src="https://w3id.org/tern/static/supersites-veg-protocol/v1.21.0/wingscapes_camera_program.PNG" alt="Wingscapes camera program" width="80%"/></p>
+"""^^rdf:HTML ;
+    tern:purpose "To acquire time-lapse photography of the vegetation at the site." ;
+    tern:scope """<ol>
+<li>Typically one camera per site</li>
+<li>The camera is powered from the Eddy Covariance power supply</li>
+<li>Camera installed oblique at the top of the tower with 5% sky showing.</li>
+</ol>"""^^rdf:HTML ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/5653a752-20ff-435a-8049-2c77c0adbaec>
+    a
+        skos:Concept ,
+        tern:Method ;
+    rdfs:label "Digital Hemispheric Photography" ;
+    dcterms:created "2020-09-09T17:26:22+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source """Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. pp37-8 TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16, 
+adapted from the AusCover protocol for determining LAI. [http://data.auscover.org.au/xwiki/bin/view/Field+Sites/Hemispheric_Protocol Matt Paget  2013/04/30]""" ;
+    skos:definition "core 1 ha - one hectare plot" ;
+    skos:prefLabel "Digital Hemispheric Photography" ;
+    schema:citation """Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. pp37-8 TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16, 
+adapted from the AusCover protocol for determining LAI. [http://data.auscover.org.au/xwiki/bin/view/Field+Sites/Hemispheric_Protocol Matt Paget  2013/04/30]""" ;
+    tern:equipment """
+
+<ul>
+<li>100 m tape measures (ideally x 3)</li>
+<li>Camera with hemispheric lens, preferably a circular fisheye lens</li>
+<li>Tripod or monopod</li>
+<li>GPS – preferably differential</li>
+<li>Field sheet</li>
+<li>Compass</li>
+</ul>
+
+"""^^rdf:HTML ;
+    tern:instructions """<ol start="1">
+<ol>
+<li><strong><em> Lay out plot</em></strong> 
+<p>This protocol is designed for data to be collected in conjunction with fixed marked 100 m transects in the core 1 ha.</p>
+</li>
+<li><strong><em> Take a GPS reading at the beginning and end of each transect.</em></strong>
+<p>It is best to use survey-grade differentially corrected GPS if possible. The horizontal error from a handheld GPS can be in the range of 2 m to 10 m and can cause problems when validating high spatial resolution products, such as airborne LiDAR.</p>
+</li>
+<li><strong><em>Record site details on field sheet</em></strong>
+<ul>
+<ul>
+<ul>
+<li>Record the following details on the field sheet:</li>
+<li>Plot name/Transect number (starting from SW corner):</li>
+<li>Field operator names/initials</li>
+<li>Date</li>
+<li>Start time</li>
+<li>Camera and lens details</li>
+<li>Height photos taken at</li>
+<li>Orientation of camera to north</li>
+<li>Photo format <strong>(raw)</strong></li>
+  <br/><br/>
+</ul>
+</ul>
+</ul>
+</li>
+<li><strong><em>Take photos</em></strong><br/>
+<p><strong>Ensure photos are stored in the raw format.</strong> Take photos at 20 m intervals along each transect.<strong> Make sure all required photo details (photo numbers, height and time) are recorded on the field sheet in the appropriate location. </strong></p>
+<p>Ensure that the camera date and time are set correctly so that image EXCIF data is correct and that the following settings are used for the photographs:</p>
+<ul>
+<li>
+<p><strong>Exposure </strong>‐ Exposure set at ‐1 (1 f-stop below automatic exposure and at automatic exposure). </p>
+</li>
+<li>
+<p><strong>Format </strong>‐ Set the camera to take the photos in <strong>raw format.</strong></p>
+</li>
+<li>
+<p><strong>Image Resolution‐ </strong>ensure the total number of pixels in the image is as high as possible (e.g. 12 MP). Take photos in raw format as this will default to the cameras maximum resolution.</p>
+</li>
+<li>
+<p><strong>Level camera </strong>‐ Make sure that the camera is level. Ideally the camera should be within 10 degrees of horizontal. This becomes particularly important with large LAI (&gt; 4) and steep slopes (&gt; 15<sup>o</sup>) and as a result don’t work on slopes &gt; 15<sup>o</sup> (you would either have a shorter path length downhill and a longer path length uphill, assuming that your canopy height is constant and uniform as you move upslope.  Or if you put the camera at an angle to the slope you violate the assumption that the foliage angle has a random azimuth distribution.  The more you tilt the camera the worse you violate that assumption).  If available, use a tripod with a bubble to level the camera. If the terrain is lumpy use a monopod. </p>
+</li>
+<li>
+<p><strong>Alignment </strong>‐ Align the camera so that magnetic north is aligned with the top of the photograph. Make a note of the alignment if there is any variation to this. </p>
+</li>
+<li>
+<p><strong>Camera height </strong>‐ Images should be taken at a standard reference height that is appropriate for the site. Typically this is at breast height (1.3 m above the height of the ground surface). However, if there is an understory at this height, it is good to have photos above the understory and below it (e.g. at 1.4 m - if 1.3m is the height of the understory, and 0.5 m). Also, if branches extend to the ground (like at jack pine sites), then it is good to take the photo from as close to the ground as possible to capture most of the leaf area.</p>
+</li>
+</ul>
+</li>
+</ol></ol>"""^^rdf:HTML ;
+    tern:purpose "To collect digital hemispheric photography as an indirect measure of vegetation cover metrics such as LAI and PAI." ;
+    tern:scope "DHP is recommended for vegetation up to 8 metres and also for medium to tall stature vegetation with multiple strata. Photographs are taken along six 100 m transects (20 m spacing) at 20 m intervals in the core 1 ha.  Images are acquired with the camera looking towards the sky at the nadir (0°) using a tripod mount and level. " ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/5e5f76ff-5377-4604-bcd9-552aa766618c>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2026-07-02T00:31:22"^^xsd:dateTime ;
+    dcterms:description "The rod surface elevation table (RSET) is a high-precision mechanical instrument used to measure changes in wetland surface elevation relative to a stable reference point. A permanent benchmark is driven 2 to 20 m into the sediment profile, typically to the depth of refusal, and remains fixed within the underlying substrate. A portable RSET instrument is periodically attached to the benchmark, with its arm allowing measurements to be taken from portions of the sediment surface unaffected by the benchmark's presence, recording elevation changes to an accuracy of ±1.5 mm. Repeated measurements over time provide high-resolution records of relative surface elevation change, with multi-year datasets, generally five years or more, required to distinguish long-term trends from short-term seasonal or episodic variability." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Boumans, R. M. J. & Day, J. W. (1993). High Precision Measurements of Sediment Elevation in Shallow Coastal Areas Using a Sedimentation-Erosion Table. Estuaries, 16(2), 375-380. https://doi.org/10.2307/1352509" ,
+        "Cahoon, D. R. (2024). Measuring and Interpreting the Surface and Shallow Subsurface Process Influences on Coastal Wetland Elevation: A Review. Estuaries and Coasts. 47(7), 1708-1734. https://doi.org/10.1007/s12237-024-01332-z" ,
+        "Cahoon, D. R., Reed, D. J. & Day, J. W. (1995). Estimating shallow subsidence in microtidal salt marshes of the southeastern United States: Kaye and Barghoorn revisited. Marine Geology, 128(1-2), 1-9. https://doi.org/10.1016/0025-3227(95)00087-f" ,
+        "Goddard M & Bennion V (unpublished) Coastal Wetland Monitoring Protocols in Australia (unpublished draft version 0.1for review). TERN Australia, University of Queensland." ,
+        "Schoot, P. M. & de Jong, J. E. A. (1982). Sedimentatie en erosiemetingen met behulp van de Sedi-Eros-Tafel (Set). Ministerie van verfkeer en waterstaat, Rijkswaterstaat. Note # DDMI-82.401." ;
+    skos:altLabel "Rod surface elevation table method" ;
+    skos:definition "The rod surface elevation table (RSET) is a high-precision mechanical instrument used to measure changes in wetland surface elevation relative to a stable reference point. A permanent benchmark is driven 2 to 20 m into the sediment profile, typically to the depth of refusal, and remains fixed within the underlying substrate. A portable RSET instrument is periodically attached to the benchmark, with its arm allowing measurements to be taken from portions of the sediment surface unaffected by the benchmark's presence, recording elevation changes to an accuracy of ±1.5 mm. Repeated measurements over time provide high-resolution records of relative surface elevation change, with multi-year datasets, generally five years or more, required to distinguish long-term trends from short-term seasonal or episodic variability." ;
+    skos:prefLabel "RSET method"@en ;
+    schema:citation
+        "Boumans, R. M. J. & Day, J. W. (1993). High Precision Measurements of Sediment Elevation in Shallow Coastal Areas Using a Sedimentation-Erosion Table. Estuaries, 16(2), 375-380. https://doi.org/10.2307/1352509" ,
+        "Cahoon, D. R. (2024). Measuring and Interpreting the Surface and Shallow Subsurface Process Influences on Coastal Wetland Elevation: A Review. Estuaries and Coasts. 47(7), 1708-1734. https://doi.org/10.1007/s12237-024-01332-z" ,
+        "Cahoon, D. R., Reed, D. J. & Day, J. W. (1995). Estimating shallow subsidence in microtidal salt marshes of the southeastern United States: Kaye and Barghoorn revisited. Marine Geology, 128(1-2), 1-9. https://doi.org/10.1016/0025-3227(95)00087-f" ,
+        "Schoot, P. M. & de Jong, J. E. A. (1982). Sedimentatie en erosiemetingen met behulp van de Sedi-Eros-Tafel (Set). Ministerie van verfkeer en waterstaat, Rijkswaterstaat. Note # DDMI-82.401." ;
+    tern:equipment "<p><strong>Benchmark installation: </strong>Stainless-steel threaded rods (1m) + threaded connectors, Stainless-steel rod pointed end (1m), RSET receiver head with PVC cap, PVC 150mm diameter pipe x 0.5m L, Rapid set concrete (~10kg), Toolbox, Portable platform</p><p><strong>Measurement: </strong>RSET instrument, Metric ruler, Data sheets, Portable platform</p>"^^rdf:HTML ;
+    tern:instructions "<h3>RSET Benchmark Installation</h3> <ol><li><strong>Confirm prerequisites:</strong> Ensure RSET-MH plot selection and layout has been completed before beginning installation.</li> <li><strong>Gather equipment and safety gear:</strong> Assemble stainless-steel rods, driving point, receiver head, PVC collar, concrete, tools (post-hole digger, hammer drill, vice grips, angle grinder, etc.), and PPE (gloves, eye/ear protection, dust mask, covered shoes).</li> <li><strong>Set up the platform:</strong> Lay a stable temporary platform over the installation spot and work from it at all times to minimise disturbance.</li> <li><strong>Dig the collar hole:</strong> Excavate a hole approximately 40 cm deep matching the PVC collar diameter, removing excess water and sediment as needed.</li> <li><strong>Install the PVC collar:</strong> Insert the collar into the hole and drive it into the lower sediments until the top sits 10–15 cm above the wetland surface.</li> <li><strong>Assemble and align the first rod section:</strong> Screw together the first two rods and driving point, tighten with vice grips, and check vertical alignment from two 90° angles.</li> <li><strong>Drive in the rod string:</strong> Push initial rods in by hand, then use a hammer drill (or hand pounder as backup) to drive sections in, adding and tightening new rod sections until refusal or substantial resistance is reached.</li> <li><strong>Trim the rod if needed:</strong> Cut the rod to wetland surface height using an angle grinder or hydraulic bolt cutter, following safety precautions.</li> <li><strong>Attach the RSET receiver:</strong> Slide the receiver over the exposed rod with the notch oriented North, then tighten all four attachment screws securely.</li> <li><strong>Fill the collar with concrete:</strong> Remove standing water, mix concrete with freshwater, pour into the collar, tamp to remove air bubbles, and dome the top to shed water.</li> <li><strong>Mark the benchmark:</strong> Inscribe an ID number in the concrete or attach a stamped tag, then record GPS coordinates linked to the RSET ID.</li> <li><strong>Record post-installation data:</strong> Log site ID, benchmark ID, installation depth, date, coordinates, AHD elevation (if available), geomorphic setting, vegetation community, and installation personnel/notes.</li> </ol> <h3>RSET Measurement</h3> <ol> <li><strong>Confirm prerequisites:</strong> Ensure RSET installation is complete with a 1-month settling period elapsed; complete MH installation on the same day as baseline measurement, or MH measurement concurrently for subsequent campaigns.</li> <li><strong>Gather equipment:</strong> Assemble metric rulers, camera, compass, site maps, GPS, data book, temporary platform, cleaning cloth, and the RSET instrument (horizontal arm, insert collar, 9 fibreglass pins, pony clamps, badge clips).</li> <li><strong>Set up the platform:</strong> Position the temporary platform at the RSET station to minimise disturbance.</li> <li><strong>Attach the RSET instrument to the benchmark:</strong> Remove the protective cap, slide the insert collar into the receiver aligning the pin with the notch, screw the cap on, then clamp the horizontal arm in place using two pony clamps.</li> <li><strong>Establish baseline setup (first measurement only):</strong> Select four measurement directions at 90° intervals, align and document them, record direction identifiers and compass bearings, install a north reference stake, and map the site layout.</li> <li><strong>Insert and secure the pins:</strong> Place each labelled fibreglass pin into its numbered hole, securing each with a badge clip above the wetland surface.</li> <li><strong>Level the instrument:</strong> Use the bubble level to ensure the horizontal arm matches the position of previous measurements.</li> <li><strong>Lower pins to the surface:</strong> One at a time, remove the badge clip, gently lower the pin until it touches the wetland surface, then re-secure with the badge clip.</li> <li><strong>Record pin heights:</strong> Measure and record each pin's height above the horizontal arm to the nearest millimetre, noting any surface obstructions using the standard entry codes.</li> <li><strong>Rotate to the next position:</strong> Raise and secure all nine pins, rotate the arm to the next of the four measurement directions, and repeat pin lowering and reading (36 total measurements per event).</li> <li><strong>Document field data:</strong> Record date, time, personnel, weather, tide/water level, site map, disturbances, site/RSET ID, and RSET and MH data on the datasheet.</li> <li><strong>Attach an extension receiver if needed:</strong> Where sediment has buried the benchmark, take pin measurements before attaching the extension, then retake measurements with the extension in place during the same visit.</li> <li><strong>Digitise and back up data:</strong> Photograph or scan the completed datasheet as soon as possible after the field visit.</li> </ol>"^^rdf:HTML ;
+    tern:purpose "To provide precise, long-term measures of wetland surface elevation change relative to a fixed subsurface reference point, addressing the key ecological question of whether coastal wetlands are keeping pace with sea level rise. This approach was chosen over earlier surface elevation methods for its high precision and ability to anchor measurements to a stable, deep reference point unaffected by shallow surface processes. Standardised installation and measurement ensures elevation change data remain comparable across sites, projects, and time, and this protocol represents the contemporary standard, building on earlier iterations of the methodology (Schoot and De Jong 1982, Boumans and Day 1993, Cahoon and Reed 1995) and now applied across a broad range of geomorphic and climatic settings (Cahoon 2024)." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/5e6440cd-be00-4859-8a2d-1ea035163521>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "Method used in the coarse woody debris survey to provide a description of the fundamental component in the forested ecosystems at TERN EP supersites." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Baker, T. R., & Chao, K. J. (2011). Manual for coarse woody debris measurement in RAINFOR plots (Version 2). RAINFOR. https://rainfor.org/wp-content/uploads/sites/129/2022/06/CWD_protocol_RAINFOR_2011_EN.pdf" ,
+        "Baker, T. R., Honorio Coronado, E. N., Phillips, O. L., Martin, J., van der Heijden, G. M. F., Garcia, M., & Silva Espejo, J. (2007). Low stocks of coarse woody debris in a southwest Amazonian forest. Oecologia, 152(3), 495-504. https://doi.org/10.1007/s00442-007-0667-5" ,
+        "Chao, K.-J., Phillips, O. L., & Baker, T. R. (2008). Wood density and stocks of coarse woody debris in a northwestern Amazonian landscape. Canadian Journal of Forest Research, 38(4), 795-805. https://doi.org/10.1139/X07-163" ,
+        "Grove, S. J., Stamm, L., & Barry, C. (2009). Log decomposition rates in Tasmanian Eucalyptus obliqua determined using an indirect chronosequence approach. Forest Ecology and Management, 258(4), 389-397. https://doi.org/10.1016/j.foreco.2008.11.006" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "Marthews, T. R., Metcalfe, D. B., Malhi, Y., Phillips, O. L., Huaraca Huasco, W., Riutta, T., Ruiz Jaen, M. C., Girardin, C. A. J., Garcia Cabrera, K., Aragao, L. E. O. C., Farfan Amezquita, F., Galiano Cabrera, D. F., Espejo, J. E. S., Rocha, W., Marthews, T. R., & Meir, P. (2011). Measuring Tropical Forest Carbon Allocation and Cycling: A RAINFOR-GEM Field Manual for Intensive Census Plots (v2.2). Global Ecosystems Monitoring network. https://rainfor.org/wp-content/uploads/sites/129/2022/06/CWD_protocol_RAINFOR_2011_EN.pdf" ,
+        "McKenzie, N., Ryan, P., Fogarty, P., & Wood, J. (2000). Sampling, measurement and analytical protocols for carbon estimation in soil, litter and coarse woody debris (National Carbon Accounting System Technical Report No. 14). Australian Greenhouse Office." ,
+        "Meggs, J. M., Forestry Tasmania, & Tasmanian RFA Environment and Heritage Technical Committee. (1996). Pilot study of the effects of modern logging practices on the decaying-log habitat in wet eucalypt forests in south-east Tasmania. Forestry Tasmania." ,
+        "Taylor, J. R. (1997). An introduction to error analysis: The study of uncertainties in physical measurements (2nd ed.). University Science Books." ,
+        "Van Wagner, C. E. (1968). The line intersect method in forest fuel sampling. Forest Science, 14(1), 20-26. https://doi.org/10.1093/forestscience/14.1.20" ;
+    skos:altLabel "CWD survey"@en ;
+    skos:definition "Method used in the coarse woody debris survey to provide a description of the fundamental component in the forested ecosystems at TERN EP supersites." ;
+    skos:prefLabel "Coarse woody debris survey"@en ;
+    schema:citation
+        "Baker, T. R., & Chao, K. J. (2011). Manual for coarse woody debris measurement in RAINFOR plots (Version 2). RAINFOR. https://rainfor.org/wp-content/uploads/sites/129/2022/06/CWD_protocol_RAINFOR_2011_EN.pdf" ,
+        "Baker, T. R., Honorio Coronado, E. N., Phillips, O. L., Martin, J., van der Heijden, G. M. F., Garcia, M., & Silva Espejo, J. (2007). Low stocks of coarse woody debris in a southwest Amazonian forest. Oecologia, 152(3), 495-504. https://doi.org/10.1007/s00442-007-0667-5" ,
+        "Chao, K.-J., Phillips, O. L., & Baker, T. R. (2008). Wood density and stocks of coarse woody debris in a northwestern Amazonian landscape. Canadian Journal of Forest Research, 38(4), 795-805. https://doi.org/10.1139/X07-163" ,
+        "Grove, S. J., Stamm, L., & Barry, C. (2009). Log decomposition rates in Tasmanian Eucalyptus obliqua determined using an indirect chronosequence approach. Forest Ecology and Management, 258(4), 389-397. https://doi.org/10.1016/j.foreco.2008.11.006" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "Marthews, T. R., Metcalfe, D. B., Malhi, Y., Phillips, O. L., Huaraca Huasco, W., Riutta, T., Ruiz Jaen, M. C., Girardin, C. A. J., Garcia Cabrera, K., Aragao, L. E. O. C., Farfan Amezquita, F., Galiano Cabrera, D. F., Espejo, J. E. S., Rocha, W., Marthews, T. R., & Meir, P. (2011). Measuring Tropical Forest Carbon Allocation and Cycling: A RAINFOR-GEM Field Manual for Intensive Census Plots (v2.2). Global Ecosystems Monitoring network. https://rainfor.org/wp-content/uploads/sites/129/2022/06/CWD_protocol_RAINFOR_2011_EN.pdf" ,
+        "McKenzie, N., Ryan, P., Fogarty, P., & Wood, J. (2000). Sampling, measurement and analytical protocols for carbon estimation in soil, litter and coarse woody debris (National Carbon Accounting System Technical Report No. 14). Australian Greenhouse Office." ,
+        "Meggs, J. M., Forestry Tasmania, & Tasmanian RFA Environment and Heritage Technical Committee. (1996). Pilot study of the effects of modern logging practices on the decaying-log habitat in wet eucalypt forests in south-east Tasmania. Forestry Tasmania." ,
+        "Taylor, J. R. (1997). An introduction to error analysis: The study of uncertainties in physical measurements (2nd ed.). University Science Books." ,
+        "Van Wagner, C. E. (1968). The line intersect method in forest fuel sampling. Forest Science, 14(1), 20-26. https://doi.org/10.1093/forestscience/14.1.20" ;
+    tern:equipment "Calipers, measuring tape" ;
+    tern:instructions """
+<p><strong>Coarse Woody Debris </strong></p>
+<p>Both plot-based and line intercept methods are available for the measurement of Coarse Woody Debris (CWD). Plot-based methods are useful for studies that compare stocks of CWD with inputs from tree mortality within existing one hectare permanent plots. Line intercept methods are useful for assessing questions about the stocks of CWD at larger scales – for example, for assessing the degree to which the plots are representative of the wider landscape.</p>
+<p><strong>Coarse Woody Debris Line/Point Intercept Measurements </strong></p>
+<p>For each transect layout a 100m tape or graduated cord between the start and end points/pegs. Ensure the tape is: orientated to align with the grid, straight, and on the ground (where possible) and not draped over shrubs. The diameter of the CWD piece at the point of intersection by transect is measured in one of two ways: a diameter tape for suspended CWD, or measurement of the cross-sectional diameter of the vertical and horizontal axes using a retractable builders measuring tape. Each piece of CWD intersected by transects is assigned a decay class based on the decay classification described in <a href="https://doi.org/10.1016/j.foreco.2008.11.006">Grove et al. (2009)</a>.</p>
+<p><strong>Coarse Woody Debis Plot-Based Measurements </strong></p>
+<p><strong>Fallen dead trees and branches </strong></p>
+<p>The length and diameter at both ends of all pieces of fallen wood, including lianas, with diameter larger than 10 cm within the 1 ha plot should be measured. Note that:</p>
+<ul>
+<li> For logs tapering to less than 10 cm diameter, measurements are made only up to the   point where the log tapers to less than 10 cm diameter.</li>
+<li> Branches greater than 10 cm diameter attached to fallen trunks should be measured separately, in approximately linear segments.</li>
+<li> Measurements of length are made to the plot border, regardless of whether the tree is rooted inside or outside the plot.</li>
+<li> For measurements at the bases of fallen, buttressed trunks, diameters are measured above the buttress.</li>
+</ul>
+<p><strong>Standing dead stems </strong></p>
+<p>The diameter of standing dead stems is measured at 1.3 m height, or the lowest part of the trunk without buttress roots. Note that:</p>
+<ul>
+<li> The height of the standing trunk should be measured with a laser range finder.</li>
+<li> If the trunk decreases in size to below 10 cm, the height should be measured to the point where it is 10 cm diameter.</li>
+<li> The small-end diameter of broken standing trunks can be measured from the log formed by the fallen top.</li>
+</ul>
+<ul>
+<li> The dimensions of major branches &gt; 10 cm diameter still attached to a standing dead tree should be visually estimated.</li>
+<li> For stumps less than 1.3 m tall, the height and top diameter should be measured.</li>
+</ul>
+<p><strong>Coarse Woody Debris Decomposition Classes </strong></p>
+<p>The state of decomposition should be classified in the field into one of 5 classes, based on simple characteristics of the dead wood. These classes are based on the standard five point decay class system used in Tasmanian lowland wet eucalypt forest <a href="https://catalogue.nla.gov.au/Record/1450782">(Meggs, 1996)</a> and incorporating the RAINFOR five point system for closed forest <a href="https://rainfor.org/wp-content/uploads/sites/129/2022/06/CWD_protocol_RAINFOR_2011_EN.pdf">(Baker and Chao, 2011)</a>.</p>
+<p>Class 1: Recently fallen. Structurally intact or almost so; bark or small branches still attached; few signs of wood decay; wood mostly retains original colour;</p>
+<p>Class 2: Structurally less intact but still hard when kicked; small branches absent; little or no bark present; early signs of wood decay, bark loss or discoloration;</p>
+<p>Class 3: Clearly decaying but still supports its own weight; may be slightly soft when kicked; may be hollow in places; no bark; moss and fungi may be prominent;</p>
+<p>Class 4: Cannot support its own weight; soft to kick (but may still be hard in places; in which case may be extensively hollow); moss, fungi and invading roots likely;</p>
+<p>Class 5: No longer retains original shape; wood very soft or largely disintegrated; sometimes only outline visible beneath moss, invading roots.</p>
+<p><strong>Density of Decomposition Classes and Measurement of Void Space</strong></p>
+<p>A range of studies have calibrated the subjective decomposition classes in different forests in Amazonia <a href="https://doi.org/10.1139/X07-163">(Chao et al. 2008)</a>. The density values obtained for different decomposition classes are site specific but can be estimated from the species composition of the surrounding living trees <a href="https://doi.org/10.1139/X07-163">(Chao et al. 2008)</a>.  In humid, lowland neotropical forests, density of each CWD decay class (ρd, g cm-3) is closely related to the plot-level living wood density <a href="https://doi.org/10.1139/X07-163">(Chao et al. 2008)</a>. Thus, ρd was estimated as a function of the plot-average wood density of live trees. For estimating three decay class:  ρd=1 = 1.17 [ρBA j] - 0.21 and ρd=2 = 1.17 [ρBA j] - 0.31, where ρd=1 and ρd=2 represent the CWD densities in decay class (d) one and two, respectively, and ρBA j (g cm-3) is the wood density of living trees of plot j, weighted by their basal area.  For CWD in decay class three, the average value of density for debris in ‘decay class three’ from published studies of humid, lowland neotropical forests (0.29 g cm-3) can be used, as suggested by <a href="https://doi.org/10.1139/X07-163">Chao et al. (2008)</a>.</p>
+<p><strong>Calculation of Decomposed Wood Density </strong></p>
+<p><a href="https://doi.org/10.1139/X07-163">Chao et al. (2008)</a> gives estimated wood density values for different decomposition classes in tropical rainforests based on the wood density of surrounding forests. For most forests, however, site specific density for each decomposition class should be determined.</p>
+<p>For the site-specific wood density calibration of the decomposition classes, samples are taken at 5 cm length intervals from the middle of each chosen piece of CWD (Fig. 1).</p>
+<p> </p>
+<figure><img src="https://w3id.org/tern/static/ecosystem-processes-manual/latest/vegetation_manual/coarse_woody_debris/Decomposition_sampling/sampling_CWD_decomposition.png" alt="CWD sampling"/>
+<figcaption>Figure 1. Sampling CWD for calibrating the density of different decomposition classes</figcaption>
+</figure>
+<p>At each interval, a wood sample at least 30 x 30 x 30 mm in one of four randomly chosen cross sectional directions (top, bottom, left, right; Fig. 2) is taken.</p>
+<p> </p>
+<figure><img src="https://w3id.org/tern/static/ecosystem-processes-manual/latest/vegetation_manual/coarse_woody_debris/void_space_calculation/void_space.png" alt="CWD void sampling"/>
+<figcaption>Figure 2. Position of samples for calibrating density of decomposition classes and definition of void space</figcaption>
+</figure>
+<p>The volume of these samples is calculated by direct measurement using Vernier calipers in three length dimensions for a rectangular solid shape, or radius and length for a cylindrical sample. Volumes of irregular shape samples are determined by the water displacement measurement, to the nearest 0.5 mm, using a graduated plastic cylinder. For very decomposed CWD (class 4 or 5) sampling is performed in situ with a sampling container of known volume. The samples are dried at 65°C, weighed, and density calculated as dry mass divided by fresh volume.</p>
+<p><strong>Coarse Woody Debris Void Space </strong></p>
+<p>The proportion of void space of the different decomposition classes can be measured by taking cross-sectional pieces of a random sample of CWD pieces stratified by decomposition class.  Void space, defined as a region enclosed by more than 180 degrees of solid CWD, is measured as the proportion of the total area occupied by void space. This can be estimated or calculated using <a href="https://imagej.net/ij/">ImageJ</a> software.  Note that void space may extend to the exterior of the piece of CWD, for incompletely circular pieces of CWD.</p>
+<p><strong>Calculation of Coarse Woody Debris Biomass</strong></p>
+<p><strong>Biomass of Plot-Based Measurements</strong></p>
+<p><strong>Calculation of CWD Volume</strong></p>
+<p>The volume of dead palm trees and stumps should be calculated as a cylinder.<br/> For other pieces, CWD volume, V (m3) should be calculated using Smalian’s formula as:</p>
+<figure><img src="https://w3id.org/tern/static/ecosystem-processes-manual/latest/vegetation_manual/coarse_woody_debris/volume_calculation/smalian_formula.png" alt="smalian formula"/></figure>
+<p>Where L is the length of the piece of CWD and D is the diameter at either end. Smalian's formula gives the correct volume if each piece of CWD is a frustum of a quadratic paraboloid or a cylinder.</p>
+<p><strong>Calculating the Mass of Coarse Woody Debris</strong></p>
+<p>To estimate the mean mass of CWD, M (Mg ha-1), in each decomposition class, n, external CWD volume (V, m3) is multiplied by the mean proportion of solid wood (S = 1 – proportion void space) and by the wood density values (ρ, g cm-3 ≡ Mg m-3) of the different decomposition classes. If void space, wood density and volume measurements for each plot or transect are not correlated <a href="https://doi.org/10.1007/s00442-007-0667-5">(Baker et al. 2007)</a>, the standard error for M can be calculated assuming independent random errors (Taylor 1997), as:</p>
+<figure><img src="https://w3id.org/tern/static/ecosystem-processes-manual/latest/vegetation_manual/coarse_woody_debris/CWD_mass_calculation/CWD_mass_equation.png" alt="mass formula"/></figure>
+<p>The mean total mass of CWD is calculated by summing the mass of each decomposition class, and the standard error calculated conservatively as the sum of errors of the constituent classes (Taylor 1997).</p>
+<p>Biomass is calculated by the volume x wood density x the proportion of solid wood (S = 1 – proportion void space).</p>
+<p><strong>Biomass of Line/Point Intercept Measurements </strong></p>
+<p>CWD volume for each transect is calculated using the formula outlined in <a href="https://doi.org/10.1093/forestscience/14.1.20">Van Wagner (1968)</a>, where volume = 3.1415^2/(8*length of transect)*diameter*1-void space^2. CWD biomass for each transect is calculated by using the formula described in <a href="https://webarchive.nla.gov.au/awa/20040915151447/http:/pandora.nla.gov.au/pan/23322/20020220-0000/www.greenhouse.gov.au/ncas/files/pdfs/tr14final.pdf">McKenzie et al. (2000)</a>, where biomass = volume*wood density. The mean CWD volume and biomass values are then calculated at the site level.</p>
+"""^^rdf:HTML ;
+    tern:purpose "Coarse woody debris (CWD) is a fundamental component of forested ecosystems, providing habitat for organisms and play an important role in nutrient cycling and carbon storage. Collecting such data will be useful for describing each ecosystem, for detecting future change, and to contribute towards addressing crossSuperSite level questions." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/6409fafb-7e9e-4f91-9bfa-06738fbcf0f5>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "To assess the presence of mistletoe on plants within the plot for assessing the productivity heterogeneity of the woodland systems." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Boer, M. & Pendall, E. (2022). Cumberland Plain Stem Diameter, Height and Aboveground Woody Biomass Data. Version 1.0. Terrestrial Ecosystem Research Network. Dataset. https://portal.tern.org.au/metadata/35bdcb46-17f6-455d-9a98-b540b98e9aea" ,
+        "Watson, D. M., & Herring, M. (2012). Mistletoe as a keystone resource: an experimental test. Proceedings of the Royal Society B: Biological Sciences, 279(1743), 3853-3860. https://doi.org/10.1098/rspb.2012.0856" ;
+    skos:altLabel "Cover of mistletoe"@en ;
+    skos:definition "To assess the presence of mistletoe on plants within the plot for assessing the productivity heterogeneity of the woodland systems." ;
+    skos:prefLabel "Mistletoe cover"@en ;
+    schema:citation
+        "Boer, M. & Pendall, E. (2022). Cumberland Plain Stem Diameter, Height and Aboveground Woody Biomass Data. Version 1.0. Terrestrial Ecosystem Research Network. Dataset. https://portal.tern.org.au/metadata/35bdcb46-17f6-455d-9a98-b540b98e9aea" ,
+        "Watson, D. M., & Herring, M. (2012). Mistletoe as a keystone resource: an experimental test. Proceedings of the Royal Society B: Biological Sciences, 279(1743), 3853-3860. https://doi.org/10.1098/rspb.2012.0856" ;
+    tern:instructions "<p>The percentage of mistletoe infestation on individual plants is performed by visual inspection. The mistletoe extent is categorised into the following groups: <br/>0%, <br/>&lt;20% mistletoe cover,<br/> 20-40% mistletoe cover, <br/>40-60% mistletoe cover,<br/> 60-80% mistletoe cover, and <br/>81-100% mistletoe cover.</p>"^^rdf:HTML ;
+    tern:purpose "To calculate the cover of mistletoe infestation on individal plants in Boer and Pendall (2022). Mistletoe cover serves as a keystone resource, supporting broader biodiversity such as birds through both nesting structure and nutrient enrichment from litter-fall (Watson and Herring 2012). Measuring it gives ecologists an efficient, field-friendly proxy for productivity heterogeneity, particularly valuable in low-productivity woodland systems." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/7a3f0244-7831-491c-8a02-feaac46744fe>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "A ground-based mobile laser scanning (MLS) method using a backpack-mounted Emesent Hovermap unit to capture terrestrial LiDAR point cloud data across native forest plots. An operator walks a spiral path through each plot to record forest structure, from which individual tree location, stem diameter, and height are extracted and cross-checked against manual field measurements. Developed and piloted by Interpine Group Ltd for the NSW Natural Resources Commission's Forest Monitoring and Improvement Program (Project FE3) in April 2021, across 15 native forest plots (18 scanned sites) on the NSW coast, as a faster alternative to conventional hand-measured forest inventory." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Bennett, L.T., Aponte, C., Tolhurst, K.G., Löw, M. and Baker, T.G. (2013) 'Decreases in standing tree-based carbon stocks associated with repeated prescribed fires in a temperate mixed-species eucalypt forest', Forest Ecology and Management, 306, pp. 243–255. https://doi.org/10.1016/j.foreco.2013.06.036" ,
+        "Gonzalez, S., West, S., Auge, P., Herries, D., Hill, B., McRae, C. and Tioke, N. (2021) NRC Hovermap Analysis 2021 [PowerPoint presentation]. Rotorua: Interpine Group Ltd" ,
+        "Hill, B., Herries, D., Li, J., Lusk, M., Auge, P. and Gonzalez, S. (2021) MLS Data Collection – Native Forest: Service Update [PowerPoint presentation]. Rotorua: Interpine Group Ltd." ,
+        "Interpine Group Ltd (2021) Hovermap MLS - LiDAR Delivery: NRC April 2021. Rotorua: Interpine Group Ltd." ,
+        "Natural Resources Commission (2021) Project FE3: Mobile laser scanning of NSW native forests. NSW Government. Available at: https://www.nsw.gov.au/departments-and-agencies/natural-resources-commission/forest-programs/cross-tenure/project-fe3" ,
+        "Natural Resources Commission (2022) NSW Forest Monitoring and Improvement Program: Ground Based Lidar Pilot [video]. Vimeo. Available at: https://vimeo.com/716648116" ,
+        "Paul, K.I., Roxburgh, S.H., England, J.R., Ritson, P., Hobbs, T., Brooksbank, K., Raison, R.J., Larmour, J.S., Murphy, S., Norris, J., Neumann, C., Lewis, T., Jonson, J., Carter, J.L., McArthur, G., Barton, C. and Rose, B. (2013) 'Development and testing of allometric equations for estimating above-ground biomass of mixed-species environmental plantings', Forest Ecology and Management, 310, pp. 483–494. https://doi.org/10.1016/j.foreco.2013.08.054" ,
+        "Zanne, Amy E.; Lopez-Gonzalez, G.; Coomes, David A. et al. (2009). Data from: Towards a worldwide wood economics spectrum [Dataset]. Dryad. https://doi.org/10.5061/dryad.234" ;
+    skos:altLabel "NSW LIDAR sampling methods for vegetation"@en ;
+    skos:definition "A ground-based mobile laser scanning (MLS) method using a backpack-mounted Emesent Hovermap unit to capture terrestrial LiDAR point cloud data across native forest plots. An operator walks a spiral path through each plot to record forest structure, from which individual tree location, stem diameter, and height are extracted and cross-checked against manual field measurements. Developed and piloted by Interpine Group Ltd for the NSW Natural Resources Commission's Forest Monitoring and Improvement Program (Project FE3) in April 2021, across 15 native forest plots (18 scanned sites) on the NSW coast, as a faster alternative to conventional hand-measured forest inventory." ;
+    skos:prefLabel "NSW LIDAR vegetation sampling methods"@en ;
+    schema:citation
+        "Bennett, L.T., Aponte, C., Tolhurst, K.G., Löw, M. and Baker, T.G. (2013) 'Decreases in standing tree-based carbon stocks associated with repeated prescribed fires in a temperate mixed-species eucalypt forest', Forest Ecology and Management, 306, pp. 243–255. https://doi.org/10.1016/j.foreco.2013.06.036" ,
+        "Gonzalez, S., West, S., Auge, P., Herries, D., Hill, B., McRae, C. and Tioke, N. (2021) NRC Hovermap Analysis 2021 [PowerPoint presentation]. Rotorua: Interpine Group Ltd" ,
+        "Hill, B., Herries, D., Li, J., Lusk, M., Auge, P. and Gonzalez, S. (2021) MLS Data Collection – Native Forest: Service Update [PowerPoint presentation]. Rotorua: Interpine Group Ltd." ,
+        "Interpine Group Ltd (2021) Hovermap MLS - LiDAR Delivery: NRC April 2021. Rotorua: Interpine Group Ltd." ,
+        "Natural Resources Commission (2021) Project FE3: Mobile laser scanning of NSW native forests. NSW Government. Available at: https://www.nsw.gov.au/departments-and-agencies/natural-resources-commission/forest-programs/cross-tenure/project-fe3" ,
+        "Natural Resources Commission (2022) NSW Forest Monitoring and Improvement Program: Ground Based Lidar Pilot [video]. Vimeo. Available at: https://vimeo.com/716648116" ,
+        "Paul, K.I., Roxburgh, S.H., England, J.R., Ritson, P., Hobbs, T., Brooksbank, K., Raison, R.J., Larmour, J.S., Murphy, S., Norris, J., Neumann, C., Lewis, T., Jonson, J., Carter, J.L., McArthur, G., Barton, C. and Rose, B. (2013) 'Development and testing of allometric equations for estimating above-ground biomass of mixed-species environmental plantings', Forest Ecology and Management, 310, pp. 483–494. https://doi.org/10.1016/j.foreco.2013.08.054" ,
+        "Zanne, Amy E.; Lopez-Gonzalez, G.; Coomes, David A. et al. (2009). Data from: Towards a worldwide wood economics spectrum [Dataset]. Dryad. https://doi.org/10.5061/dryad.234" ;
+    tern:equipment "Hovermap Mobile Laser Scanner (MLS)" ;
+    tern:instructions "<p><strong>Field Capture</strong></p><p>Conducted using a backpack-mounted Hovermap mobile laser scanner. The operator walks a continuous spiral path through the plot (from centre outward or outward-to-centre) to ensure even coverage; a steady pace supports the SLAM algorithm in building an accurate trajectory and point cloud. A single scan takes approximately 10 minutes. Where a plot is scheduled for a repeat scan, this procedure is repeated to produce a second dataset. Alongside the LiDAR capture, complementary manual field measurements are recorded to support later verification of the scan-derived results. Raw data, including images and scans, can be found here: <a href=\"https://data.tern.org.au/gov/nsw/forest_plots_ground_based_lidar/\">https://data.tern.org.au/gov/nsw/forest_plots_ground_based_lidar/</a></p><p><strong>Data Upload and Processing</strong></p><p><span>Raw point cloud and trajectory files are uploaded to a shared cloud location (Azure) accessible to both field and analysis teams. The point cloud is classified into ground and non-ground returns, clipped to the plot boundary buffer, and normalised so ground points equal zero. Individual trees are segmented and assigned a unique ID, and tree location, stem diameter (including DBH), and stem profile data are extracted from the segmented point cloud and associated GIS files.</span></p><p><strong>Above-ground Biomass Calculation</strong></p><p><span>Wood density values are added to extracted stem data using the <a href=\"https://datadryad.org/stash/dataset/doi:10.5061/dryad.234\">global wood density database</a> (Zanne et al., 2009). Above-ground biomass (AGB) is calculated using either genus-specific or generic allometric equations (<a href=\"https://www.sciencedirect.com/science/article/pii/S0378112713005811?via%3Dihub\">Paul et al., 2013</a>). Dead standing trees have their AGB multiplied by 0.85 (<a href=\"https://www.sciencedirect.com/science/article/pii/S0378112713004040?via%3Dihub\">Bennett et al., 2013</a>). LiDAR-derived location, diameter, and height are compared against manually recorded field data for verification.</span></p><p>Definitions and codes for variables can be found here: <a href=\"https://linkeddata.tern.org.au/viewer/tern/id/http://linked.data.gov.au/def/tern-cv/92f3025f-e337-4f26-a3be-26f7ad0b3ced\">NSW LIDAR categorical variables</a></p>"^^rdf:HTML ;
+    tern:purpose "Conventional native forest inventory relies on manual field measurement, which is time- and labour-intensive, particularly across steep, dense, or remote coastal forest terrain. This method was developed to test whether SLAM-based mobile laser scanning could deliver comparably accurate tree location, diameter, and height data far more efficiently (~10 minutes per plot versus manual crew time), supporting a more scalable, repeatable evidence base for the state-wide NSW forest plot network under the Forest Monitoring and Improvement Program. Standardising this capture method matters for enabling consistent, comparable measurements across many plots and future repeat surveys, and for supporting downstream automated/AI-based feature extraction from the resulting point clouds. The approach draws on Emesent's Hovermap MLS platform, already used in mining, and infrastructure survey contexts, adapted here specifically for native (non-plantation) forest conditions, which the pilot found still requires further method refinement (e.g. height-estimation validation) before being adopted as a routine replacement for manual mensuration." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/7ca60204-4134-4102-b382-41fb239d9911>
+    a skos:Collection ;
+    dcterms:created "2020-10-28T06:28:01"^^xsd:dateTime ;
+    dcterms:modified "2026-09-10T05:11:15"^^xsd:dateTime ;
+    skos:member <http://linked.data.gov.au/def/tern-cv/1ae719f6-93f2-494c-822d-2631b1d3e6c3> ;
+    skos:prefLabel "Methods for TERN AusPlots derived parameters"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/8714be2a-c53b-435a-abe4-f2393a741185>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2020-06-23T05:54:35.828000+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Hutchinson, M.F. and Xu, T. 2010. ANUCLIM Version 6.1 User Guide. Fenner School of Environment and Society, Australian National University, Canberra. Available for free download at https://fennerschool.anu.edu.au/files/anuclim61.pdf"@en ;
+    skos:definition "Average daily maximum/minimum temperature of each month, for the Australian continent between 1970-2014."@en ;
+    skos:prefLabel "ANUCLIM derived temperature data"@en ;
+    schema:citation "Hutchinson, M.F. and Xu, T. 2010. ANUCLIM Version 6.1 User Guide. Fenner School of Environment and Society, Australian National University, Canberra. Available for free download at https://fennerschool.anu.edu.au/files/anuclim61.pdf"@en ;
+    tern:equipment "ANUCLIM Version 6.1 software package." ;
+    tern:instructions "Modelled by expressing each monthly value as a difference anomaly with respect to the gridded 1976-2005 mean daily maximum/minimum temperature for each month as provided by ANUClimate_v1-0_temperature-max_monthly-mean_0-01deg_1976-2005 (and min). The monthly anomalies were interpolated by trivariate thin plate smoothing spline functions of longitude, latitude and vertically exaggerated elevation using ANUSPLIN Version 4.5. Monthly data values were calculated from Bureau of Meteorology daily data at stations where there were at least 25 days of record, giving an average of 634 data points per month between 1970 and 2014. Automated quality assessment rejected on average 2 data values per month with extreme studentised residuals. The root mean square of all individual cross validation residuals provided by the spline analysis is 0.73 degrees Centigrade. A comprehensive assessment of the analysis and the factors contributing to the quality of the final interpolated grids is in preparation." ;
+    tern:purpose "To compute the average daily maximum/minimum temperature of each month for Australia using the ANUclimate software package. Daily temperature regulates rates of plant growth and determines critical conditions such as frost on flowering and fruiting. " ;
+    tern:scope "For the Australian continent between 1970-2014." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/87456862-f365-4005-8a30-267bb9b715e5>
+    a
+        skos:Concept ,
+        tern:Method ;
+    rdfs:label "StarDot IP Digital Camera" ;
+    dcterms:created "2020-09-30T15:34:02+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    skos:definition "core 1 ha - one hectare plot" ;
+    skos:prefLabel "StarDot IP Digital Camera" ;
+    schema:citation "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    tern:equipment """<p><strong>Tropical sites (wet):</strong></p>
+<ul>
+<li>DOM-­SEC5IR NetCam Dome 5MP 4-­‐12mm Lens, Day/Night</li>
+</ul>
+<p><strong>Non-­tropical sites:</strong></p>
+<ul>
+<li>CAM-­SEC5IR-­B – StarDot NetCam SC5 IR (standard IP camera)</li>
+<li>5-­10mm IR/megapixel lens</li>
+<li>Heavy Duty Outdoor enclosure (ENC-­‐OUTD)</li>
+</ul>"""^^rdf:HTML ;
+    tern:instructions """<h5>Camera Details</h5><p>
+
+</p><p>Installation of the camera needs to ensure that an appropriate water proof enclosure and water proof cabling is supplied with the camera. For dome cameras, we recommend adding significant quantities of waterproof silicon sealant between the dome mount and the camera, both above and below the waterproof mounting gasket as well as covering the mounting screws on the top of the camera mount with sealant. The back of the mount where it attaches to the pole is closed as per normal mounting instructions and the cable pass-­through holes are not sealed. Fill the cavity at the top of the camera mount and the space between the cable pass-­through panel and the inside of the camera mount with 2 pieces of foam from the camera packaging to provide an additional barrier to water entry into the camera. This provides a solid waterproof seal for the main part of the camera while permitting moisture to escape the housing and reducing water ingress points from the back of the camera where the wires come out.</p>
+<p> </p>
+<p>For non-­tropical installations a standard box camera can be used with the StarDot heavy duty housing. Note that this housing is not environmentally sealed but has been widely tested in extreme (non-tropical) environments. For locations that require a locking housing an alternative housing must be used.</p>
+<h5>StarDot Camera Overstorey Orientation</h5>
+<p>The camera orientation is as for the WingScapes set up – canopy mount.</p>
+<h5>StarDot Camera Settings</h5>
+<p>The timelapse images are collected as follows:</p>
+<p><img src="https://w3id.org/tern/static/supersites-veg-protocol/v1.21.0/stardot_camera_settings_latest.PNG" alt="StarDot camera settings_latest" width="80%"/></p>
+<p>Camera is configured to auto-­ftp an image over an Ethernet connection to a central server through modem connectivity.</p>
+<p>Camera requires 12v nominal input (~0.5A/4w power usage)</p>
+<ul>
+<li>Capture interval can be lengthened or image size can be reduced if cellular data requirements limit amount of data that can be</li>
+</ul>
+
+"""^^rdf:HTML ;
+    tern:purpose "To acquire time-lapse photography of the vegetation at the site." ;
+    tern:scope """<ol>
+<li>Three cameras per site</li>
+<li>The cameras and solar panels are small (12.5 x 17 cm and 15 x 15 cm, respectively). However, we need to minimize any light</li>
+<li>Camera ecosystem 1 and 2: install one oblique, one nadir at the top of the tower</li>
+<li>Camera understory 3: Install at 3 m oblique looking oblique towards the south towards the South with the sun behind the &quot;observer&quot; (less shadows and glare).</li>
+</ol>"""^^rdf:HTML ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/8aa34050-362d-408f-b9d0-5bb3a4c48ba0>
+    a skos:Collection ;
+    dcterms:created "2022-06-28T04:32:30"^^xsd:dateTime ;
+    dcterms:description "This method collection includes the methods used across the Three Parks Savanna Fire-effects Plot Network in Kakadu, Litchfield and Nitmiluk National Parks." ;
+    dcterms:modified "2026-10-07T23:47:01"^^xsd:dateTime ;
+    dcterms:source "Russell-Smith, J., Gillespie, G., & Jacklyn, P. (2017). Three Parks Savanna Fire-effects Plot Network: Plot-based Vegetation Sampling Data, Northern Territory, Australia, 1994-2016 [Data set]. ANU Data Commons. https://doi.org/10.25911/5c3d75bbca1c0" ;
+    skos:member <http://linked.data.gov.au/def/tern-cv/0b6a90b0-be5c-41e1-aa34-0bc36fe4415a> ;
+    skos:prefLabel "Three Parks Savanna fire-effects plot network methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/8eb4a318-7768-4300-bf01-716bd6cf70d8>
+    a
+        skos:Concept ,
+        tern:Method ;
+    rdfs:label "AusCover WingScapes RGB Digital Camera Set Up" ;
+    dcterms:created "2020-09-30T11:35:25+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    skos:definition "core 1 ha - one hectare plot" ;
+    skos:prefLabel "AusCover WingScapes RGB Digital Camera Set Up" ;
+    schema:citation "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    tern:equipment """<ul>
+<li>WS camera (3)</li>
+<li>Solar panel (3) Straps and Velcro</li>
+<li>Camera mounting bracket (3) Batteries (3x6 C-­batteries)</li>
+<li>SD card (6). Therefore you are able to swap the cards.</li>
+<li>Compass &amp; clinometer</li>
+</ul>"""^^rdf:HTML ;
+    tern:instructions """
+<h5>Camera properties</h5>
+<p>Lens Field of View Low, High, Max: 43 Degrees</p>
+<p><img src="https://w3id.org/tern/static/supersites-veg-protocol/v1.21.0/wingscapes_camera_properties.PNG" alt="Wingscapes Field of View" width="80%"/></p>
+<h5>Camera &quot;program&quot;</h5>
+<p><img src="https://w3id.org/tern/static/supersites-veg-protocol/v1.21.0/wingscapes_camera_program.PNG" alt="Wingscapes camera program" width="80%"/></p>
+<h5>Radiation Footprint</h5>
+<p>Understory camera should be placed outside the footprint of the radiation sensor. LWup fov 180 deg and SWup 150 deg. Instrument installed 20 m at height.</p>
+<p>R = 2*20*tan(75) = 149 m</p>
+<p>R = 2*20*tand(88) = 1145.5 m R = 2*20*tand(89) = 2291.6 m</p>
+"""^^rdf:HTML ;
+    tern:purpose "To acquire time-lapse photography of the vegetation at the site." ;
+    tern:scope """<ol>
+<li>Three cameras per site</li>
+<li>The cameras and solar panels are small (12.5 x 17 cm and 15 x 15 cm, respectively). However, we need to minimize any light</li>
+<li>Camera ecosystem 1 and 2: install one oblique, one nadir at the top of the tower</li>
+<li>Camera understory 3: Install at 3 m oblique looking towards South with the sun behind the &quot;observer&quot; (less shadows and glare).</li>
+</ol>"""^^rdf:HTML ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/915ac10d-4a07-4da3-ab69-b8209356ddbf>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "To investigate spatial and seasonal variations in leaf traits and their relationships across Australian ecosystems to improve Dynamic Global Vegetation Models (DGVMs) by providing accurate characterization of leaf traits to effectively model carbon exchange, vegetation distribution, and carbon, water, and energy budgets." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Bloomfield, KJ, Cernusak, LA, Eamus, D, et al. A continental-scale assessment of variability in leaf traits: Within species, across sites and between seasons. Funct Ecol. 2018; 32: 1492–1506. https://doi.org/10.1111/1365-2435.13097" ;
+    skos:altLabel "Leaf traits"@en ;
+    skos:definition "To investigate spatial and seasonal variations in leaf traits and their relationships across Australian ecosystems to improve Dynamic Global Vegetation Models (DGVMs) by providing accurate characterization of leaf traits to effectively model carbon exchange, vegetation distribution, and carbon, water, and energy budgets." ;
+    skos:prefLabel "Leaf functional traits"@en ;
+    schema:citation "Bloomfield, KJ, Cernusak, LA, Eamus, D, et al. A continental-scale assessment of variability in leaf traits: Within species, across sites and between seasons. Funct Ecol. 2018; 32: 1492–1506. https://doi.org/10.1111/1365-2435.13097" ;
+    tern:instructions "<p><strong>Leaf Sampling description</strong><br/>The plants measured were selected to include locally dominant species and to provide a wide range of leaf morphology. At each visit, young, fully developed leaves from two sun-exposed branches were chosen.</p><p><strong>Leaf gas exchange</strong><br/>Leaf gas exchange measurements were concentrated in the morning. Sun exposed branches were excised and the cut end of the branches immediately placed in a bucket and then recut under water to re-establish the xylem water column. For each leaf, approximately light-saturated (1500 µmol photons m-2 s-1) measures of net photosynthesis were taken at ambient CO2 concentration, 400 µmol mol-1 (ppm) and then at 1500 ppm. The leaf was next wrapped in aluminium foil for 30 minutes before respiration in darkness was measured, still at 400 ppm CO2. Air flow was held constant and a constant chamber block temperature was adopted, set marginally (ca. 1°C) higher than expected morning air temperatures to counter the effect of transpirational cooling and to ensure leaf and ambient air temperatures were similar. Gas exchange measurements were recorded using a portable photosynthesis system (Li-Cor 6400, Li-Cor, Lincoln, NE, USA), using a 6 cm2 chamber fitted with a red-blue light source (Li-Cor 6400-02B LED)</p><p><strong>Leaf are and dried mass</strong><br/>On completion of the gas exchange measurements leaves were weighed for fresh mass and scanned for leaf area before being dried in an oven at 70 °C for a minimum of 48 hours, after which their dry mass was recorded.</p><p><strong>Leaf chemistry</strong><br/>Oven-dried leaf material was used for determination of total leaf nitrogen and phosphorus: dried ground leaf material was hot-digested in acid-peroxide before colorimetric analysis using a flow injection system.<br/>All leaf trait data are mean values of leaves collected from the same branch.</p>"^^rdf:HTML ;
+    tern:purpose "<p>Assessing infraspecific and seasonal variability in leaf traits can help develop our understanding of both vegetation distribution and providing Dynamic Global Vegetation Models with an accurate representation of carbon, water and energy budgets. Earlier DGVM approaches often simplify leaf traits by assigning single values to plant functional types (PFTs) or assuming fixed trait-trait relationships, which overlooks potential sources of variation like climate seasonality and intraspecific variability (ITV). The study highlights that ignoring ITV can lead to inaccurate predictions of species composition changes under climate change and that existing models perform poorly in simulating seasonal carbon fluxes, especially in ecosystems with pronounced seasonal variations.</p> <p>The study was conducted at seven Terrestrial Ecosystem Research Network (TERN) SuperSites across Australia. These sites were chosen to represent a wide range of vegetation and environmental conditions, with a particular focus on rainfall and temperature variability. The sites were categorized into three clusters: <br/>Arid: Alice Mulga, Calperum Mallee, and Great Western Woodlands <br/>Temperate: Cumberland Plain and Warra <br/>Tropical: Daintree and Robson Creek</p>"^^rdf:HTML ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/a3a41c41-f74e-48ec-b11c-78de3c99ce35>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "Covers the estimation of standing above ground biomass (AGB) for each core 1 ha plot, using the most appropriate method available for the vegetation type, incorporating DBH, height, and wood density values, calibrated where possible against clip plot harvests. References Chave et al. (2014) as the recommended allometric approach for tropical forest sites." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Beets, P.N., Kimberley, M.O., Oliver, G.R., Pearce, S.H., Graham, J.D. & Brandon, A. 2012. Allometric equations for estimating carbon stocks in natural forest in New Zealand. Forests, 3(3), 818–839. https://doi.org/10.3390/f3030818" ,
+        "Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M.S., Delitti, W.B.C., Duque, A., Eid, T., Fearnside, P.M., Goodman, R.C., Henry, M., Martínez-Yrízar, A., Mugasha, W.A., Muller-Landau, H.C., Mencuccini, M., Nelson, B.W., Ngomanda, A., Nogueira, E.M., Ortiz-Malavassi, E., Pélissier, R., Ploton, P., Ryan, C.M., Saldarriaga, J.G. & Vieilledent, G. 2014. Improved allometric models to estimate the aboveground biomass of tropical trees. Global Change Biology, 20, 3177–3190. https://doi.org/10.1111/gcb.12629" ,
+        "Forrester, D.I., Bauhus, J. & Khanna, P.K. 2004. Growth dynamics in a mixed-species plantation of Eucalyptus globulus and Acacia mearnsii. Forest Ecology and Management, 193, 81–95. https://doi.org/10.1016/j.foreco.2004.01.024" ,
+        "Harcombe, P.A., Allen, R.B., Wardle, J.A. & Platt, K.H. 1998. Spatial and temporal patterns in stand structure, biomass, growth, and mortality in a monospecific Nothofagus solandri var. cliffortioides forest in New Zealand. Journal of Sustainable Forestry, 6, 313–345. https://doi.org/10.1300/J091v06n03_06" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "Sohn, J., McElhinny, C., Grove, S.J., Hilbig, E. & Bauhus, J. 2013. A simplified inventory approach for estimating carbon in coarse woody debris in high-biomass forests. Papers and Proceedings of the Royal Society of Tasmania, 147, 15–24. https://doi.org/10.26749/rstpp.147.15" ,
+        "Temesgen, H., v. Gadow, K. 2004. Generalized height–diameter models—an application for major tree species in complex stands of interior British Columbia. Eur J Forest Res 123, 45–51. https://doi.org/10.1007/s10342-004-0020-z" ,
+        "Walker, B.B. & Candy, S.G. 1982. In Tasmanian Rainforests: Recent Research Results: Papers Presented at a Symposium, November 1982, organised by the Forest Ecology Research Fund. Hobart: Committee of Management, Forest Ecology Research Fund." ;
+    skos:altLabel "Stem level measurement methods"@en ;
+    skos:definition "Covers the estimation of standing above ground biomass (AGB) for each core 1 ha plot, using the most appropriate method available for the vegetation type, incorporating DBH, height, and wood density values, calibrated where possible against clip plot harvests. References Chave et al. (2014) as the recommended allometric approach for tropical forest sites." ;
+    skos:prefLabel "Standing above ground biomass methods"@en ;
+    schema:citation
+        "Beets, P.N., Kimberley, M.O., Oliver, G.R., Pearce, S.H., Graham, J.D. & Brandon, A. 2012. Allometric equations for estimating carbon stocks in natural forest in New Zealand. Forests, 3(3), 818–839. https://doi.org/10.3390/f3030818" ,
+        "Chave, J., Réjou-Méchain, M., Búrquez, A., Chidumayo, E., Colgan, M.S., Delitti, W.B.C., Duque, A., Eid, T., Fearnside, P.M., Goodman, R.C., Henry, M., Martínez-Yrízar, A., Mugasha, W.A., Muller-Landau, H.C., Mencuccini, M., Nelson, B.W., Ngomanda, A., Nogueira, E.M., Ortiz-Malavassi, E., Pélissier, R., Ploton, P., Ryan, C.M., Saldarriaga, J.G. & Vieilledent, G. 2014. Improved allometric models to estimate the aboveground biomass of tropical trees. Global Change Biology, 20, 3177–3190. https://doi.org/10.1111/gcb.12629" ,
+        "Forrester, D.I., Bauhus, J. & Khanna, P.K. 2004. Growth dynamics in a mixed-species plantation of Eucalyptus globulus and Acacia mearnsii. Forest Ecology and Management, 193, 81–95. https://doi.org/10.1016/j.foreco.2004.01.024" ,
+        "Harcombe, P.A., Allen, R.B., Wardle, J.A. & Platt, K.H. 1998. Spatial and temporal patterns in stand structure, biomass, growth, and mortality in a monospecific Nothofagus solandri var. cliffortioides forest in New Zealand. Journal of Sustainable Forestry, 6, 313–345. https://doi.org/10.1300/J091v06n03_06" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites Vegetation Monitoring Protocols. Australia. https://doi.org/10.4227/05/56134C1310F16" ,
+        "Sohn, J., McElhinny, C., Grove, S.J., Hilbig, E. & Bauhus, J. 2013. A simplified inventory approach for estimating carbon in coarse woody debris in high-biomass forests. Papers and Proceedings of the Royal Society of Tasmania, 147, 15–24. https://doi.org/10.26749/rstpp.147.15" ,
+        "Temesgen, H., v. Gadow, K. 2004. Generalized height–diameter models—an application for major tree species in complex stands of interior British Columbia. Eur J Forest Res 123, 45–51. https://doi.org/10.1007/s10342-004-0020-z" ,
+        "Walker, B.B. & Candy, S.G. 1982. In Tasmanian Rainforests: Recent Research Results: Papers Presented at a Symposium, November 1982, organised by the Forest Ecology Research Fund. Hobart: Committee of Management, Forest Ecology Research Fund." ;
+    tern:equipment "Diameter tape, Laser range finder, Measuring pole" ;
+    tern:instructions """<p><strong>Diameter measurements</strong></p>
+<p>Diameter measurements were performed on all trees &gt; 5 cm diameter within the 1 ha plots, following the TERN SuperSite Vegetation Monitoring Protocols (Karan 2020).</p>
+<p>For the Alice Mulga and Calperum Mallee sites stem diameter was measured at 10 cm above the ground level (D10).  The following measurement rules were applied to these sites:</p>
+<ol>
+<li>Stem diameters are measured in centimetres at 10 cm (D10) from the ground on the uphill side of the stem with a diameter tape of calliper accurate to 0.1 cm. Stems with diameter &lt;5 cm are not included.</li>
+<li>Stems leaning &gt;45 degrees are measured 10 cm along the stem along the underside of the stem.</li>
+<li>Where there is a reason why no measurement can be made, a visual estimation of the D10 is made.</li>
+<li>Stems with a swelling or deformity that precludes taking a normal D10 measurement are measured above or below the deformity. If the deformity continues to the ground then the measurement is taken above the deformity.</li>
+<li>Where the trunk is irregular, damaged, deformed or fluted at all heights, the diameter is taken at 10 cm.</li>
+<li>Stems that fork above 10 cm are measured below the fork where the stem is not swollen or deformed. Stems that fork below 10 cm are measured as separate stems, at or close to 10 cm.</li>
+<li>Vines are measured 10 cm along the stem after they left the ground. The height of a vine is recorded as the estimated length of the stem and was generally higher than the host stem. Vines are mapped where they are considered to originate.</li>
+</ol>
+<p> For all other sites, diameter at breast height (DBH) was measured at 1.3 m above the ground.  The following rules were applied: </p>
+<ol>
+<li>Stems leaning &gt; 45° are measured 1.3 m along the stem along the underside of the stem.</li>
+<li>Vines are to be pulled away from the stem before measuring where possible. Where a vine cannot be pulled away from a stem or the tape cannot be slipped under the vine, the stem is to be measured with callipers.</li>
+<li>Stems with a swelling or deformity that precludes taking a normal DBH measurement at 1.3 m will be measured above or below the deformity. If the deformity continues to &lt; 1 m above the ground then the measurement is to be taken above the deformity. The point of measurement (POM) is noted and painted.</li>
+<li>Stems with buttresses are to be measured at least 1 m above the highest buttress. Smaller specimens of particular species that are known to exhibit buttressing when they grow larger are measured at a higher POM to account for future buttressing. In this case the POM is decided on by the team leader.</li>
+<li>Where the trunk is irregular, deformed or fluted at all heights, the POM should be at 1.3 m.</li>
+<li>If there is a reason why no measurement can be made, a DBH must be estimated and noted. This occurs when stems have large and high buttresses and when large stems have many vines or strangler figs around them.</li>
+<li>Stems that fork above 1.3 m will be measured below the fork where the stem is not swollen or deformed.</li>
+<li>Stems that fork below 1.3 m will be treated as separate stems, at or close to 1.3 m. Order of measurement will be from largest to smallest stem.</li>
+<li>Palms, ferns and grass trees are included if the stem is ≥ 10 cm DBH (at 1.3 m) below the lowest living leaf base.</li>
+<li>Dead stems are to be measured and mapped but not painted and tagged.</li>
+<li>Lianas/vines are measured 1.3 m along the stem after they leave the ground. The height of a liana will be the estimated length of the stem and will generally be higher than the host stem. They are mapped where they are considered to originate.</li>
+<li>The total DBH of strangler figs with more than one stem (the usual case) will be estimated and the POM noted and painted.</li>
+<li>Codes are recorded for unusual measurements: leaning &gt; 45° (L), snapped above POM (S), near dead or sick (N), rough hollow or dead side at POM (R), multi-stemmed (M), estimated DBH (E), callipers used for DBH (C).</li>
+</ol>
+<p><strong>Height measurements</strong></p>
+<p>For each measured tree or stem the height was recorded as the length of the stem from ground to highest leaf, not height above ground level. Heights for easily visible and larger stems are measured using a laser range finder (e.g Nikon Forestry 550 hypsometer) or measuring pole. The heights of all other stems are estimated by comparing to the measured stems or predicted using regression analysis of diameter and height (see Temesgen and Gadow (2004) for example).  Heights were recorded to the nearest 1 m</p>
+<p><strong>Wood density</strong></p>
+<p>For the Robson Creek, Cape Tribulation, Cow Bay and Samford Peri-Urban sites, species wood density values were sourced from a database of species of northern Australia (CSIRO, unpublished).</p>
+<p><strong>Basal area</strong></p>
+<p>In the Litchfield and Great Western Woodlands sites, basal area was calculated as pi/4*Diameter at breast height^2.</p>
+<p><strong>Sapwood area</strong></p>
+<p>In the Great Western Woodlands site, sapwood area was calculated as: 0.42*exp(-0.003*10*Diameter at breast height)*basal area.</p>
+<p><strong>Plant volume</strong></p>
+<p>In the Warra Tall Eucalypt site, plant volume was calculated using species specific allometric equations (source):</p>
+<p><em>Acacia melanoxylon</em>: Forrester et al. (2004)</p>
+<p><em>Dicksonia antarctica</em>: Beets et al. (2012)</p>
+<p><em>Eucalyptus obliqua</em>: Forestry Tasmania inventory data (unpublished)</p>
+<p><em>Eucalyptus lucida</em>: Walker and Candy (1982)</p>
+<p><em>Phyllocladus aspleniifolius</em>: Walker and Candy (1982)</p>
+<p><em>Pomaderris apetala</em>: (No published volume model. Used a conic volume (stem above 1.3 m) and cylindric volume (stem below 1.3m)</p>
+<p><em>Atherosperma moschatum</em>: (No published volume model. Used a conic volume (stem above 1.3 m) and cylindric volume (stem below 1.3m)</p>
+<p><em>Nothofagus cunninghamii: </em>Harcomb et al. (1997)</p>
+<p>Standing dead trees: Sohn et al. (2013)</p>"""^^rdf:HTML ;
+    tern:purpose "Standing AGB is a key derived measure of carbon stock and ecosystem structure, feeding directly into carbon cycling and biomass change assessments across the SuperSite network. Rather than prescribing a single fixed formula, the method allows the most appropriate published allometric method to be applied per vegetation type, since biomass equations are known to be sensitive to forest type, wood density, and regional calibration, while still anchoring estimates to a widely validated reference (Chave et al. 2014) to support consistency and comparability across sites." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/b36be8eb-2877-4370-aca3-b8000beb6335>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2026-07-02T00:31:44"^^xsd:dateTime ;
+    dcterms:description "Marker horizons (MH) are established by laying a thin, distinguishable layer (feldspar, mesh, or tiles) on the existing sediment surface at fixed monitoring stations. At each subsequent visit, a small core or pit is excavated through the layer to measure the thickness of new sediment deposited above it, providing a direct rate of vertical accretion. This method is applicable across supratidal forest, mangrove, and saltmarsh settings, making it a widely used tool for monitoring surface accretion in coastal wetlands." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Cahoon, D. R. & Turner, R. E. (1989). Accretion and Canal Impacts in a Rapidly Subsiding Wetland II. Feldspar Marker Horizon Technique. Estuaries, 12(4), 260-268. https://doi.org/10.2307/1351905" ,
+        "Goddard M & Bennion V (unpublished) Coastal Wetland Monitoring Protocols in Australia (unpublished draft version 0.1for review). TERN Australia, University of Queensland." ,
+        "Swales, A. & Lovelock, C. E. (2020). Comparison of sediment-plate methods to measure accretion rates in an estuarine mangrove forest (New Zealand). Estuarine, Coastal and Shelf Science, 236, 106642. https://doi.org/10.1016/j.ecss.2020.106642" ;
+    skos:altLabel "marker horizon method" ;
+    skos:definition "Marker horizons (MH) are established by laying a thin, distinguishable layer (feldspar, mesh, or tiles) on the existing sediment surface at fixed monitoring stations. At each subsequent visit, a small core or pit is excavated through the layer to measure the thickness of new sediment deposited above it, providing a direct rate of vertical accretion. This method is applicable across supratidal forest, mangrove, and saltmarsh settings, making it a widely used tool for monitoring surface accretion in coastal wetlands." ;
+    skos:prefLabel "MH method"@en ;
+    schema:citation
+        "Cahoon, D. R. & Turner, R. E. (1989). Accretion and Canal Impacts in a Rapidly Subsiding Wetland II. Feldspar Marker Horizon Technique. Estuaries, 12(4), 260-268. https://doi.org/10.2307/1351905" ,
+        "Swales, A. & Lovelock, C. E. (2020). Comparison of sediment-plate methods to measure accretion rates in an estuarine mangrove forest (New Zealand). Estuarine, Coastal and Shelf Science, 236, 106642. https://doi.org/10.1016/j.ecss.2020.106642" ;
+    tern:equipment "<strong>Installation:</strong> Feldspar or mesh or tiles, PVC stakes<br/><strong>Measurement:</strong> Metric ruler, Data sheets"^^rdf:HTML ;
+    tern:instructions "<h3>Marker Horizon Methods Overview</h3><p>Three MH techniques are used to measure surface accretion. Select a method based on site conditions:</p><ul><li><strong>Feldspar clay:</strong> Quick and easy to install using a standard method; is best used in low-energy environments. Difficult to relocate once buried, heavy to transport, and displaced by bioturbation.</li><li><strong>Ceramic tiles:</strong> Accounts for erosion; is best used where erosion or loss of feldspar MH is a risk. Difficult to bury among dense roots, and exposed tiles can lose sediment to rain/tidal flow.</li><li><strong>Mesh (2 mm polyvinyl):</strong> Stable in high-bioturbation and high-energy environments, and can be cut to fit around roots; is best used where feldspar loss is likely. Can be uplifted by pneumatophores and bioturbation.</li></ul><h3>Feldspar Marker Horizon</h3><h4>Installation</h4><ol><li><strong>Confirm prerequisites:</strong> Complete this protocol at the same time as the RSET baseline measurement, or when replacing an existing MH.</li><li><strong>Select plot locations:</strong> Choose 2–4 MH plot locations around the RSET station, accessible from outside the sample station perimeter.</li><li><strong>Lay the frame and spread feldspar:</strong> Place the 50 cm x 50 cm PVC frame on the wetland surface and spread ~4 kg of feldspar clay from pre-bagged portions.</li><li><strong>Clear vegetation if needed:</strong> If the plot is vegetated, gently knock feldspar off vegetation and onto the surface using a stake.</li><li><strong>Mark plot corners:</strong> Place a PVC stake at each corner of the plot so it can be relocated once buried.</li><li><strong>Map the plot:</strong> Draw the relative location of each feldspar MH plot in the data book in case stakes are lost.</li></ol><h4>Measurement</h4><ol><li><strong>Prepare the corer:</strong> Use a 3 ml syringe with the top cleanly cut off as a marker horizon corer.</li><li><strong>Locate the plot:</strong> Find the feldspar MH plot within the sampling station.</li><li><strong>Take a core sample:</strong> Pull out the syringe plunger, push the open corer into the MH plot, then pull the core out using finger suction.</li><li><strong>Clean the core:</strong> Wipe excess sediment from the sides of the syringe.</li><li><strong>Measure sediment thickness:</strong> Using a ruler or callipers, record sediment thickness above the white feldspar layer to the nearest millimetre, taking up to 4 readings per core.</li><li><strong>Repeat across plots:</strong> Move to the next MH plot and repeat, aiming for 12 measurements total across the three MHs.</li></ol><h3>Mesh Marker Horizon</h3><h4>Installation</h4><ol><li><strong>Confirm prerequisites:</strong> Complete this protocol at the same time as the RSET baseline measurement, or when replacing an existing MH.</li><li><strong>Select plot locations:</strong> Choose 2–4 MH plot locations around the RSET station, accessible from outside the sample station perimeter.</li><li><strong>Lay the mesh:</strong> Place the 50 cm x 50 cm mesh square on the wetland surface.</li><li><strong>Pin down the mesh:</strong> Secure all four corners using weed pegs.</li><li><strong>Accommodate obstructions:</strong> Cut a cross into the mesh with a knife where pneumatophores are present.</li><li><strong>Mark plot corners:</strong> Place a stake at each corner of the plot so it can be relocated once buried.</li><li><strong>Map the plot:</strong> Draw the relative location of each mesh MH plot in the data book in case stakes are lost.</li></ol><h4>Measurement</h4><ol><li><strong>Locate the plot:</strong> Find the mesh MH within the sampling station.</li><li><strong>Probe to the mesh:</strong> Gently push a metric ruler through the surface sediment until resistance from the mesh is felt.</li><li><strong>Read the depth:</strong> Mark the sediment level with your finger, remove the ruler, and record the depth to the nearest millimetre.</li><li><strong>Repeat around the plot:</strong> Take four readings around the mesh and record each.</li><li><strong>Repeat across plots:</strong> Move to the next MH plot and repeat, aiming for 12 measurements total across the three MHs.</li></ol><h3>Tile Marker Horizon</h3><h4>Installation</h4><ol><li><strong>Confirm prerequisites:</strong> Complete this protocol at the same time as the RSET baseline measurement, or when replacing an existing MH.</li><li><strong>Select plot locations:</strong> Choose 2–4 tile locations around the RSET station, accessible from outside the sample station perimeter.</li><li><strong>Choose burial method:</strong> Bury tiles below the sediment in low-accretion, high-flow settings, or place tiles on the surface in high-accretion settings.</li><li><strong>Install the tile:</strong> Cut into the sediment and slide the tile under, or dig a hole, place the tile, and cover with the extracted sediment (matching the surrounding surface); for surface tiles, place and press level with the sediment surface.</li><li><strong>Take initial depth readings:</strong> Using a ruler starting at &quot;0&quot;, measure sediment depth above the tile at three points (left to right) and record in the data book.</li><li><strong>Mark plot corners:</strong> Place 2 or 4 PVC stakes at the tile corners so it can be relocated once buried.</li><li><strong>Map the plot:</strong> Draw the relative location of each tile MH in the data book in case stakes are lost.</li></ol><h4>Measurement</h4><ol><li><strong>Locate the plot:</strong> Find the tile MH within the sampling station.</li><li><strong>Probe to the tile:</strong> Tap down through the surface sediment with a metric ruler until the tile is felt and heard.</li><li><strong>Read the depth:</strong> Mark the sediment level with your finger, remove the ruler, and record the depth to the nearest millimetre.</li><li><strong>Repeat around the tile:</strong> Take four readings for each tile and record each.</li><li><strong>Repeat across plots:</strong> Move to the next MH plot and repeat, aiming for 12 measurements total across the three MHs.</li></ol>"^^rdf:HTML ;
+    tern:purpose "Marker horizons provide a simple, low-cost, and direct method for measuring vertical sediment accretion, a key process determining whether coastal wetlands can keep pace with sea level rise, without the specialised equipment or lead time required by alternatives like radiometric dating. Standardised installation, monitoring, and replacement ensures accretion rates remain comparable across sites, projects, and time within the monitoring network. This protocol follows established methodology from Cahoon and Turner (1989) and Swales and Lovelock (2020), aligning with widely used approaches for coastal wetland accretion monitoring." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/b8059e54-e8d3-44cc-8d17-a84606f1d68b>
+    a skos:Collection ;
+    dcterms:created "2022-06-28T04:32:30"^^xsd:dateTime ;
+    dcterms:modified "2026-10-07T23:46:34"^^xsd:dateTime ;
+    skos:member
+        <http://linked.data.gov.au/def/tern-cv/0f7b2bf3-9529-4b2b-b9d5-3d7c06863389> ,
+        <http://linked.data.gov.au/def/tern-cv/16f25771-0b84-494f-8cf9-8ecf6f41fc96> ,
+        <http://linked.data.gov.au/def/tern-cv/26f2f7dd-e47e-4b71-b02d-abc6a4f52e73> ,
+        <http://linked.data.gov.au/def/tern-cv/3c179a23-f2eb-4ff2-a461-afa536be0317> ,
+        <http://linked.data.gov.au/def/tern-cv/53d1ec58-c01d-428b-90ca-5bb04901a881> ,
+        <http://linked.data.gov.au/def/tern-cv/5e6440cd-be00-4859-8a2d-1ea035163521> ,
+        <http://linked.data.gov.au/def/tern-cv/6409fafb-7e9e-4f91-9bfa-06738fbcf0f5> ,
+        <http://linked.data.gov.au/def/tern-cv/915ac10d-4a07-4da3-ab69-b8209356ddbf> ,
+        <http://linked.data.gov.au/def/tern-cv/a3a41c41-f74e-48ec-b11c-78de3c99ce35> ,
+        <http://linked.data.gov.au/def/tern-cv/dcf170fe-4bc3-462a-bb2d-f7c1d2960d4a> ;
+    skos:prefLabel "Ecosystem processes methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/c1848d20-c59d-4979-b4e9-5d0f87434ed3>
+    a skos:Collection ;
+    dcterms:created "2026-07-02T00:30:22"^^xsd:dateTime ;
+    dcterms:description "Methods used in OzSET" ;
+    dcterms:modified "2026-08-14T04:39:05"^^xsd:dateTime ;
+    dcterms:source "Goddard M & Bennion V (unpublished) Coastal Wetland Monitoring Protocols in Australia (unpublished draft version 0.1for review). TERN Australia, University of Queensland." ;
+    skos:member
+        <http://linked.data.gov.au/def/tern-cv/5e5f76ff-5377-4604-bcd9-552aa766618c> ,
+        <http://linked.data.gov.au/def/tern-cv/b36be8eb-2877-4370-aca3-b8000beb6335> ;
+    skos:prefLabel "OzSET methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/cb6eb060-ed98-439b-ab97-266486c5243d>
+    a skos:Collection ;
+    dcterms:created "2021-12-10T00:56:40"^^xsd:dateTime ;
+    dcterms:modified "2026-08-13T01:49:08"^^xsd:dateTime ;
+    dcterms:source
+        "Williams, S. E. (2006). Vertebrates of the Wet Tropics rainforests of Australia: Species distributions and biodiversity. Cooperative Research Centre for Tropical Rainforest Ecology and Management." ,
+        "Williams, S. E., Pearson, R. G., & Walsh, P. J. (1995). Distribution and biodiversity of the terrestrial vertebrates of Australia's wet tropics: A review of current knowledge. Pacific Conservation Biology, 2(4), 327–362. https://doi.org/10.1071/PC960327" ;
+    skos:definition "Method used in Williams wet tropics dataset" ;
+    skos:member
+        <http://linked.data.gov.au/def/tern-cv/546c7ed2-e01d-4aae-ad7f-c02eac2ec99e> ,
+        <http://linked.data.gov.au/def/tern-cv/de94b8fd-5c66-4338-9652-535c8610458f> ;
+    skos:prefLabel "Williams wet tropics vertebrate dataset methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/dcf170fe-4bc3-462a-bb2d-f7c1d2960d4a>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:description "Above-ground biomass is estimated for each plot using an allometric equation appropriate to the vegetation type, incorporating stem diameter (DBH), height, and wood density, supplemented by clip plots. For tropical forests, the model of Chave et al. (2014) is currently applied as the most reliable estimate." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source
+        "Beets, P. N., M. O. Kimberley, G. R. Oliver, S. H. Pearce, J. D. Graham, and A. Brandon. 2012. Allometric equations for estimating carbon stocks in natural forest in New Zealand. Forests 3(3):818–839. https://doi.org/10.3390/f3030818" ,
+        "Bennett, A. C. 2016. What the flux? High eddy covariance NEP in a dry sclerophyll eucalypt forest is validated using inventory and growth models. Master's coursework thesis, The University of Melbourne. https://minerva-access.unimelb.edu.au/items/e760c882-970b-52c9-bf4c-b7d493374805" ,
+        "Bennett, L. T., C. Aponte, K. G. Tolhurst, M. Löw, and T. G. Baker. 2013. Decreases in standing tree-based carbon stocks associated with repeated prescribed fires in a temperate mixed-species eucalypt forest. Forest Ecology and Management 306:243–255. https://doi.org/10.1016/j.foreco.2013.06.036" ,
+        "Bi, H., J. Turner, and M. J. Lambert. 2004. Additive biomass equations for native eucalypt forest trees of temperate Australia. Trees 18(4):467–479. https://doi.org/10.1007/s00468-004-0333-z" ,
+        "Bi, H., S. Murphy, L. Volkova, C. Weston, T. Fairman, Y. Li, R. Law, J. Norris, X. Lei, and G. Caccamo. 2015. Additive biomass equations based on complete weighing of sample trees for open eucalypt forest species in south-eastern Australia. Forest Ecology and Management 349:106–121. https://doi.org/10.1016/j.foreco.2015.03.007" ,
+        "Bootle, K. R. 2010. Wood in Australia: types, properties and uses. 2nd edition. McGraw-Hill Australia, Sydney. https://catalogue.nla.gov.au/Record/3309268" ,
+        "Chave, J., M. Réjou-Méchain, A. Búrquez, E. Chidumayo, M. S. Colgan, W. B. C. Delitti, A. Duque, T. Eid, P. M. Fearnside, R. C. Goodman, M. Henry, A. Martínez-Yrízar, W. A. Mugasha, H. C. Muller-Landau, M. Mencuccini, B. W. Nelson, A. Ngomanda, E. M. Nogueira, E. Ortiz-Malavassi, R. Pélissier, P. Ploton, C. M. Ryan, J. G. Saldarriaga, and G. Vieilledent. 2014. Improved allometric models to estimate the aboveground biomass of tropical trees. Global Change Biology 20(10):3177–3190. https://doi.org/10.1111/gcb.12629" ,
+        "Eamus, D., K. McGuinness, and W. Burrows. 2000. Review of allometric relationships for estimating woody biomass for Queensland, the Northern Territory and Western Australia. National Carbon Accounting System Technical Report No. 5A. Australian Greenhouse Office, Canberra. https://webarchive.nla.gov.au/awa/20040915151446/http://pandora.nla.gov.au/pan/23322/20020220-0000/www.greenhouse.gov.au/ncas/files/pdfs/tr05afinal.pdf" ,
+        "Fensham, R. J., R. J. Fairfax, J. E. Holman, and P. J. Whitehead. 2002. Quantitative assessment of vegetation structural attributes from aerial photography. International Journal of Remote Sensing 23(11):2293–2317. https://doi.org/10.1080/01431160110106050" ,
+        "Forrester, D. I., J. Bauhus, and P. K. Khanna. 2004. Growth dynamics in a mixed-species plantation of Eucalyptus globulus and Acacia mearnsii. Forest Ecology and Management 193(1–2):81–95. https://doi.org/10.1016/j.foreco.2004.01.024" ,
+        "Jonson, J. H., and D. Freudenberger. 2011. Restore and sequester: estimating biomass in native Australian woodland ecosystems for their carbon-funded restoration. Australian Journal of Botany 59(7):639–652. https://doi.org/10.1071/BT11018" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites vegetation monitoring protocols. Australia. https://supersites.tern.org.au/images/resource/SuperSites_Vegetation_Monitoring_Protocols_Ver1.21.pdf" ,
+        "Keith, H., D. Barrett, and R. Keenan. 2000. Review of allometric relationships for estimating woody biomass for New South Wales, the ACT, Victoria, Tasmania and South Australia. National Carbon Accounting System Technical Report No. 5B. Australian Greenhouse Office, Canberra. https://webarchive.nla.gov.au/awa/20040915151446/http://pandora.nla.gov.au/pan/23322/20020220-0000/www.greenhouse.gov.au/ncas/files/pdfs/tr05bfinal.pdf" ,
+        "Návar, J., J. S. Ríos, G. V. Pérez, F. de J. Rodríguez, and P. A. Domínguez. 2013. Regional aboveground biomass equations for North American arid and semi-arid forests. Journal of Arid Environments 97:127–135. https://doi.org/10.1016/j.jaridenv.2013.05.016" ,
+        "Paul, K. I., S. H. Roxburgh, J. R. England, P. Ritson, T. Hobbs, K. Brooksbank, R. J. Raison, J. S. Larmour, S. Murphy, J. Norris, C. Neumann, T. Lewis, J. Jonson, J. L. Carter, G. McArthur, C. Barton, and B. Rose. 2013. Development and testing of allometric equations for estimating above-ground biomass of mixed-species environmental plantings. Forest Ecology and Management 310:483–494. https://doi.org/10.1016/j.foreco.2013.08.054" ,
+        "Singh Ramesh, A., J. Sanchez-Gonsalvez, and S. M. Guru. 2026. Robson Creek, stem height modelling and above-ground standing biomass derivation workflow summary (Version 1.0, Draft). Terrestrial Ecosystem Research Network (TERN). https://bitbucket.org/terndatateam/tern-ep-biomass/src/main/Robson_Creek/?at=main" ,
+        "Snowdon, P., D. Eamus, P. Gibbons, P. Khanna, H. Keith, J. Raison, and M. Kirschbaum. 2000. Synthesis of allometrics, review of root biomass and design of future woody biomass sampling strategies. National Carbon Accounting System Technical Report No. 17. Australian Greenhouse Office, Canberra. https://publications.csiro.au/rpr/pub?list=BRO&pid=changeme:1972" ,
+        "Sohn, J., C. McElhinny, S. J. Grove, E. Hilbig, and J. Bauhus. 2013. A simplified inventory approach for estimating carbon in coarse woody debris in high-biomass forests. Papers and Proceedings of the Royal Society of Tasmania 147:15–24. https://doi.org/10.26749/rstpp.147.15" ,
+        "Walker, B. B., and S. G. Candy. 1982. In Tasmanian rainforests: recent research results: papers presented at a symposium, November 1982, organised by the Forest Ecology Research Fund. Committee of Management, Forest Ecology Research Fund, Hobart. https://catalogue.nla.gov.au/Record/2095401" ,
+        "White, A., B. Sparrow, E. Leith, and J. Foulkes. 2012. AusPlots rangelands survey protocols manual, version 1.2.9. The University of Adelaide Press, Adelaide. ISBN 978-1-922064-38-7." ,
+        "Williams, R. J., A. Zerihun, K. D. Montagu, M. Hoffman, L. B. Hutley, and X. Chen. 2005. Allometry for estimating aboveground tree biomass in tropical and subtropical eucalypt woodlands: towards general predictive equations. Australian Journal of Botany 53(7):607–619. https://doi.org/10.1071/BT04149" ,
+        "Ximenes, F. A., W. D. Gardner, and A. Kathuria. 2008. Proportion of above-ground biomass in commercial logs and residues following the harvest of five commercial forest species in Australia. Forest Ecology and Management 256(3):335–346. https://doi.org/10.1016/j.foreco.2008.04.038" ;
+    skos:definition "Above-ground biomass is estimated for each plot using an allometric equation appropriate to the vegetation type, incorporating stem diameter (DBH), height, and wood density, supplemented by clip plots. For tropical forests, the model of Chave et al. (2014) is currently applied as the most reliable estimate." ;
+    skos:prefLabel "Woody plant above ground standing biomass allometric equation"@en ;
+    schema:citation
+        "Beets, P. N., M. O. Kimberley, G. R. Oliver, S. H. Pearce, J. D. Graham, and A. Brandon. 2012. Allometric equations for estimating carbon stocks in natural forest in New Zealand. Forests 3(3):818–839. https://doi.org/10.3390/f3030818" ,
+        "Bennett, A. C. 2016. What the flux? High eddy covariance NEP in a dry sclerophyll eucalypt forest is validated using inventory and growth models. Master's coursework thesis, The University of Melbourne. https://minerva-access.unimelb.edu.au/items/e760c882-970b-52c9-bf4c-b7d493374805" ,
+        "Bennett, L. T., C. Aponte, K. G. Tolhurst, M. Löw, and T. G. Baker. 2013. Decreases in standing tree-based carbon stocks associated with repeated prescribed fires in a temperate mixed-species eucalypt forest. Forest Ecology and Management 306:243–255. https://doi.org/10.1016/j.foreco.2013.06.036" ,
+        "Bi, H., J. Turner, and M. J. Lambert. 2004. Additive biomass equations for native eucalypt forest trees of temperate Australia. Trees 18(4):467–479. https://doi.org/10.1007/s00468-004-0333-z" ,
+        "Bi, H., S. Murphy, L. Volkova, C. Weston, T. Fairman, Y. Li, R. Law, J. Norris, X. Lei, and G. Caccamo. 2015. Additive biomass equations based on complete weighing of sample trees for open eucalypt forest species in south-eastern Australia. Forest Ecology and Management 349:106–121. https://doi.org/10.1016/j.foreco.2015.03.007" ,
+        "Bootle, K. R. 2010. Wood in Australia: types, properties and uses. 2nd edition. McGraw-Hill Australia, Sydney. https://catalogue.nla.gov.au/Record/3309268" ,
+        "Chave, J., M. Réjou-Méchain, A. Búrquez, E. Chidumayo, M. S. Colgan, W. B. C. Delitti, A. Duque, T. Eid, P. M. Fearnside, R. C. Goodman, M. Henry, A. Martínez-Yrízar, W. A. Mugasha, H. C. Muller-Landau, M. Mencuccini, B. W. Nelson, A. Ngomanda, E. M. Nogueira, E. Ortiz-Malavassi, R. Pélissier, P. Ploton, C. M. Ryan, J. G. Saldarriaga, and G. Vieilledent. 2014. Improved allometric models to estimate the aboveground biomass of tropical trees. Global Change Biology 20(10):3177–3190. https://doi.org/10.1111/gcb.12629" ,
+        "Eamus, D., K. McGuinness, and W. Burrows. 2000. Review of allometric relationships for estimating woody biomass for Queensland, the Northern Territory and Western Australia. National Carbon Accounting System Technical Report No. 5A. Australian Greenhouse Office, Canberra. https://webarchive.nla.gov.au/awa/20040915151446/http://pandora.nla.gov.au/pan/23322/20020220-0000/www.greenhouse.gov.au/ncas/files/pdfs/tr05afinal.pdf" ,
+        "Fensham, R. J., R. J. Fairfax, J. E. Holman, and P. J. Whitehead. 2002. Quantitative assessment of vegetation structural attributes from aerial photography. International Journal of Remote Sensing 23(11):2293–2317. https://doi.org/10.1080/01431160110106050" ,
+        "Forrester, D. I., J. Bauhus, and P. K. Khanna. 2004. Growth dynamics in a mixed-species plantation of Eucalyptus globulus and Acacia mearnsii. Forest Ecology and Management 193(1–2):81–95. https://doi.org/10.1016/j.foreco.2004.01.024" ,
+        "Jonson, J. H., and D. Freudenberger. 2011. Restore and sequester: estimating biomass in native Australian woodland ecosystems for their carbon-funded restoration. Australian Journal of Botany 59(7):639–652. https://doi.org/10.1071/BT11018" ,
+        "Karan, M., S. Prober, D. Metcalfe, M. Liddell, M. Bradford, and P. Green. 2015. SuperSites vegetation monitoring protocols. Australia. https://supersites.tern.org.au/images/resource/SuperSites_Vegetation_Monitoring_Protocols_Ver1.21.pdf" ,
+        "Keith, H., D. Barrett, and R. Keenan. 2000. Review of allometric relationships for estimating woody biomass for New South Wales, the ACT, Victoria, Tasmania and South Australia. National Carbon Accounting System Technical Report No. 5B. Australian Greenhouse Office, Canberra. https://webarchive.nla.gov.au/awa/20040915151446/http://pandora.nla.gov.au/pan/23322/20020220-0000/www.greenhouse.gov.au/ncas/files/pdfs/tr05bfinal.pdf" ,
+        "Návar, J., J. S. Ríos, G. V. Pérez, F. de J. Rodríguez, and P. A. Domínguez. 2013. Regional aboveground biomass equations for North American arid and semi-arid forests. Journal of Arid Environments 97:127–135. https://doi.org/10.1016/j.jaridenv.2013.05.016" ,
+        "Paul, K. I., S. H. Roxburgh, J. R. England, P. Ritson, T. Hobbs, K. Brooksbank, R. J. Raison, J. S. Larmour, S. Murphy, J. Norris, C. Neumann, T. Lewis, J. Jonson, J. L. Carter, G. McArthur, C. Barton, and B. Rose. 2013. Development and testing of allometric equations for estimating above-ground biomass of mixed-species environmental plantings. Forest Ecology and Management 310:483–494. https://doi.org/10.1016/j.foreco.2013.08.054" ,
+        "Singh Ramesh, A., J. Sanchez-Gonsalvez, and S. M. Guru. 2026. Robson Creek, stem height modelling and above-ground standing biomass derivation workflow summary (Version 1.0, Draft). Terrestrial Ecosystem Research Network (TERN). https://bitbucket.org/terndatateam/tern-ep-biomass/src/main/Robson_Creek/?at=main" ,
+        "Snowdon, P., D. Eamus, P. Gibbons, P. Khanna, H. Keith, J. Raison, and M. Kirschbaum. 2000. Synthesis of allometrics, review of root biomass and design of future woody biomass sampling strategies. National Carbon Accounting System Technical Report No. 17. Australian Greenhouse Office, Canberra. https://publications.csiro.au/rpr/pub?list=BRO&pid=changeme:1972" ,
+        "Sohn, J., C. McElhinny, S. J. Grove, E. Hilbig, and J. Bauhus. 2013. A simplified inventory approach for estimating carbon in coarse woody debris in high-biomass forests. Papers and Proceedings of the Royal Society of Tasmania 147:15–24. https://doi.org/10.26749/rstpp.147.15" ,
+        "Walker, B. B., and S. G. Candy. 1982. In Tasmanian rainforests: recent research results: papers presented at a symposium, November 1982, organised by the Forest Ecology Research Fund. Committee of Management, Forest Ecology Research Fund, Hobart. https://catalogue.nla.gov.au/Record/2095401" ,
+        "White, A., B. Sparrow, E. Leith, and J. Foulkes. 2012. AusPlots rangelands survey protocols manual, version 1.2.9. The University of Adelaide Press, Adelaide. ISBN 978-1-922064-38-7." ,
+        "Williams, R. J., A. Zerihun, K. D. Montagu, M. Hoffman, L. B. Hutley, and X. Chen. 2005. Allometry for estimating aboveground tree biomass in tropical and subtropical eucalypt woodlands: towards general predictive equations. Australian Journal of Botany 53(7):607–619. https://doi.org/10.1071/BT04149" ,
+        "Ximenes, F. A., W. D. Gardner, and A. Kathuria. 2008. Proportion of above-ground biomass in commercial logs and residues following the harvest of five commercial forest species in Australia. Forest Ecology and Management 256(3):335–346. https://doi.org/10.1016/j.foreco.2008.04.038" ;
+    tern:instructions "<p><strong>Above-ground woody biomass</strong></p> <p>For each site, above-ground woody biomass was calculated using the most appropriate allometric equations based on ecosystem type and species.</p> <p><strong>Robson Creek, Cape Tribulation, Cow Bay and Samford Peri-Urban:</strong> Above-ground woody biomass was calculated using the allometric equation from Chave et al. (2014). For the Samford Peri-Urban site, above-ground woody biomass of dead stems was calculated using a reduction factor of 85% of alive biomass (Bennett et al., 2013).</p> <p><strong>Calperum Mallee, Cumberland Plain and Whroo Dry Eucalypt:</strong> Above-ground woody biomass was calculated using the allometric equation from Paul et al. (2013). Above-ground woody biomass of dead stems was calculated using a reduction factor of 85% of alive biomass (Bennett et al., 2013).</p> <p><strong>Alice Mulga:</strong> Above-ground woody biomass was calculated using the allometric equation from Návar et al. (2013).</p> <p><strong>Great Western Woodlands:</strong> Above-ground woody biomass was calculated using allometric regressions published in Jonson and Freudenberger (2011). Above-ground woody biomass of dead stems was calculated using a reduction factor of 85% of alive biomass (Bennett et al., 2013).</p> <p><strong>Litchfield Tropical Savanna and Karawatha Peri-Urban:</strong> Above-ground woody biomass was calculated using allometric regressions published in Williams et al. (2005). Above-ground woody biomass of dead stems was calculated using a reduction factor of 85% of alive biomass (Bennett et al., 2013).</p> <p><strong>Boyagin Wandoo Woodland and Gingin Banksia Woodlands:</strong> Above-ground woody biomass was calculated using species-specific allometric equations:</p> <p><em>Allocasuarina humilis</em> (Paul et al., 2013).<br/> <em>Banksia nobilis</em> (Eamus et al., 2000).<br/> <em>Banksia sessilis</em> (Eamus et al., 2000).<br/> <em>Eucalyptus accedens</em> (Paul et al., 2013).<br/> <em>Eucalyptus drummondii</em> (Paul et al., 2013).<br/> <em>Eucalyptus loxophleba</em> (Paul et al., 2013).<br/> <em>Eucalyptus wandoo</em> (Paul et al., 2013).<br/> <em>Melaleuca</em> sp. (Paul et al., 2013).<br/> <em>Santalum spicatum</em> (Paul et al., 2013).<br/> <em>Xanthorrhoea preissii</em> (Fensham et al., 2002).</p> <p>Above-ground woody biomass of dead stems was calculated using a reduction factor of 85% of alive biomass (Bennett et al., 2013).</p> <p><strong>Tumbarumba Wet Eucalypt:</strong> Above-ground woody biomass was calculated using both Eucalypt- and Acacia-specific allometric equations. Eucalypt-specific equations were sourced from Raison et al. (unpublished data) in Keith et al. (2000). Acacia-specific equations were sourced from Paul et al. (2013). The above-ground biomass for dead stems was calculated using the following equation: biomass (kg) × height (m) / (−0.0061 × height(m)² + 1.018 × height(m)) (pers.comm William Woodgate).</p> <p><strong>Warra Tall Eucalypt:</strong> Above-ground woody biomass was calculated using published species-specific basic density measurements and expansion factors to convert total stem volume to total above-ground biomass and carbon, using the following formula:</p> <p>Standing biomass = Volume (m³) × basic density (tonnes/m³) × expansion factor</p> <p>Species-specific equations:</p> <p><em>Acacia melanoxylon</em>: volume × 531 kg m⁻³ (Santos et al., 2012) × 1.46 (Snowdon et al., 2000).<br/> <em>Eucalyptus obliqua</em>: volume × 569 kg m⁻³ (Ximenes et al., 2008) × 1.58 (Ximenes et al., 2008).<br/> <em>Eucalyptus lucida</em>: volume × 500 kg m⁻³ (default value) × 1.46 (Snowdon et al., 2000).<br/> <em>Phyllocladus aspleniifolius</em>: volume × 500 kg m⁻³ (default value) × 1.46 (Snowdon et al., 2000).<br/> <em>Pomaderris apetala</em>: volume × 500 kg m⁻³ (default value) × 1.46 (Snowdon et al., 2000).<br/> <em>Atherosperma moschatum</em>: volume × 420 kg m⁻³ (Bootle, 2010) × 1.46 (Snowdon et al., 2000).<br/> <em>Nothofagus cunninghamii</em>: volume × 580 kg m⁻³ (Bootle, 2010) × 1.46 (Snowdon et al., 2000).</p> <p>Above-ground woody biomass of dead stems was calculated using a reduction factor of 85% of alive biomass (Bennett et al., 2013).</p> <p>Plant volume for the Warra Tall Eucalypt site was calculated using species-specific allometric equations:</p> <p><em>Acacia melanoxylon</em> (Forrester et al., 2004).<br/> <em>Dicksonia antarctica</em> (Beets et al., 2012).<br/> <em>Eucalyptus obliqua</em> (Forestry Tasmania inventory data, unpublished).<br/> <em>Eucalyptus lucida</em> (Walker and Candy, 1982).<br/> <em>Phyllocladus aspleniifolius</em> (Walker and Candy, 1982).<br/> <em>Pomaderris apetala</em>: no published volume model; a conic volume (stem above 1.3 m) and cylindric volume (stem below 1.3 m) were used.<br/> <em>Atherosperma moschatum</em>: no published volume model; a conic volume (stem above 1.3 m) and cylindric volume (stem below 1.3 m) were used.<br/> <em>Nothofagus cunninghamii</em> (Harcombe et al., 1997).<br/> Standing dead trees (Sohn et al., 2013).</p> <p><strong>Wombat Stringybark Eucalypt:</strong> Above-ground woody biomass was calculated using the mean value of different combinations of species-specific allometric equations, based on the Master's thesis of Bennett (2016) at the Wombat Stringybark Eucalypt site.</p> <p>Species-specific equations:</p> <p><em>Eucalyptus obliqua</em> (Keith et al., 2000; Bi et al., 2004).<br/> <em>Eucalyptus radiata</em> (Bi et al., 2015; Bi et al., 2004).<br/> <em>Eucalyptus rubida</em>: equations based on <em>Eucalyptus dalrympleana</em> and <em>Eucalyptus cypellocarpa</em> (Bi et al., 2004).<br/> <em>Acacia dealbata</em> (Paul et al., 2013).</p> <p><strong>Above-ground standing woody biomass calculations, 2026 v1.0</strong></p> <p>Robson Creek above-ground standing woody biomass. Aboveground standing biomass (AGB_standing) was estimated for individual stems and aggregated to the plant level using a combination of measured data, model-predicted values, and established allometric equations. Missing stem height data were imputed using a linear mixed-effects modelling approach, and alternative methods were applied where prediction was not feasible.</p> <p>The following variables were used: (1) stem diameter (D, cm); (2) stem height (H, m); (3) wood density (WD, g cm⁻³); (4) Plot ID; (5) Plant ID; (6) census year; (7) site coordinates (for environmental stress estimation). Biomass estimation followed the BIOMASS R package workflow and the Chave et al. (2014) allometric equations.</p> <p>The following allometric equations were used:</p> <p>(1) Used when height, diameter, and wood density values were available:<br/> AGB = 0.0673 × (WD × H × D²)<sup>0.976</sup></p> <p>(2) Allometric equation without height, used when height was missing (particularly for the 2015 census):<br/> AGB = exp(−2.024 − 0.896E + 0.920 log(WD) + 2.795 log(D) − 0.0461(log(D))²)</p> <p>(3) Environmental stress parameter (E) was calculated using BIOMASS package functions:<br/> E = 10⁻³ × (0.178 TS − 0.938 CWD − 6.61 PS)<br/> where E is an environmental stress parameter derived from site coordinates; TS = temperature seasonality; CWD = climatic water deficit; PS = precipitation seasonality. These values were extracted from WorldClim using the Robson Creek site coordinates.</p>"^^rdf:HTML ;
+    tern:purpose "Estimates standing above-ground biomass to support carbon stock assessment and to track change in plant biomass over time as an indicator of productivity, growth and disturbance. Allometric models are used because directly weighing standing vegetation is impractical at the scale of a 1 ha plot, so biomass is instead predicted from readily measured stem attributes (DBH, height and wood density) that are known to correlate closely with biomass. The most appropriate model is selected for the vegetation type present, since allometric relationships vary between forest types and applying an unsuitable equation introduces systematic error. Standardising on well-validated models, such as Chave et al. (2014) for tropical forests, ensures biomass estimates are comparable across plots, sites and years within the SuperSite Network." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/de94b8fd-5c66-4338-9652-535c8610458f>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:created "2021-12-10T00:56:40"^^xsd:dateTime ;
+    dcterms:description "Method used to complie the Australian Wet Tropics Vertebrate species occurrence records from various literature sources."@en ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Williams, S. E., Pearson, R. G., & Walsh, P. J. (1995). Distribution and biodiversity of the terrestrial vertebrates of Australia's wet tropics: A review of current knowledge. Pacific Conservation Biology, 2(4), 327–362. https://doi.org/10.1071/PC960327" ;
+    skos:definition "Method used to complie the Australian Wet Tropics Vertebrate species occurrence records from various literature sources."@en ;
+    skos:prefLabel "data compilation method"@en ;
+    schema:citation "Williams, S. E., Pearson, R. G., & Walsh, P. J. (1995). Distribution and biodiversity of the terrestrial vertebrates of Australia's wet tropics: A review of current knowledge. Pacific Conservation Biology, 2(4), 327–362. https://doi.org/10.1071/PC960327" ;
+    tern:instructions "The vertebrate species occurrences dataset from the Australian Wet Tropics bioregion was compiled by Williams et al, 1995. Data on vertebrate species occurrences were collated from observations within 23 Wet Tropics bioregion zones from a range of sources such as, published fauna surveys, ecological research papers, published monographs and included together with opportunistic observations. The data used in this study consisted of presence/absence records. However, because sampling effort had varied considerably across zones, some predicted presences were incorporated to help correct for the bias introduced by this uneven sampling intensity. These predictions had been made by experts working in the region at the time, drawing on their knowledge of the species involved, confirmed sightings in adjacent areas, and the habitats present. Data were then vetted for positional and taxonomic accuracy, and for sensitivity at the state level. Further details on methodology are provided in Williams et al. (1995)." ;
+    tern:purpose "The vertebrate species occurrence data collected by Williams et al, 1995 provides a basis to gain a deeper understanding of the diversity and distributions of vertebrate species across the Australian Wet Tropics bioregion. The data can be potentially leveraged to understand the realized and fundamental niche of vertebrates in this region, as well as their shifts under present and future environmental change." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/f1d408dd-f13d-41a4-b9e8-9be9ecb72c3d>
+    a skos:Collection ;
+    dcterms:created "2020-04-01T02:10:39.695000+00:00"^^xsd:dateTime ;
+    dcterms:modified "2025-09-19T04:19:59"^^xsd:dateTime ;
+    skos:member
+        <http://linked.data.gov.au/def/tern-cv/0d89056b-c575-412a-ae34-a7a6b620426e> ,
+        <http://linked.data.gov.au/def/tern-cv/1eca43a4-0fba-4b69-88bd-a0ab76ebe5ca> ,
+        <http://linked.data.gov.au/def/tern-cv/559b3eae-82d5-4c5a-a7a1-c6f00164fb13> ,
+        <http://linked.data.gov.au/def/tern-cv/5653a752-20ff-435a-8049-2c77c0adbaec> ,
+        <http://linked.data.gov.au/def/tern-cv/87456862-f365-4005-8a30-267bb9b715e5> ,
+        <http://linked.data.gov.au/def/tern-cv/8eb4a318-7768-4300-bf01-716bd6cf70d8> ,
+        <http://linked.data.gov.au/def/tern-cv/f405c219-8f90-48c1-83c8-043fe57b7c92> ;
+    skos:prefLabel "Bioimaging methods"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/f405c219-8f90-48c1-83c8-043fe57b7c92>
+    a
+        skos:Concept ,
+        tern:Method ;
+    rdfs:label "Five Photopoint Method" ;
+    dcterms:created "2020-09-29T22:18:49+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    skos:definition "core 1 ha - one hectare plot" ;
+    skos:prefLabel "Five Photopoint Method" ;
+    schema:citation "Karan, M. (2015). SuperSites Vegetation Monitoring Protocols v 1.21. TERN Australian SuperSite Network. Cairns, Australia. http://dx.doi.org/10.4227/05/56134C1310F16" ;
+    tern:equipment """
+<ul>
+<li>Digital SLR Camera</li>
+<li>Tripod or monopod</li>
+<li>Field sheet</li>
+<li>Compass</li>
+</ul>"""^^rdf:HTML ;
+    tern:instructions """<p>Four photographs are to be taken at each of the five photopoints on the hectare. Photos at each corner are to be taken in the direction of the four cardinal compass points and the photos at the centre of the plot are to be taken in the direction of each corner as shown in below. All photographic sequences to be preceded by an identifier photograph that includes location, date and photopoint number. Camera is to be mounted on a suitable tripod with the central part of the camera lens at 1.3 m. The photographic sequence should be taken between 10 am and 4 pm (where possible) to minimise sun and shadow effects. Vegetation within 1 m of the photopoint is to be removed or pushed aside.
+</p>
+<p><img src="https://w3id.org/tern/static/supersites-veg-protocol/v1.21.0/figure5_photopoints_directions.png" alt="Photopoint directions" width="80%"/></p>"""^^rdf:HTML ;
+    tern:purpose "To create reference images of the core 1 ha plot to show how the site changes over time." ;
+    tern:scope "Four photographs are taken at the centre and corners of the plot." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/fd083167-3cbf-4f7e-a611-4550a5926a8b>
+    a
+        skos:Concept ,
+        tern:Method ;
+    dcterms:contributor "https://www.gaiaresources.com.au/"^^xsd:anyURI ;
+    dcterms:modified "2026-10-07T23:52:47"^^xsd:dateTime ;
+    dcterms:publisher <https://w3id.org/tern/resources/a083902d-d821-41be-b663-1d7cb33eea66> ;
+    dcterms:source "https://www.gaiaresources.com.au/" ;
+    skos:definition "The method used was not included in the data."@en ;
+    skos:prefLabel "unspecified method"@en ;
+.
+

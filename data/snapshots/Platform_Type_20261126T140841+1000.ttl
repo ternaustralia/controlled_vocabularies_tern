@@ -1,0 +1,336 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <https://schema.org/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<http://linked.data.gov.au/def/tern-cv/0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6>
+    a skos:Concept ;
+    dcterms:created "2024-12-17T01:52:23"^^xsd:dateTime ;
+    dcterms:modified "2025-08-13T22:56:28"^^xsd:dateTime ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "TERN’s Ecosystem Surveillance platform conducts field surveys and sampling across a national network of plots and transects to provide the environmental monitoring data, samples, advice and terrestrial ecosystem mapping needed for improved monitoring and assessment of Australia’s major ecosystems. These environmental monitoring systems provide data for the ecosystem research platform that helps scientists and land managers better detect and quantify change in vegetation structure and composition, land cover and soil characteristics." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "TERN Ecosystem Surveillance Site"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/1c6b46f4-3f1f-4121-ab91-e054dd6b5ac3>
+    a skos:Concept ;
+    dcterms:created "2025-05-14T23:30:10"^^xsd:dateTime ;
+    dcterms:modified "2025-10-14T23:38:54"^^xsd:dateTime ;
+    dcterms:source "https://enterprise.dji.com/matrice-350-rtk" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/e0c5bc20-6692-4bcf-99f3-5332602b4469> ;
+    skos:definition "A commercial uncrewed aerial system (UAS) developed by DJI, designed for high-precision aerial surveying, mapping, and environmental monitoring applications, equipped with real-time kinematic (RTK) positioning for centimetre-level accuracy." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "DJI Matrice 350 RTK"@en ;
+    skos:scopeNote "The DJI Matrice 350 RTK is a robust, weather-resistant multi-rotor drone platform that supports multiple payloads such as RGB, multispectral, LiDAR, and thermal sensors. It features enhanced flight endurance (up to ~55 minutes), 20 km transmission range, and integrated RTK modules for precise geolocation. Commonly used in ecological monitoring, terrain mapping, and remote sensing data acquisition within research networks such as TERN." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/233b7244-4b1f-494e-b07b-3057260184d5>
+    a skos:Concept ;
+    dcterms:created "2025-01-23T23:30:38"^^xsd:dateTime ;
+    dcterms:modified "2025-08-07T04:31:36"^^xsd:dateTime ;
+    dcterms:source <https://futurebeef.com.au/resources/wambiana-grazing-trial/> ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "The Wambiana grazing trial was established in 1997 on the property Wambiana near Charters Towers, Queensland. The site is in the Aristida–Bothriochloa pasture community in an open Eucalyptus-Acacia woodland overlying C4 tropical native grasses."@en ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "Wambiana Grazing Trial"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/27859180-8b77-4e64-9d2d-f23b2c3528b2>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:20:32"^^xsd:dateTime ;
+    dcterms:modified "2025-08-07T04:25:44"^^xsd:dateTime ;
+    dcterms:source <https://www.tern.org.au/wp-content/uploads/TERN-Forests-Field-Manual_web.pdf> ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "TERN AusPlots Forest is a continental-scale monitoring network of permanent 1-hectare plots established across Australian tall eucalypt forests to study tree growth, forest productivity, carbon dynamics, and fuel loads over time." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "TERN AusPlots Forest"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/2e42c642-a24e-4409-af81-af17a112db91>
+    a skos:Concept ;
+    dcterms:created "2026-11-02T05:06:35"^^xsd:dateTime ;
+    dcterms:modified "2026-11-02T05:46:53"^^xsd:dateTime ;
+    skos:altLabel "AWS" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a> ;
+    skos:definition "A fixed platform equipped with electronic sensors and a data logger that automatically and continuously measures and records atmospheric conditions, such as air temperature, humidity, wind speed and direction, barometric pressure, rainfall and solar radiation, and transmits the data without human intervention." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "automatic weather station"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/324507fd-d313-46bb-9a29-668363b74702>
+    a skos:Concept ;
+    dcterms:created "2026-05-11T02:18:23"^^xsd:dateTime ;
+    dcterms:modified "2026-05-11T02:23:24"^^xsd:dateTime ;
+    dcterms:source <https://www.wildobs.org.au/> ;
+    skos:altLabel "Wildlife Observatory of Australia" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "The Wildlife Observatory of Australia (WildObs) is a national initiative building shared digital infrastructure to support the collection, processing, and reuse of wildlife camera-trap data across Australia." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "WildObs"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/37e454fc-37ab-47d0-b1c3-f0088b25fd88>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:35:42"^^xsd:dateTime ;
+    dcterms:description "Satellites that are specifically designed to observe Earth from orbit, similar to spy satellites but intended for non-military uses such as environmental monitoring, meteorology, map making etc.The most common type are Earth imaging satellites, that take satellite images, analogous to aerial photographs; some EO satellites may perform remote sensing without forming pictures, such as in GNSS radio occultation." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Tatem, Andrew J.; Goetz, Scott J.; Hay, Simon I. (2008). 'Fifty Years of Earth-observation Satellites'. American Scientist. 96 (5): 390–398. doi:10.1511/2008.74.390. PMC 2690060. PMID 19498953." ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/ea81dd39-9d4e-4c0d-bf4d-44497ce02557> ;
+    skos:definition "An orbiting platform that collects Earth observation data from space." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "earth observation satellite"@en ;
+    schema:citation "Tatem, Andrew J.; Goetz, Scott J.; Hay, Simon I. (2008). 'Fifty Years of Earth-observation Satellites'. American Scientist. 96 (5): 390–398. doi:10.1511/2008.74.390. PMC 2690060. PMID 19498953." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/4acf33ee-c06a-425b-8f7a-504d081f963b>
+    a skos:Concept ;
+    dcterms:created "2021-11-16T02:28:19"^^xsd:dateTime ;
+    dcterms:modified "2025-10-14T23:38:49"^^xsd:dateTime ;
+    dcterms:source "https://www.dji.com/au/support/product/matrice-300" ;
+    skos:altLabel
+        "DJI M300 RTK" ,
+        "M300 RTK" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/e0c5bc20-6692-4bcf-99f3-5332602b4469> ;
+    skos:definition "A professional uncrewed aerial vehicle (UAV) developed by DJI, designed for aerial surveying, environmental monitoring, and remote sensing applications, featuring real-time kinematic (RTK) positioning for high-precision data acquisition." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "DJI Matrice 300 RTK" ;
+    skos:scopeNote "The DJI Matrice 300 RTK is a multi-rotor drone platform that supports multiple payload configurations, including LiDAR, RGB, multispectral, and thermal cameras. It provides up to 55 minutes of flight time, 15 km transmission range, and centimetre-level accuracy using RTK and GNSS modules. Widely used in environmental research and ecosystem monitoring for capturing high-resolution spatial data." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/7a417346-cdd5-4c7e-a023-7da60ad6eeab>
+    a skos:Concept ;
+    dcterms:created "2024-12-17T01:47:37"^^xsd:dateTime ;
+    dcterms:modified "2025-08-11T01:09:22"^^xsd:dateTime ;
+    dcterms:source <https://www.data.qld.gov.au/dataset/queensland-biodiversity-and-ecology-information-system> ;
+    skos:altLabel "CORVEG" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "QBEIS (Queensland Biodiversity and Ecosystem Information System) stores and manages CORVEG Database records containing detailed ecosystem and vegetation data collected across Queensland since 1982." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "QBEIS"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/902fdc69-40cb-4a74-81f7-453dad99790f>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:30:24"^^xsd:dateTime ;
+    dcterms:description "TERN Ecosystem Processes Sites are platforms for monitoring detailed environmental data through field surveys and in-situ sensors to study ecosystem processes across Australian biomes. The process of environmental monitoring delivers: Micro-meteorological observations of atmospheric-ecosystem energy, carbon and water exchanges ; and Biological and environmental observations of flora, fauna, microbial biodiversity, soils, and hydrology." ;
+    dcterms:modified "2025-08-07T04:29:16"^^xsd:dateTime ;
+    dcterms:source <https://www.tern.org.au/tern-observatory/tern-ecosystem-processes/> ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "TERN’s Ecosystem Processes platform monitors the environment at a high level of detail at a small number of representative sites. The environmental data collection methods for Ecosystem Processes include intensive field stations which combine instrumented or sensor measurements with classical field surveys and remote sensing activities at the sites located in significant Australian biomes, spanning a wide range of environmental conditions." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:notation "TERN EP" ;
+    skos:prefLabel "TERN Ecosystem Processes Site"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/a5f14ca1-bdd6-4bce-950d-4bc4aec135a0>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:31:21"^^xsd:dateTime ;
+    dcterms:description "A research location studying interactions between Earth's surface and near-surface environments." ;
+    dcterms:modified "2026-10-19T05:29:51+00:00"^^xsd:dateTime ;
+    dcterms:source "Anderson, S.P. et al. (2008). “Critical Zone Observatories: Building a network to advance interdisciplinary study of Earth surface processes." ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "A Critical Zone Observatory (CZO) is a research site or network dedicated to studying the Earth’s Critical Zone—the thin layer of the planet’s surface that extends from the top of the tree canopy to the bottom of groundwater. This zone includes vegetation, soil, weathered rock, and water systems—essentially everything that supports terrestrial life." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:notation "CZO" ;
+    skos:prefLabel "critical zone observatory site"@en ;
+    schema:citation "Anderson, S.P. et al. (2008). “Critical Zone Observatories: Building a network to advance interdisciplinary study of Earth surface processes." ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/b597d380-048f-478e-8237-0b86c860211e>
+    a skos:Concept ;
+    dcterms:created "2024-12-17T01:56:24"^^xsd:dateTime ;
+    dcterms:modified "2025-08-11T01:30:52"^^xsd:dateTime ;
+    dcterms:source "https://researchers.cdu.edu.au/en/publications/north-australian-tropical-savannas-the-three-parks-savanna-fire-e"^^xsd:anyURI ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "A permanent monitoring plot network established in 1994-1995 across savanna ecosystems in Kakadu, Litchfield, and Nitmiluk National Parks to study fire effects and environmental dynamics." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "Three Parks Savanna"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/c13f0d34-372b-4ede-889b-4f52182eee97>
+    a skos:Concept ;
+    dcterms:created "2026-09-20T22:47:05"^^xsd:dateTime ;
+    dcterms:modified "2026-09-20T22:47:50"^^xsd:dateTime ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a> ;
+    skos:definition "A platform incorporating cameras and traps for remotely observing and monitoring animal presence, activity and behaviour." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "camera trap"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/c4e56c21-5ea7-4990-a226-b53e99df32ef>
+    a skos:Concept ;
+    dcterms:created "2024-12-17T01:42:05"^^xsd:dateTime ;
+    dcterms:modified "2025-08-11T01:00:56"^^xsd:dateTime ;
+    dcterms:source <https://www.nrc.nsw.gov.au/fmip/index> ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "The NSW Forest Monitoring and Improvement Program (NSW FMIP) is a monitoring platform that collects and analyzes LIDAR-based forest measurements in New South Wales to assess forest structure, biomass, and biodiversity metrics." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "NSW FMIP"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/cbc05e07-77a8-4423-9e80-e303b8590750>
+    a skos:Concept ;
+    dcterms:created "2025-10-29T03:50:09"^^xsd:dateTime ;
+    dcterms:modified "2025-10-29T03:52:46"^^xsd:dateTime ;
+    dcterms:source "https://www.tern.org.au/altar/" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "The Australian Long-term Agroecosystem Research (ALTAR) network is designed to provide independent, high-resolution, long-term data on carbon and water dynamics in Australian farming systems. By monitoring real working farms, ALTAR aims to uncover the potential of managed systems to balance productivity with environmental resilience." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:notation "ALTAR" ;
+    skos:prefLabel "Australian Long-term Agroecosystem Research"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/cc211888-3964-4e27-9fc7-c15d13ea4026>
+    a skos:Concept ;
+    dcterms:created "2026-06-26T10:00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-06-26T10:00:00"^^xsd:dateTime ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a> ;
+    skos:definition "The permanent in situ benchmark, upon which the RSET instrument sits when measurements are taken." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "RSET benchmark"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/ccc0580b-cea8-48ec-a496-02ac7c209073>
+    a skos:Concept ;
+    dcterms:created "2026-06-26T10:00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-06-26T10:00:00"^^xsd:dateTime ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a> ;
+    skos:definition "A fixed in-situ installation comprising an artificial sediment marker layer (feldspar, mesh or tile) established within a coastal wetland to measure vertical sediment accretion over time." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "marker horizon"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:26:13"^^xsd:dateTime ;
+    dcterms:modified "2025-08-11T00:59:26"^^xsd:dateTime ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "A research location that partners with but isn't formally part of the TERN super site network, sharing similar monitoring approaches." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "affiliate super site"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/f27edca5-cdf1-48e9-9d00-b40c356d5fcd>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:33:48"^^xsd:dateTime ;
+    dcterms:description "A permanent tower measuring exchanges of carbon dioxide, water vapor, and energy between ecosystems and atmosphere. Flux towers collect high-frequency data (usually 10–20 times per second) using the eddy covariance method, a standard approach for measuring the vertical turbulent transfer of gases and energy in the atmosphere." ;
+    dcterms:modified "2025-08-07T05:01:27"^^xsd:dateTime ;
+    dcterms:source <https://www.ozflux.org.au/> ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a> ;
+    skos:definition "A flux tower is a tall, instrumented structure used to continuously measure the exchange (“flux”) of energy, water, and gases—such as carbon dioxide (CO₂), methane (CH₄), and water vapour—between the land surface (vegetation, soil, water) and the atmosphere." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "flux tower"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/fb1c7602-574e-4107-9f9c-a2711b7eb817>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:33:04"^^xsd:dateTime ;
+    dcterms:description "A CosmOz station is a stationary cosmic-ray soil moisture monitoring unit in Australia that provides near-real-time, intermediate-scale soil moisture data vital for ecological, hydrological, agricultural, and fire risk research and management. Each station employs a cosmic-ray soil moisture sensor, which measures fast neutrons produced from interactions between cosmic rays and the soil. The count of neutrons detected inversely correlates with soil moisture content—fewer neutrons return when more water is present in the soil." ;
+    dcterms:modified "2025-08-07T04:58:59"^^xsd:dateTime ;
+    dcterms:source <https://portal.tern.org.au/metadata/TERN/3567cff4-4a73-439e-a1b4-d30caf3c8959> ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a> ;
+    skos:definition "A CosmOz station is a fixed cosmic-ray neutron sensor station that's part of Australia’s CosmOz network—this being the national branch of the global COSMOS soil moisture monitoring system." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:prefLabel "CosmOz station"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/fd410b06-b19b-48fb-aba5-ddc4c473f70a>
+    a skos:Concept ;
+    dcterms:created "2025-08-11T01:24:59"^^xsd:dateTime ;
+    dcterms:modified "2025-12-15T03:18:27"^^xsd:dateTime ;
+    dcterms:source "https://www.amrf.org.au/amrf-components/" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ;
+    skos:definition "The Australian Mountain Research Facility (AMRF) brings together leading institutions and researchers across four states and territories to produce world-leading ecosystem, evolutionary and biophysical science to guide adaptive management of High Mountains across Australia. It will support research to assess the extent and effects of changing climate, water and fire regimes on ecosystem processes and their feedbacks and provide a structure for integrated research, management and governance of Australia’s mountains." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:notation "AMRF" ;
+    skos:prefLabel "Australian Mountain Research Facility"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/e0c5bc20-6692-4bcf-99f3-5332602b4469>
+    a skos:Concept ;
+    dcterms:created "2021-11-16T02:26:01"^^xsd:dateTime ;
+    dcterms:description "An aircraft (also known as a drone) without any human pilot, crew, or passengers on board. UAVs are a component of an uncrewed aircraft system (UAS), which includes adding a ground-based controller and a system of communications with the UAV. The flight of UAVs may operate under remote control by a human operator, as remotely-piloted aircraft (RPA), or with various degrees of autonomy, such as autopilot assistance, up to fully autonomous aircraft that have no provision for human intervention." ;
+    dcterms:modified "2025-12-15T03:23:11"^^xsd:dateTime ;
+    dcterms:source "https://www.dslrpros.com/blogs/drone-trends/drone-vocabulary-glossary-terminology?srsltid=AfmBOop2ML0pmh9Hl0boLOK1iHYaB4gsOSCE6C0XnmrUHg1uYdEVWQsP" ;
+    skos:altLabel "Uncrewed Aerial Vehicles" ;
+    skos:broader <http://linked.data.gov.au/def/tern-cv/ea81dd39-9d4e-4c0d-bf4d-44497ce02557> ;
+    skos:definition "UAS (Uncrewed/Unmanned Aircraft Systems) refers to aerial surveillance systems with a setup to include aircraft, ground control and comms network. While UAS is the entire setup, UAV (Unmanned Aerial Vehicle) is just the aircraft itself, but the terms are often used interchangeably, though UAS is more comprehensive and technically accurate for the complete system." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:narrower
+        <http://linked.data.gov.au/def/tern-cv/1c6b46f4-3f1f-4121-ab91-e054dd6b5ac3> ,
+        <http://linked.data.gov.au/def/tern-cv/4acf33ee-c06a-425b-8f7a-504d081f963b> ;
+    skos:notation
+        "UAS" ,
+        "UAV" ;
+    skos:prefLabel "uncrewed aircraft systems"@en ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/ea81dd39-9d4e-4c0d-bf4d-44497ce02557>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:34:58"^^xsd:dateTime ;
+    dcterms:modified "2025-08-07T04:55:51"^^xsd:dateTime ;
+    skos:definition "A mobile platform is a portable system that collects environmental data across multiple locations. It can be moved manually, by vehicle, drone, aircraft, or even satellite. They are movable or transportable monitoring systems." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:narrower
+        <http://linked.data.gov.au/def/tern-cv/37e454fc-37ab-47d0-b1c3-f0088b25fd88> ,
+        <http://linked.data.gov.au/def/tern-cv/e0c5bc20-6692-4bcf-99f3-5332602b4469> ;
+    skos:prefLabel "mobile platform"@en ;
+    skos:topConceptOf <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:32:19"^^xsd:dateTime ;
+    dcterms:description "A fixed environmental monitoring platform refers to the infrastructure or systems used to collect data on environmental conditions, such as climate, soil, water, and biological processes; either continuously in one location or across different locations. (e.g. Flux Tower in OzFlux or TERN SuperSites)." ;
+    dcterms:modified "2025-08-07T04:53:23"^^xsd:dateTime ;
+    skos:definition "A fixed platform is a stationary, permanent or semi-permanent monitoring equipment or infrastructure that continuously monitors environmental variables at a specific location over time." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:narrower
+        <http://linked.data.gov.au/def/tern-cv/2e42c642-a24e-4409-af81-af17a112db91> ,
+        <http://linked.data.gov.au/def/tern-cv/c13f0d34-372b-4ede-889b-4f52182eee97> ,
+        <http://linked.data.gov.au/def/tern-cv/cc211888-3964-4e27-9fc7-c15d13ea4026> ,
+        <http://linked.data.gov.au/def/tern-cv/ccc0580b-cea8-48ec-a496-02ac7c209073> ,
+        <http://linked.data.gov.au/def/tern-cv/f27edca5-cdf1-48e9-9d00-b40c356d5fcd> ,
+        <http://linked.data.gov.au/def/tern-cv/fb1c7602-574e-4107-9f9c-a2711b7eb817> ;
+    skos:prefLabel "fixed platform"@en ;
+    skos:topConceptOf <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4>
+    a skos:Concept ;
+    dcterms:created "2024-12-09T04:27:21"^^xsd:dateTime ;
+    dcterms:description "A designated location for ecological monitoring or research. Ecological Sites and are commonly used in 1) Rangeland assessment; 2) Restoration ecology (to guide recovery of degraded areas); 3) Bushfire recovery planning; 4) Monitoring ecosystem condition under projects like TERN or programs under NRM groups." ;
+    dcterms:modified "2025-08-07T04:11:23"^^xsd:dateTime ;
+    dcterms:source <https://www.nrcs.usda.gov/getting-assistance/technical-assistance/ecological-sciences/ecological-site-descriptions/> ;
+    skos:definition "An ecological site refers to a distinct area of land with a specific combination of soil type, landform, climate, and native vegetation that consistently supports a particular set of ecological functions and plant communities. These areas respond in predictable ways to natural processes (like fire, drought, or flood) and land management practices (such as grazing or conservation efforts)." ;
+    skos:inScheme <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+    skos:narrower
+        <http://linked.data.gov.au/def/tern-cv/0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6> ,
+        <http://linked.data.gov.au/def/tern-cv/233b7244-4b1f-494e-b07b-3057260184d5> ,
+        <http://linked.data.gov.au/def/tern-cv/27859180-8b77-4e64-9d2d-f23b2c3528b2> ,
+        <http://linked.data.gov.au/def/tern-cv/324507fd-d313-46bb-9a29-668363b74702> ,
+        <http://linked.data.gov.au/def/tern-cv/7a417346-cdd5-4c7e-a023-7da60ad6eeab> ,
+        <http://linked.data.gov.au/def/tern-cv/902fdc69-40cb-4a74-81f7-453dad99790f> ,
+        <http://linked.data.gov.au/def/tern-cv/a5f14ca1-bdd6-4bce-950d-4bc4aec135a0> ,
+        <http://linked.data.gov.au/def/tern-cv/b597d380-048f-478e-8237-0b86c860211e> ,
+        <http://linked.data.gov.au/def/tern-cv/c4e56c21-5ea7-4990-a226-b53e99df32ef> ,
+        <http://linked.data.gov.au/def/tern-cv/cbc05e07-77a8-4423-9e80-e303b8590750> ,
+        <http://linked.data.gov.au/def/tern-cv/f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b> ,
+        <http://linked.data.gov.au/def/tern-cv/fd410b06-b19b-48fb-aba5-ddc4c473f70a> ;
+    skos:prefLabel "ecological site"@en ;
+    skos:topConceptOf <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+.
+
+<http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541>
+    a skos:ConceptScheme ;
+    dcterms:created "2021-11-16T02:21:13"^^xsd:dateTime ;
+    dcterms:modified "2021-11-16T02:23:12"^^xsd:dateTime ;
+    skos:definition "Concept scheme for types of platform. A platform is an entity that hosts other entities, particularly sensors, actuators, samplers and other platforms, for example a flux tower, a weather station or a camera trap." ;
+    skos:hasTopConcept
+        <http://linked.data.gov.au/def/tern-cv/5ae9709e-fba0-4ae4-bdc2-d81a56d7122a> ,
+        <http://linked.data.gov.au/def/tern-cv/b883322b-58ed-4a71-b518-bc0d6b4cc1f4> ,
+        <http://linked.data.gov.au/def/tern-cv/ea81dd39-9d4e-4c0d-bf4d-44497ce02557> ;
+    skos:prefLabel "Platform Type"@en ;
+.
+
