@@ -1,0 +1,102 @@
+{
+  "http://linked.data.gov.au/def/ausplots-cv/3ee6feb4-20aa-4dd8-9f15-48bbbebbac7a": {
+    "config": "config/collections.yaml",
+    "counts": {
+      "collections": 2,
+      "concepts": 17,
+      "triples": 404
+    },
+    "kind": "collection",
+    "name": "AusPlots Rangelands Methods",
+    "pulled": "2026-11-26T14:12:14+10:00",
+    "sha256": "4c8604d4692e3cbf9106ecc0126539205e0acf35c5af79bf9f8327f0950ada77",
+    "snapshot": "data/snapshots/AusPlots_Rangelands_Methods_20261126T141211+1000.ttl",
+    "validation": {}
+  },
+  "http://linked.data.gov.au/def/ausplots-cv/e828781f-4474-4a5f-98f5-1e7796ffdda1": {
+    "config": "config/collections.yaml",
+    "counts": {
+      "collections": 1,
+      "concepts": 7,
+      "triples": 103
+    },
+    "kind": "collection",
+    "name": "AusPlots Forest Methods",
+    "pulled": "2026-11-26T14:12:16+10:00",
+    "sha256": "12cde7a6e6a2407d8b5a19fcc922e564e0ca540e4830376486e03c6940812570",
+    "snapshot": "data/snapshots/AusPlots_Forest_Methods_20261126T141215+1000.ttl",
+    "validation": {}
+  },
+  "http://linked.data.gov.au/def/tern-cv/235c4646-d7ad-411d-84f6-2feceef4923b": {
+    "config": "config/collections.yaml",
+    "counts": {
+      "collections": 75,
+      "concepts": 467,
+      "triples": 5591
+    },
+    "kind": "collection",
+    "name": "TERN Categorical Collections",
+    "pulled": "2026-11-26T17:56:11+10:00",
+    "sha256": "44a1f864dfbdc27fedc408f78e115f83e4f59c6db819f5a74f6f8ad7c1a3def4",
+    "snapshot": "data/snapshots/Categorical_Collection_values_20261126T175515+1000.ttl",
+    "validation": {}
+  },
+  "http://linked.data.gov.au/def/tern-cv/2fd44aca-168f-4177-b393-0688ce38102c": {
+    "config": "config/collections.yaml",
+    "counts": {
+      "collections": 10,
+      "concepts": 30,
+      "triples": 568
+    },
+    "kind": "collection",
+    "name": "TERN Methods",
+    "pulled": "2026-11-26T14:11:11+10:00",
+    "sha256": "199fb0d94302362cfecd3b888ac18c96cd5a9c493170287a55485f7b76343626",
+    "snapshot": "data/snapshots/Methods_20261126T141106+1000.ttl",
+    "validation": {}
+  },
+  "http://linked.data.gov.au/def/tern-cv/5699eca7-9ef0-47a6-bcfb-9306e0e2b85e": {
+    "config": "config/schemes.yaml",
+    "counts": {
+      "collections": 0,
+      "concepts": 935,
+      "triples": 10804
+    },
+    "kind": "scheme",
+    "name": "Parameters",
+    "pulled": "2026-11-26T14:10:31+10:00",
+    "sha256": "85fd6b18275b8fba25560af7b6de4b3d37b578c921c082081bea63ab87b60c26",
+    "snapshot": "data/snapshots/Parameter_Type_20261126T140850+1000.ttl",
+    "validation": {
+      "Violation": 3
+    }
+  },
+  "http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8": {
+    "config": "config/schemes.yaml",
+    "counts": {
+      "collections": 0,
+      "concepts": 275,
+      "triples": 3407
+    },
+    "kind": "scheme",
+    "name": "Instrument Types",
+    "pulled": "2026-11-26T14:11:05+10:00",
+    "sha256": "549d95467944fc07b3de76932df2770db55ba3585e7547b9844f3bf052cc66fb",
+    "snapshot": "data/snapshots/Instrument_Type_20261126T141034+1000.ttl",
+    "validation": {}
+  },
+  "http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541": {
+    "config": "config/schemes.yaml",
+    "counts": {
+      "collections": 0,
+      "concepts": 25,
+      "triples": 246
+    },
+    "kind": "scheme",
+    "name": "Platform Types",
+    "pulled": "2026-11-26T14:08:45+10:00",
+    "sha256": "0efd0a5f75a306a060b61b596e08e1aead38c66f14deac8f8c04b5a88059768c",
+    "snapshot": "data/snapshots/Platform_Type_20261126T140841+1000.ttl",
+    "validation": {}
+  }
+}

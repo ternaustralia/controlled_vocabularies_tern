@@ -11,6 +11,16 @@
 #       - shapes/scheme-basics.ttl
 #       - shapes/example-custom.ttl
 #
+#     exclude:                        # Optional: leave parts out of the release
+#       descendants_of: [<concept IRI>] # drop the subtree under a concept (keeps the concept)
+#       concepts: [<concept IRI>]       # drop concepts
+#       collections: [<collection IRI>] # drop collection nodes
+#       source: [<IRI or text>]         # drop concepts with this exact dcterms:source
+#     rva:                            # Optional: RVA record IDs
+#       demo_id: "123"                # demo.vocabs.ardc.edu.au
+#       prod_id: "456"                # vocabs.ardc.edu.au
+#       web_page_url: https://...     # web page access point (default: the IRI)
+#
 # The baseline validator specified via the Makefile (defaults to
 # shapes/scheme-basics.ttl) is always included automatically, so only list
 # additional files when you need extra constraints.
@@ -26,7 +36,12 @@ schemes:
     name: "Platform Types"
     endpoint: "https://graphdb.tern.org.au/repositories/tern_vocabs_core"
     concept_scheme: "http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541"
-    validators: []
+    validators:
+      - shapes/predicate-allowlist.ttl
+    rva:
+      demo_id: ""
+      prod_id: "777"
+      web_page_url: "http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541"
   - id: "http://linked.data.gov.au/def/tern-cv/dd085299-ae86-4371-ae15-61dfa432f924"
     name: "Attributes"
     endpoint: "https://graphdb.tern.org.au/repositories/tern_vocabs_core"
@@ -38,9 +53,29 @@ schemes:
     concept_scheme: "http://linked.data.gov.au/def/tern-cv/5699eca7-9ef0-47a6-bcfb-9306e0e2b85e"
     validators:
       - shapes/parameter_type_shapes.ttl
+      - shapes/predicate-allowlist.ttl
+    exclude:
+      source:  # CF standard names (NERC P07)
+        - "http://vocab.nerc.ac.uk/collection/P07/current/"
+      concepts:
+        - "http://linked.data.gov.au/def/tern-cv/8e7a785a-8c57-4415-855f-cb6d35ad58bb"  # CF standard names (top concept)
+    rva:
+      demo_id: "1156"
+      prod_id: "394"
+      web_page_url: "http://linked.data.gov.au/def/tern-cv/5699eca7-9ef0-47a6-bcfb-9306e0e2b85e"
   - id: "http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8"
     name: "Instrument Types"
     endpoint: "https://graphdb.tern.org.au/repositories/tern_vocabs_core"
     concept_scheme: "http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8"
     validators:
       - shapes/instrument_type_shapes.ttl
+      - shapes/predicate-allowlist.ttl
+    exclude:
+      descendants_of:
+        - "http://linked.data.gov.au/def/tern-cv/5b2f0626-c05d-4087-a4b6-ac9e8b16ebe1"  # DSLR camera models
+      collections:
+        - "http://linked.data.gov.au/def/tern-cv/f8216d2f-94ea-43a3-881e-155bf62a4fa2"  # Digital Cameras
+    rva:
+      demo_id: ""
+      prod_id: "778"
+      web_page_url: "http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8"
