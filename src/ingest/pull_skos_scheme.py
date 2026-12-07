@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from publish.filters import remove_deprecated_concepts
+from publish.filters import add_inverse_hierarchy, remove_deprecated_concepts
 
 PREFIXES = f"PREFIX skos: <{SKOS}>\n"
 CONSTRUCT_BODY_TEMPLATE = Template(
@@ -58,6 +58,11 @@ def main() -> None:
         choices=list(FORMAT_MAP.keys()),
         help="Serialization format to request from the endpoint",
     )
+    parser.add_argument(
+        "--keep-deprecated",
+        action="store_true",
+        help="Keep deprecated items; the workflow pipeline strips them after exclusions.",
+    )
     args = parser.parse_args()
 
     snapshots_dir = Path(__file__).resolve().parents[2] / "data" / "snapshots"
@@ -67,9 +72,10 @@ def main() -> None:
     try:
         response = requests.post(
             args.endpoint,
-            data={"query": query},
+            # The repositories have reasoning on; fetch asserted triples only.
+            data={"query": query, "infer": "false"},
             headers={"Accept": args.format},
-            timeout=120,
+            timeout=300,
         )
         response.raise_for_status()
     except requests.HTTPError as err:
@@ -78,9 +84,11 @@ def main() -> None:
 
     graph = Graph()
     graph.parse(data=response.text, format=FORMAT_MAP[args.format])
-    removed = remove_deprecated_concepts(graph)
-    if removed:
-        print(f"Filtered out {removed} deprecated concept(s) prior to snapshot serialization.")
+    if not args.keep_deprecated:
+        removed = remove_deprecated_concepts(graph)
+        if removed:
+            print(f"Filtered out {removed} deprecated concept(s) prior to snapshot serialization.")
+    add_inverse_hierarchy(graph)
 
     scheme_ref = URIRef(args.scheme)
     label = None

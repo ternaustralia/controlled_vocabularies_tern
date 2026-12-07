@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -21,6 +21,10 @@ class CollectionEntry:
     endpoint: str
     collection: str
     validators: list[str]
+    name: str = ""
+    exclude: dict = field(default_factory=dict)
+    rva: dict = field(default_factory=dict)
+    max_depth: int | None = None
 
 
 def parse_args() -> argparse.Namespace:
@@ -60,12 +64,17 @@ def load_registry(path: Path) -> Sequence[CollectionEntry]:
             continue
         identifier = str(entry.get("id") or collection)
         validators = [str(v) for v in entry.get("validators", [])]
+        max_depth = entry.get("max_depth")
         collections.append(
             CollectionEntry(
                 identifier=identifier,
                 endpoint=str(endpoint),
                 collection=str(collection),
                 validators=validators,
+                name=str(entry.get("name") or ""),
+                exclude=dict(entry.get("exclude") or {}),
+                rva=dict(entry.get("rva") or {}),
+                max_depth=int(max_depth) if max_depth is not None else None,
             )
         )
     return collections
@@ -80,7 +89,7 @@ def select_collections(
         return registry
 
     for collection in registry:
-        if requested in {collection.identifier, collection.collection}:
+        if requested in {collection.identifier, collection.collection, collection.name}:
             return [collection]
 
     if endpoint_override is None:

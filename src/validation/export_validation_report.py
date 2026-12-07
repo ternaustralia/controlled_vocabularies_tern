@@ -24,27 +24,33 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def load_violations(report_path: Path) -> list[tuple[str, str, str]]:
+def load_violations(report_path: Path) -> list[tuple[str, str, str, str]]:
+    """Return (focus node, path, message, severity) per SHACL validation result."""
     graph = Graph()
     graph.parse(report_path, format="json-ld")
 
     sh = Namespace("http://www.w3.org/ns/shacl#")
-    rows: list[tuple[str, str, str]] = []
+    rows: list[tuple[str, str, str, str]] = []
     for result in graph.subjects(RDF.type, sh.ValidationResult):
         focus = graph.value(result, sh.focusNode)
         path = graph.value(result, sh.resultPath)
         message = graph.value(result, sh.resultMessage)
+        severity = graph.value(result, sh.resultSeverity)
         rows.append(
             (
                 str(focus) if focus is not None else "",
                 str(path) if path is not None else "",
                 str(message) if message is not None else "",
+                str(severity).rsplit("#", 1)[-1] if severity is not None else "Violation",
             )
         )
+    # Violations first, then warnings, then infos.
+    order = {"Violation": 0, "Warning": 1, "Info": 2}
+    rows.sort(key=lambda row: (order.get(row[3], 3), row[2], row[0]))
     return rows
 
 
-def export_rows(rows: list[tuple[str, str, str]], scheme_slug: str, output_dir: Path) -> Path:
+def export_rows(rows: list[tuple[str, ...]], scheme_slug: str, output_dir: Path) -> Path:
     brisbane_now = datetime.now(ZoneInfo("Australia/Brisbane"))
     timestamp = brisbane_now.strftime("%Y%m%dT%H%M%S%z")
 
@@ -54,7 +60,7 @@ def export_rows(rows: list[tuple[str, str, str]], scheme_slug: str, output_dir: 
     workbook = Workbook()
     sheet = workbook.active
     sheet.title = "Violations"
-    sheet.append(["FocusNode", "Predicate", "Violation"])
+    sheet.append(["FocusNode", "Predicate", "Violation", "Severity"])
     for row in rows:
         sheet.append(row)
     workbook.save(destination)

@@ -58,3 +58,16 @@ The main entry point is `src/workflow.py`, which also backs the Make targets:
 You can also invoke the runner directly, e.g. `python src/workflow.py pipeline --violations-dir downloads/violations`. See `python src/workflow.py --help` for full options. Schemes and their validator files are maintained in `config/schemes.yaml`, and collections live in `config/collections.yaml`.
 
 Baseline validator files are `shapes/scheme-basics.ttl` for ConceptSchemes and `shapes/collection-basics.ttl` for Collections.
+
+## Releasing to Research Vocabularies Australia (RVA)
+
+1. Each released vocabulary is an entry in `config/schemes.yaml` or `config/collections.yaml`, with optional `exclude:` (what to leave out), `rva:` (record IDs) and, for collections, `max_depth`.
+2. `make release VIOLATIONS_DIR=downloads/violations` runs the pipeline for each of them and records every validated snapshot, with its SHA-256, in `data/release-manifest.json`. Before validation the pipeline applies the exclusions, removes deprecated items, drops anything the root collection no longer reaches, and adds `skos:narrower` and `skos:hasTopConcept`.
+3. The XLSX report has a Severity column. Violations should be fixed before publishing; warnings (unknown SKOS, DCMI Terms or TERN properties, concepts in no collection) are for review.
+4. Set `RVA_USERNAME` and `RVA_PASSWORD` in your shell, then publish:
+   ```
+   make publish ENV=test ALL=1 DRY_RUN=1          # check IDs and files, send nothing
+   make publish ENV=test ONLY="Platform Types"    # demo, one record
+   make publish ENV=prod ALL=1 PUBLISH_FLAGS='--note "Release note"'
+   ```
+   The version title defaults to the pull date; `--note-for NAME=NOTE` sets a note for one record. Publishing refuses a snapshot that changed after validation.

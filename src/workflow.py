@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
+import hashlib
+import json
+import os
 import shlex
 import subprocess
 import sys
@@ -11,12 +15,16 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 from rdflib import Graph
+from rdflib.namespace import RDF, SKOS
 from rdflib.util import guess_format
+from zoneinfo import ZoneInfo
 
 from collection_registry import DEFAULT_CONFIG as COLLECTIONS_CONFIG
 from collection_registry import load_registry as load_collection_registry
 from collection_registry import select_collections
+from publish.exclusions import Exclusions
 from publish.filters import remove_deprecated_concepts
+from publish.release import prepare_release_graph
 from scheme_registry import DEFAULT_CONFIG as SCHEMES_CONFIG
 from scheme_registry import load_registry, select_schemes
 from validation.export_validation_report import export_rows, load_violations
@@ -25,6 +33,7 @@ from validation.export_validation_report import export_rows, load_violations
 PROJECT_ROOT = Path(__file__).resolve().parent
 PULL_SCRIPT = PROJECT_ROOT / "ingest" / "pull_skos_scheme.py"
 PULL_COLLECTION_SCRIPT = PROJECT_ROOT / "ingest" / "pull_skos_collection.py"
+DEFAULT_MANIFEST = PROJECT_ROOT.parent / "data" / "release-manifest.json"
 
 
 class WorkflowError(Exception):
@@ -81,6 +90,13 @@ def _build_parser() -> argparse.ArgumentParser:
         "--base-shape",
         default="shapes/scheme-basics.ttl",
         help="Baseline SHACL shapes file (auto-added for every validation run).",
+    )
+
+    pipeline.add_argument(
+        "--manifest",
+        type=Path,
+        default=DEFAULT_MANIFEST,
+        help=f"Release manifest updated after each validated snapshot (default: {DEFAULT_MANIFEST}).",
     )
 
     pull = subparsers.add_parser("pull", parents=[common])
@@ -178,7 +194,55 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Baseline SHACL shapes file (auto-added for every validation run).",
     )
 
+    collection_pipeline.add_argument(
+        "--manifest",
+        type=Path,
+        default=DEFAULT_MANIFEST,
+        help=f"Release manifest updated after each validated snapshot (default: {DEFAULT_MANIFEST}).",
+    )
+
     collection_pull = subparsers.add_parser("collection-pull", parents=[collection_common])
+
+    publish = subparsers.add_parser(
+        "publish",
+        help="Publish the validated snapshots in the release manifest to RVA.",
+    )
+    publish.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    publish.add_argument(
+        "--environment",
+        choices=("test", "prod"),
+        required=True,
+        help="test = demo.vocabs.ardc.edu.au, prod = vocabs.ardc.edu.au",
+    )
+    publish.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        help="Registry id or name to publish (repeatable).",
+    )
+    publish.add_argument(
+        "--all",
+        action="store_true",
+        help="Publish every manifest entry (instead of --only).",
+    )
+    publish.add_argument(
+        "--version",
+        help="RVA version title. Default: the snapshot's pull date (YYYY-MM-DD).",
+    )
+    publish.add_argument("--note", default=None, help="Optional RVA version note.")
+    publish.add_argument(
+        "--note-for",
+        action="append",
+        default=[],
+        metavar="NAME=NOTE",
+        help="Note for one entry, overriding --note (repeatable).",
+    )
+    publish.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Check IDs, files and filters; don't contact RVA.",
+    )
+    publish.add_argument("--timeout", type=int, default=int(os.getenv("RVA_TIMEOUT", "120")))
 
     return parser
 
@@ -262,15 +326,26 @@ def _run_pyshacl(
     extra_args: str,
 ) -> Path:
     validators_list = [str(Path(v)) for v in validators]
-    cmd = [pyshacl_exe]
+    # The pyshacl CLI only uses the last -s, so merge the validators into one file.
+    shapes = Graph()
     for validator in validators_list:
-        cmd.extend(["-s", validator])
+        try:
+            shapes.parse(validator)
+        except Exception as exc:  # pragma: no cover - rdflib provides detailed errors
+            raise WorkflowError(f"Failed to parse validator {validator}: {exc}") from exc
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".ttl", mode="w", encoding="utf-8") as tmp:
+        shapes_path = Path(tmp.name)
+        tmp.write(shapes.serialize(format="turtle"))
+    cmd = [pyshacl_exe, "-s", str(shapes_path)]
     cmd.extend(["-d", str(snapshot)])
     cmd.extend(_shlex_split(extra_args))
     with tempfile.NamedTemporaryFile(delete=False, suffix=".json") as tmp:
         report_path = Path(tmp.name)
     cmd.extend(["-f", "json-ld", "-o", str(report_path)])
-    completed = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        completed = subprocess.run(cmd, capture_output=True, text=True)
+    finally:
+        shapes_path.unlink(missing_ok=True)
     if completed.returncode not in (0, 1):
         raise WorkflowError(
             f"pyshacl failed for {snapshot}: {completed.stderr.strip() or completed.stdout.strip()}"
@@ -278,18 +353,105 @@ def _run_pyshacl(
     return report_path
 
 
-def _export_report(report_path: Path, slug: str, output_dir: Path) -> None:
+def _export_report(report_path: Path, slug: str, output_dir: Path) -> dict[str, int]:
     rows = load_violations(report_path)
     report_path.unlink(missing_ok=True)
+    counts: dict[str, int] = {}
+    for row in rows:
+        severity = row[3] if len(row) > 3 else "Violation"
+        counts[severity] = counts.get(severity, 0) + 1
     if rows:
         destination = export_rows(rows, slug, output_dir.expanduser())
-        print(
-            f"Validation detected {len(rows)} violation(s). Report saved to {destination}")
+        summary = ", ".join(f"{n} {sev}(s)" for sev, n in sorted(counts.items()))
+        print(f"Validation results: {summary}. Report saved to {destination}")
+        if not counts.get("Violation"):
+            print("No SHACL violations; review the warnings, then it's ready for publication.")
     else:
         print("No SHACL violations detected; all good and ready for publication.")
+    return counts
 
 
-def _run_pull(endpoint: str, concept_scheme: str, request_format: str, extra: str) -> tuple[Path, str]:
+def _prepare_snapshot(snapshot: Path, *, kind: str, root: str, rules: Exclusions) -> None:
+    """Apply the release steps (see ``publish.release``) to the snapshot in place."""
+
+    graph = Graph()
+    try:
+        graph.parse(str(snapshot))
+    except Exception as exc:  # pragma: no cover - rdflib provides detailed errors
+        raise WorkflowError(f"Failed to parse snapshot {snapshot}: {exc}") from exc
+    result = prepare_release_graph(graph, kind=kind, root=root, rules=rules)
+    for line in result.lines():
+        print(line)
+    format_hint = guess_format(snapshot.suffix.lower().lstrip(".")) or "turtle"
+    snapshot.write_text(graph.serialize(format=format_hint), encoding="utf-8")
+
+
+def _snapshot_counts(snapshot: Path) -> dict[str, int]:
+    graph = Graph()
+    graph.parse(str(snapshot))
+    return {
+        "triples": len(graph),
+        "concepts": len(set(graph.subjects(RDF.type, SKOS.Concept))),
+        "collections": len(
+            set(graph.subjects(RDF.type, SKOS.Collection))
+            | set(graph.subjects(RDF.type, SKOS.OrderedCollection))
+        ),
+    }
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _repo_relative(path: Path) -> str:
+    """Return ``path`` relative to the repository root when possible (no local paths in the manifest)."""
+
+    try:
+        return str(path.resolve().relative_to(PROJECT_ROOT.parent))
+    except ValueError:
+        return str(path)
+
+
+def _from_repo(ref: str) -> Path:
+    path = Path(ref)
+    return path if path.is_absolute() else PROJECT_ROOT.parent / path
+
+
+def _record_in_manifest(
+    manifest: Path,
+    *,
+    identifier: str,
+    name: str,
+    kind: str,
+    config: Path,
+    snapshot: Path,
+    results: dict[str, int],
+) -> None:
+    """Record the validated snapshot; ``publish`` uploads exactly this file."""
+
+    data = json.loads(manifest.read_text()) if manifest.exists() else {}
+    data[identifier] = {
+        "name": name,
+        "kind": kind,
+        "config": _repo_relative(config),
+        "snapshot": _repo_relative(snapshot),
+        "pulled": dt.datetime.now(ZoneInfo("Australia/Brisbane")).isoformat(timespec="seconds"),
+        "counts": _snapshot_counts(snapshot),
+        "validation": results,
+        "sha256": _sha256(snapshot),
+    }
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"Recorded in {manifest}: {data[identifier]['counts']}")
+
+
+def _run_pull(
+    endpoint: str,
+    concept_scheme: str,
+    request_format: str,
+    extra: str,
+    keep_deprecated: bool = False,
+) -> tuple[Path, str]:
     cmd = [
         sys.executable,
         str(PULL_SCRIPT),
@@ -297,7 +459,10 @@ def _run_pull(endpoint: str, concept_scheme: str, request_format: str, extra: st
         concept_scheme,
         "--format",
         request_format,
-    ] + _shlex_split(extra)
+    ]
+    if keep_deprecated:
+        cmd.append("--keep-deprecated")
+    cmd += _shlex_split(extra)
     completed = _run_subprocess(cmd)
     if completed.stdout:
         print(completed.stdout.strip())
@@ -310,6 +475,8 @@ def _run_collection_pull(
     request_format: str,
     extra: str,
     max_depth: int | None,
+    keep_deprecated: bool = False,
+    skip_collections: Iterable[str] = (),
 ) -> tuple[Path, str]:
     cmd = [
         sys.executable,
@@ -321,6 +488,10 @@ def _run_collection_pull(
     ]
     if max_depth is not None:
         cmd.extend(["--max-depth", str(max_depth)])
+    if keep_deprecated:
+        cmd.append("--keep-deprecated")
+    for iri in skip_collections:
+        cmd.extend(["--exclude", iri])
     cmd += _shlex_split(extra)
     completed = _run_subprocess(cmd)
     if completed.stdout:
@@ -347,17 +518,17 @@ def do_pipeline(args: argparse.Namespace) -> int:
 
     overall_status = 0
     for scheme in schemes:
-        print(f"\n=== Processing {scheme.identifier} ===")
+        print(f"\n=== Processing {scheme.name or scheme.identifier} ===")
         try:
+            rules = Exclusions.from_config(scheme.exclude)
             snapshot_path, slug = _run_pull(
                 endpoint=scheme.endpoint,
                 concept_scheme=scheme.concept_scheme,
                 request_format=args.format,
                 extra=args.pull_args,
+                keep_deprecated=True,
             )
-            removed = strip_deprecated_concepts_from_snapshot(snapshot_path)
-            if removed:
-                print(f"Removed {removed} deprecated concept(s) before validation.")
+            _prepare_snapshot(snapshot_path, kind="scheme", root=scheme.concept_scheme, rules=rules)
             _normalize_snapshot(snapshot_path, args.ontotools, args.ontotools_args)
             validators = _unique_validators(Path(args.base_shape), scheme.validators)
             print("Using validators:")
@@ -369,8 +540,17 @@ def do_pipeline(args: argparse.Namespace) -> int:
                 pyshacl_exe=args.pyshacl,
                 extra_args=args.pyshacl_args,
             )
-            _export_report(report_path, slug, args.violations_dir)
-        except WorkflowError as exc:
+            results = _export_report(report_path, slug, args.violations_dir)
+            _record_in_manifest(
+                args.manifest,
+                identifier=scheme.identifier,
+                name=scheme.name,
+                kind="scheme",
+                config=args.config,
+                snapshot=snapshot_path,
+                results=results,
+            )
+        except (WorkflowError, ValueError) as exc:
             overall_status = 1
             print(f"Error: {exc}", file=sys.stderr)
     return overall_status
@@ -384,18 +564,21 @@ def do_collection_pipeline(args: argparse.Namespace) -> int:
 
     overall_status = 0
     for collection in collections:
-        print(f"\n=== Processing {collection.identifier} ===")
+        print(f"\n=== Processing {collection.name or collection.identifier} ===")
         try:
+            rules = Exclusions.from_config(collection.exclude)
             snapshot_path, slug = _run_collection_pull(
                 endpoint=collection.endpoint,
                 collection=collection.collection,
                 request_format=args.format,
                 extra=args.pull_args,
-                max_depth=args.max_depth,
+                max_depth=collection.max_depth if collection.max_depth is not None else args.max_depth,
+                keep_deprecated=True,
+                skip_collections=rules.skip_collections,
             )
-            removed = strip_deprecated_concepts_from_snapshot(snapshot_path)
-            if removed:
-                print(f"Removed {removed} deprecated concept(s) before validation.")
+            _prepare_snapshot(
+                snapshot_path, kind="collection", root=collection.collection, rules=rules
+            )
             _normalize_snapshot(snapshot_path, args.ontotools, args.ontotools_args)
             validators = _unique_validators(Path(args.base_shape), collection.validators)
             print("Using validators:")
@@ -407,8 +590,17 @@ def do_collection_pipeline(args: argparse.Namespace) -> int:
                 pyshacl_exe=args.pyshacl,
                 extra_args=args.pyshacl_args,
             )
-            _export_report(report_path, slug, args.violations_dir)
-        except WorkflowError as exc:
+            results = _export_report(report_path, slug, args.violations_dir)
+            _record_in_manifest(
+                args.manifest,
+                identifier=collection.identifier,
+                name=collection.name,
+                kind="collection",
+                config=args.config,
+                snapshot=snapshot_path,
+                results=results,
+            )
+        except (WorkflowError, ValueError) as exc:
             overall_status = 1
             print(f"Error: {exc}", file=sys.stderr)
     return overall_status
@@ -466,6 +658,98 @@ def do_validate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _registry_entry(kind: str, config: str, identifier: str):
+    path = _from_repo(config)
+    entries = load_registry(path) if kind == "scheme" else load_collection_registry(path)
+    for entry in entries:
+        if entry.identifier == identifier:
+            return entry
+    raise WorkflowError(f"{identifier} is in the manifest but not in {config}.")
+
+
+def do_publish(args: argparse.Namespace) -> int:
+    # Lazy import: only this subcommand needs the RVA client.
+    from publish import publish_to_rva
+
+    if not args.manifest.exists():
+        raise WorkflowError(f"Manifest {args.manifest} not found. Run the pipelines first.")
+    if bool(args.only) == bool(args.all):
+        raise WorkflowError("Give either --only <name> (repeatable) or --all.")
+    manifest = json.loads(args.manifest.read_text())
+    wanted = set(args.only)
+    selected = [
+        (identifier, item)
+        for identifier, item in sorted(manifest.items(), key=lambda kv: kv[1].get("name") or kv[0])
+        if not wanted or identifier in wanted or item.get("name") in wanted
+    ]
+    if not selected:
+        raise WorkflowError("Nothing to publish: no manifest entry matches --only.")
+    notes = {}
+    for pair in args.note_for:
+        if "=" not in pair:
+            raise WorkflowError(f"--note-for expects NAME=NOTE, got {pair!r}")
+        key, value = pair.split("=", 1)
+        notes[key.strip()] = value.strip()
+
+    username = password = ""
+    if not args.dry_run:
+        username = publish_to_rva.resolve_required(None, "RVA_USERNAME", display="RVA username")
+        password = publish_to_rva.resolve_required(None, "RVA_PASSWORD", display="RVA password")
+
+    id_key = "demo_id" if args.environment == "test" else "prod_id"
+    status = 0
+    for identifier, item in selected:
+        name = item.get("name") or identifier
+        print(f"\n=== {name} → RVA {args.environment} ===")
+        try:
+            entry = _registry_entry(item["kind"], item["config"], identifier)
+            vocabulary_id = str((entry.rva or {}).get(id_key) or "").strip()
+            if not vocabulary_id:
+                raise WorkflowError(f"No rva.{id_key} for {name} in {item['config']}.")
+            web_page_url = str((entry.rva or {}).get("web_page_url") or identifier).strip()
+            version = args.version or item["pulled"][:10]
+            note = notes.get(name) or notes.get(identifier) or args.note
+            snapshot = _from_repo(item["snapshot"])
+            expected = item.get("sha256")
+            if expected and _sha256(snapshot) != expected:
+                raise WorkflowError(
+                    f"{snapshot.name} changed after it was validated. Re-run the pipeline."
+                )
+            _, filter_results = publish_to_rva.assemble_payload(snapshot)
+            if (
+                filter_results.deprecated_concepts_removed
+                or filter_results.broad_matches_removed
+                or filter_results.invalid_hierarchy_links_removed
+            ):
+                raise WorkflowError(
+                    f"Publish filters would change {snapshot.name} ({filter_results}); "
+                    "it is not the validated file. Re-run the pipeline."
+                )
+            print(f"File: {snapshot}")
+            print(f"Record {vocabulary_id}, version '{version}', web page {web_page_url}")
+            if note:
+                print(f"Note: {note}")
+            print(f"Counts: {item.get('counts')}; validation: {item.get('validation') or 'clean'}")
+            if args.dry_run:
+                print("Dry run: not published.")
+                continue
+            publish_to_rva.publish_file(
+                snapshot,
+                environment=args.environment,
+                username=username,
+                password=password,
+                vocabulary_id=vocabulary_id,
+                version=version,
+                web_page_url=web_page_url,
+                note=note,
+                timeout=args.timeout,
+            )
+        except (WorkflowError, SystemExit) as exc:
+            status = 1
+            print(f"Error: {exc}", file=sys.stderr)
+    return status
+
+
 def do_normalize(args: argparse.Namespace) -> int:
     snapshot_path = args.snapshot
     if not snapshot_path.exists():
@@ -486,6 +770,7 @@ def main(argv: list[str] | None = None) -> int:
         "collection-pull": do_collection_pull,
         "validate": do_validate,
         "normalize": do_normalize,
+        "publish": do_publish,
     }
 
     handler = handlers[args.command]
