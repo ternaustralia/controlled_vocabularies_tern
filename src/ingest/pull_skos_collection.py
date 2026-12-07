@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Pull a SKOS Collection from a SPARQL endpoint and store a snapshot."""
+"""Pull a SKOS Collection from a SPARQL endpoint and store a snapshot.
+
+Nested collections are found first, then fetched in a single CONSTRUCT so that
+the blank-node cells of ordered lists stay complete. Requests use ``infer=false``.
+"""
 
 from __future__ import annotations
 
@@ -19,33 +23,31 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from publish.filters import remove_deprecated_concepts
+from publish.filters import add_inverse_hierarchy, remove_deprecated_concepts
 
 PREFIXES = f"PREFIX skos: <{SKOS}>\nPREFIX rdf: <{RDF}>\n"
 
-DIRECT_QUERY_TEMPLATE = Template(
+DISCOVER_QUERY_TEMPLATE = Template(
+    """SELECT DISTINCT ?child WHERE {
+  VALUES ?parent { $parents }
+  ?parent (skos:member|skos:memberList/rdf:rest*/rdf:first) ?child .
+  { ?child a skos:Collection } UNION { ?child a skos:OrderedCollection }
+}
+"""
+)
+
+FETCH_QUERY_TEMPLATE = Template(
     """CONSTRUCT {
   ?collection ?collection_p ?collection_o .
-  ?collection skos:member ?member .
-  ?collection skos:memberList ?list .
-  ?list ?list_p ?list_o .
+  ?node ?node_p ?node_o .
   ?member ?member_p ?member_o .
 }
 WHERE {
   VALUES ?collection { $collections }
-  {
-    ?collection ?collection_p ?collection_o .
-  } UNION {
-    ?collection skos:member ?member .
-    ?member ?member_p ?member_o .
-  } UNION {
-    ?collection skos:memberList ?list .
-    ?list ?list_p ?list_o .
-  } UNION {
-    ?collection skos:memberList ?list .
-    ?list rdf:rest*/rdf:first ?member .
-    ?member ?member_p ?member_o .
-  }
+  { ?collection ?collection_p ?collection_o . }
+  UNION { ?collection skos:member ?member . ?member ?member_p ?member_o . }
+  UNION { ?collection skos:memberList/rdf:rest* ?node . FILTER(?node != rdf:nil) ?node ?node_p ?node_o . }
+  UNION { ?collection skos:memberList/rdf:rest*/rdf:first ?member . ?member ?member_p ?member_o . }
 }
 """
 )
@@ -57,66 +59,49 @@ FORMAT_MAP = {
 }
 
 
-def _post_query(endpoint: str, query: str, accept: str) -> str:
+def _post_query(endpoint: str, query: str, accept: str) -> requests.Response:
     response = requests.post(
         endpoint,
-        data={"query": query},
+        data={"query": query, "infer": "false"},
         headers={"Accept": accept},
-        timeout=120,
+        timeout=300,
     )
     response.raise_for_status()
-    return response.text
+    return response
 
 
-def _fetch_direct(
-    endpoint: str, collections: list[str], request_format: str
-) -> Graph:
-    values = " ".join(f"<{value}>" for value in collections)
-    query = PREFIXES + DIRECT_QUERY_TEMPLATE.substitute(collections=values)
-    data = _post_query(endpoint, query, request_format)
+def _values(iris: set[str] | list[str]) -> str:
+    return " ".join(f"<{iri}>" for iri in sorted(iris))
+
+
+def discover_collections(
+    endpoint: str,
+    root: str,
+    max_depth: int,
+    exclude: set[str] | None = None,
+) -> set[str]:
+    """Return the root plus every nested collection IRI down to ``max_depth``."""
+
+    skip = set(exclude or ())
+    seen: set[str] = {root}
+    frontier: set[str] = {root}
+    for _ in range(max_depth):
+        if not frontier:
+            break
+        query = PREFIXES + DISCOVER_QUERY_TEMPLATE.substitute(parents=_values(frontier))
+        rows = _post_query(endpoint, query, "application/sparql-results+json").json()
+        found = {binding["child"]["value"] for binding in rows["results"]["bindings"]}
+        found -= skip
+        frontier = found - seen
+        seen |= found
+    return seen
+
+
+def fetch_collections(endpoint: str, collections: set[str], request_format: str) -> Graph:
+    query = PREFIXES + FETCH_QUERY_TEMPLATE.substitute(collections=_values(collections))
+    data = _post_query(endpoint, query, request_format).text
     graph = Graph()
     graph.parse(data=data, format=FORMAT_MAP[request_format])
-    return graph
-
-
-def _expand_with_max_depth(
-    endpoint: str,
-    collection: str,
-    request_format: str,
-    max_depth: int,
-) -> Graph:
-    graph = Graph()
-    seen: set[str] = {collection}
-    current = [collection]
-    depth = 0
-
-    while current:
-        batch = _fetch_direct(endpoint, current, request_format)
-        graph += batch
-        if depth >= max_depth:
-            break
-
-        next_collections: set[str] = set()
-        for member in batch.objects(None, SKOS.member):
-            if (member, RDF.type, SKOS.Collection) in batch or (
-                member,
-                RDF.type,
-                SKOS.OrderedCollection,
-            ) in batch:
-                next_collections.add(str(member))
-        for member in batch.objects(None, RDF.first):
-            if (member, RDF.type, SKOS.Collection) in batch or (
-                member,
-                RDF.type,
-                SKOS.OrderedCollection,
-            ) in batch:
-                next_collections.add(str(member))
-
-        next_collections = {value for value in next_collections if value not in seen}
-        seen.update(next_collections)
-        current = sorted(next_collections)
-        depth += 1
-
     return graph
 
 
@@ -138,6 +123,18 @@ def main() -> None:
         required=True,
         help="Maximum nesting depth of collection members to pull",
     )
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="IRI",
+        help="Collection IRI not to descend into (repeatable).",
+    )
+    parser.add_argument(
+        "--keep-deprecated",
+        action="store_true",
+        help="Keep deprecated items; the workflow pipeline strips them after exclusions.",
+    )
     args = parser.parse_args()
 
     if args.max_depth < 0:
@@ -147,16 +144,20 @@ def main() -> None:
     snapshots_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        graph = _expand_with_max_depth(
-            args.endpoint, args.collection, args.format, args.max_depth
+        collections = discover_collections(
+            args.endpoint, args.collection, args.max_depth, set(args.exclude)
         )
+        graph = fetch_collections(args.endpoint, collections, args.format)
     except requests.HTTPError as err:
         sys.stderr.write(f"Failed to fetch Collection: {err}\n")
         raise SystemExit(1) from err
+    print(f"Fetched {len(collections)} collection(s), {len(graph)} triples.")
 
-    removed = remove_deprecated_concepts(graph)
-    if removed:
-        print(f"Filtered out {removed} deprecated concept(s) prior to snapshot serialization.")
+    if not args.keep_deprecated:
+        removed = remove_deprecated_concepts(graph)
+        if removed:
+            print(f"Filtered out {removed} deprecated concept(s) prior to snapshot serialization.")
+    add_inverse_hierarchy(graph, top_concepts=False)
 
     collection_ref = URIRef(args.collection)
     label = None

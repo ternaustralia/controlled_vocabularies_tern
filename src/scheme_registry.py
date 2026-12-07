@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -21,6 +21,9 @@ class Scheme:
     endpoint: str
     concept_scheme: str
     validators: list[str]
+    name: str = ""
+    exclude: dict = field(default_factory=dict)
+    rva: dict = field(default_factory=dict)
 
 
 def parse_args() -> argparse.Namespace:
@@ -66,6 +69,9 @@ def load_registry(path: Path) -> Sequence[Scheme]:
                 endpoint=str(endpoint),
                 concept_scheme=str(concept_scheme),
                 validators=validators,
+                name=str(entry.get("name") or ""),
+                exclude=dict(entry.get("exclude") or {}),
+                rva=dict(entry.get("rva") or {}),
             )
         )
     return schemes
@@ -80,7 +86,7 @@ def select_schemes(
         return registry
 
     for scheme in registry:
-        if requested in {scheme.identifier, scheme.concept_scheme}:
+        if requested in {scheme.identifier, scheme.concept_scheme, scheme.name}:
             return [scheme]
 
     if endpoint_override is None:

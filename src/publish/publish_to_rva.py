@@ -75,6 +75,11 @@ def build_parser() -> argparse.ArgumentParser:
             "Falls back to RVA_WEB_PAGE_URL environment variable if omitted."
         ),
     )
+    parser.add_argument(
+        "--note",
+        default=os.getenv("RVA_VERSION_NOTE"),
+        help="Optional version note. Falls back to RVA_VERSION_NOTE.",
+    )
     return parser
 
 
@@ -117,8 +122,36 @@ def publish(args: argparse.Namespace) -> int:
     web_page_url = resolve_required(
         args.web_page_url, "RVA_WEB_PAGE_URL", display="Access point web page URL"
     )
+    return publish_file(
+        args.path,
+        environment=args.environment,
+        username=username,
+        password=password,
+        vocabulary_id=vocabulary_id,
+        version=version,
+        web_page_url=web_page_url,
+        note=getattr(args, "note", None),
+        upload_filename=args.upload_filename,
+        timeout=args.timeout,
+    )
 
-    payload, filter_results = assemble_payload(args.path)
+
+def publish_file(
+    path: Path,
+    *,
+    environment: str,
+    username: str,
+    password: str,
+    vocabulary_id: str,
+    version: str,
+    web_page_url: str,
+    note: str | None = None,
+    upload_filename: str = "upload.ttl",
+    timeout: int = 60,
+) -> int:
+    """Upload ``path`` and make it the current version of RVA record ``vocabulary_id``."""
+
+    payload, filter_results = assemble_payload(path)
 
     if filter_results.deprecated_concepts_removed:
         print(
@@ -136,9 +169,9 @@ def publish(args: argparse.Namespace) -> int:
             "with non-concept targets."
         )
 
-    client = RVAClient(args.environment, (username, password), timeout=args.timeout)
+    client = RVAClient(environment, (username, password), timeout=timeout)
 
-    print(f"Fetching vocabulary {vocabulary_id} metadata from RVA ({args.environment}).")
+    print(f"Fetching vocabulary {vocabulary_id} metadata from RVA ({environment}).")
     try:
         vocab_metadata = client.get_vocabulary(vocabulary_id)
     except RVAClientError as exc:
@@ -153,7 +186,7 @@ def publish(args: argparse.Namespace) -> int:
     print("Creating upload in RVA.")
     try:
         upload_id, sanitized_filename = client.create_upload(
-            payload, args.upload_filename, owner=owner
+            payload, upload_filename, owner=owner
         )
     except RVAClientError as exc:
         raise SystemExit(f"Upload to RVA failed: {exc}") from exc
@@ -164,15 +197,16 @@ def publish(args: argparse.Namespace) -> int:
         f"Publishing new version {version} (upload {upload_id}, file '{sanitized_filename}') "
         f"with release date {release_date}."
     )
+    extra = {"note": note} if note else {}
     try:
         client.publish_new_vocabulary_version(
-            vocabulary_id, upload_id, version, web_page_url, release_date
+            vocabulary_id, upload_id, version, web_page_url, release_date, **extra
         )
     except RVAClientError as exc:
         raise SystemExit(f"Failed to publish new vocabulary version: {exc}") from exc
 
     base_url = (
-        "https://demo.vocabs.ardc.edu.au/" if args.environment == "test" else "https://vocabs.ardc.edu.au/"
+        "https://demo.vocabs.ardc.edu.au/" if environment == "test" else "https://vocabs.ardc.edu.au/"
     )
     print("Vocabulary published successfully.")
     print(f"View at {base_url}viewById/{vocabulary_id}")

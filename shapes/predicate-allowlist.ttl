@@ -1,0 +1,92 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX tern-shapes: <https://w3id.org/tern/shapes/tern/>
+
+tern-shapes:PredicateAllowList
+    a sh:NodeShape ;
+    rdfs:comment "Warns about properties in the SKOS, DCMI Terms or TERN namespaces that are not defined there, usually typos. Allowed TERN properties are those in the TERN ontology plus appendix, hasInstrumentType, hasPlatformType, hasSampleType, hasSiteType and isMemberOf, which are in use but not yet in the ontology." ;
+    sh:severity sh:Warning ;
+    sh:sparql
+        [
+            a sh:SPARQLConstraint ;
+            sh:message "Unknown property {?path}: not a SKOS, DCMI Terms or TERN ontology term. Typo?" ;
+            sh:select """
+            SELECT $this ?path ?value WHERE {
+                $this ?path ?value .
+                FILTER(
+                    STRSTARTS(STR(?path), "http://www.w3.org/2004/02/skos/core#")
+                    || STRSTARTS(STR(?path), "http://purl.org/dc/terms/")
+                    || STRSTARTS(STR(?path), "https://w3id.org/tern/ontologies/tern/")
+                )
+                FILTER(?path NOT IN (
+                    <http://www.w3.org/2004/02/skos/core#prefLabel>, <http://www.w3.org/2004/02/skos/core#altLabel>, <http://www.w3.org/2004/02/skos/core#hiddenLabel>, <http://www.w3.org/2004/02/skos/core#notation>,
+                    <http://www.w3.org/2004/02/skos/core#note>, <http://www.w3.org/2004/02/skos/core#changeNote>, <http://www.w3.org/2004/02/skos/core#definition>, <http://www.w3.org/2004/02/skos/core#editorialNote>,
+                    <http://www.w3.org/2004/02/skos/core#example>, <http://www.w3.org/2004/02/skos/core#historyNote>, <http://www.w3.org/2004/02/skos/core#scopeNote>, <http://www.w3.org/2004/02/skos/core#semanticRelation>,
+                    <http://www.w3.org/2004/02/skos/core#broader>, <http://www.w3.org/2004/02/skos/core#narrower>, <http://www.w3.org/2004/02/skos/core#related>, <http://www.w3.org/2004/02/skos/core#broaderTransitive>,
+                    <http://www.w3.org/2004/02/skos/core#narrowerTransitive>, <http://www.w3.org/2004/02/skos/core#mappingRelation>, <http://www.w3.org/2004/02/skos/core#closeMatch>, <http://www.w3.org/2004/02/skos/core#exactMatch>,
+                    <http://www.w3.org/2004/02/skos/core#broadMatch>, <http://www.w3.org/2004/02/skos/core#narrowMatch>, <http://www.w3.org/2004/02/skos/core#relatedMatch>, <http://www.w3.org/2004/02/skos/core#inScheme>,
+                    <http://www.w3.org/2004/02/skos/core#hasTopConcept>, <http://www.w3.org/2004/02/skos/core#topConceptOf>, <http://www.w3.org/2004/02/skos/core#member>, <http://www.w3.org/2004/02/skos/core#memberList>,
+                    <http://purl.org/dc/terms/Agent>, <http://purl.org/dc/terms/AgentClass>, <http://purl.org/dc/terms/BibliographicResource>, <http://purl.org/dc/terms/Box>,
+                    <http://purl.org/dc/terms/DCMIType>, <http://purl.org/dc/terms/DDC>, <http://purl.org/dc/terms/FileFormat>, <http://purl.org/dc/terms/Frequency>,
+                    <http://purl.org/dc/terms/IMT>, <http://purl.org/dc/terms/ISO3166>, <http://purl.org/dc/terms/Jurisdiction>, <http://purl.org/dc/terms/LCC>,
+                    <http://purl.org/dc/terms/LCSH>, <http://purl.org/dc/terms/LicenseDocument>, <http://purl.org/dc/terms/LinguisticSystem>, <http://purl.org/dc/terms/Location>,
+                    <http://purl.org/dc/terms/LocationPeriodOrJurisdiction>, <http://purl.org/dc/terms/MESH>, <http://purl.org/dc/terms/MediaType>, <http://purl.org/dc/terms/MediaTypeOrExtent>,
+                    <http://purl.org/dc/terms/MethodOfAccrual>, <http://purl.org/dc/terms/MethodOfInstruction>, <http://purl.org/dc/terms/NLM>, <http://purl.org/dc/terms/Period>,
+                    <http://purl.org/dc/terms/PeriodOfTime>, <http://purl.org/dc/terms/PhysicalMedium>, <http://purl.org/dc/terms/PhysicalResource>, <http://purl.org/dc/terms/Point>,
+                    <http://purl.org/dc/terms/Policy>, <http://purl.org/dc/terms/ProvenanceStatement>, <http://purl.org/dc/terms/RFC1766>, <http://purl.org/dc/terms/RFC3066>,
+                    <http://purl.org/dc/terms/RFC4646>, <http://purl.org/dc/terms/RFC5646>, <http://purl.org/dc/terms/RightsStatement>, <http://purl.org/dc/terms/SizeOrDuration>,
+                    <http://purl.org/dc/terms/Standard>, <http://purl.org/dc/terms/TGN>, <http://purl.org/dc/terms/UDC>, <http://purl.org/dc/terms/URI>,
+                    <http://purl.org/dc/terms/W3CDTF>, <http://purl.org/dc/terms/abstract>, <http://purl.org/dc/terms/accessRights>, <http://purl.org/dc/terms/accrualMethod>,
+                    <http://purl.org/dc/terms/accrualPeriodicity>, <http://purl.org/dc/terms/accrualPolicy>, <http://purl.org/dc/terms/alternative>, <http://purl.org/dc/terms/audience>,
+                    <http://purl.org/dc/terms/available>, <http://purl.org/dc/terms/bibliographicCitation>, <http://purl.org/dc/terms/conformsTo>, <http://purl.org/dc/terms/contributor>,
+                    <http://purl.org/dc/terms/coverage>, <http://purl.org/dc/terms/created>, <http://purl.org/dc/terms/creator>, <http://purl.org/dc/terms/date>,
+                    <http://purl.org/dc/terms/dateAccepted>, <http://purl.org/dc/terms/dateCopyrighted>, <http://purl.org/dc/terms/dateSubmitted>, <http://purl.org/dc/terms/description>,
+                    <http://purl.org/dc/terms/educationLevel>, <http://purl.org/dc/terms/extent>, <http://purl.org/dc/terms/format>, <http://purl.org/dc/terms/hasFormat>,
+                    <http://purl.org/dc/terms/hasPart>, <http://purl.org/dc/terms/hasVersion>, <http://purl.org/dc/terms/identifier>, <http://purl.org/dc/terms/instructionalMethod>,
+                    <http://purl.org/dc/terms/isFormatOf>, <http://purl.org/dc/terms/isPartOf>, <http://purl.org/dc/terms/isReferencedBy>, <http://purl.org/dc/terms/isReplacedBy>,
+                    <http://purl.org/dc/terms/isRequiredBy>, <http://purl.org/dc/terms/isVersionOf>, <http://purl.org/dc/terms/issued>, <http://purl.org/dc/terms/language>,
+                    <http://purl.org/dc/terms/license>, <http://purl.org/dc/terms/mediator>, <http://purl.org/dc/terms/medium>, <http://purl.org/dc/terms/modified>,
+                    <http://purl.org/dc/terms/provenance>, <http://purl.org/dc/terms/publisher>, <http://purl.org/dc/terms/references>, <http://purl.org/dc/terms/relation>,
+                    <http://purl.org/dc/terms/replaces>, <http://purl.org/dc/terms/requires>, <http://purl.org/dc/terms/rights>, <http://purl.org/dc/terms/rightsHolder>,
+                    <http://purl.org/dc/terms/source>, <http://purl.org/dc/terms/spatial>, <http://purl.org/dc/terms/subject>, <http://purl.org/dc/terms/tableOfContents>,
+                    <http://purl.org/dc/terms/temporal>, <http://purl.org/dc/terms/title>, <http://purl.org/dc/terms/type>, <http://purl.org/dc/terms/valid>,
+                    <http://purl.org/dc/terms/ISO639-2>, <http://purl.org/dc/terms/ISO639-3>, <https://w3id.org/tern/ontologies/tern/appendix>, <https://w3id.org/tern/ontologies/tern/area>,
+                    <https://w3id.org/tern/ontologies/tern/attribute>, <https://w3id.org/tern/ontologies/tern/calibratedBy>, <https://w3id.org/tern/ontologies/tern/calibrationActualResult>, <https://w3id.org/tern/ontologies/tern/calibrationOffset>,
+                    <https://w3id.org/tern/ontologies/tern/calibrationReferenceResult>, <https://w3id.org/tern/ontologies/tern/cardinalDirection>, <https://w3id.org/tern/ontologies/tern/centroidPoint>, <https://w3id.org/tern/ontologies/tern/climateCode>,
+                    <https://w3id.org/tern/ontologies/tern/collaborator>, <https://w3id.org/tern/ontologies/tern/dataManager>, <https://w3id.org/tern/ontologies/tern/dateCommissioned>, <https://w3id.org/tern/ontologies/tern/dateDecommissioned>,
+                    <https://w3id.org/tern/ontologies/tern/dimension>, <https://w3id.org/tern/ontologies/tern/domain>, <https://w3id.org/tern/ontologies/tern/editor>, <https://w3id.org/tern/ontologies/tern/environmentDescription>,
+                    <https://w3id.org/tern/ontologies/tern/equipment>, <https://w3id.org/tern/ontologies/tern/featureType>, <https://w3id.org/tern/ontologies/tern/fluxnetID>, <https://w3id.org/tern/ontologies/tern/funder>,
+                    <https://w3id.org/tern/ontologies/tern/globalMatch>, <https://w3id.org/tern/ontologies/tern/globalValue>, <https://w3id.org/tern/ontologies/tern/globalVocabulary>, <https://w3id.org/tern/ontologies/tern/hasAttribute>,
+                    <https://w3id.org/tern/ontologies/tern/hasCalibration>, <https://w3id.org/tern/ontologies/tern/hasCategoricalCollection>, <https://w3id.org/tern/ontologies/tern/hasEnvironmentalCharacteristic>, <https://w3id.org/tern/ontologies/tern/hasExtent>,
+                    <https://w3id.org/tern/ontologies/tern/hasFeatureType>, <https://w3id.org/tern/ontologies/tern/hasIGSN>, <https://w3id.org/tern/ontologies/tern/hasInstrumentType>, <https://w3id.org/tern/ontologies/tern/hasMethod>,
+                    <https://w3id.org/tern/ontologies/tern/hasObservation>, <https://w3id.org/tern/ontologies/tern/hasObservationTheme>, <https://w3id.org/tern/ontologies/tern/hasOutlookZone>, <https://w3id.org/tern/ontologies/tern/hasParameter>,
+                    <https://w3id.org/tern/ontologies/tern/hasPlatformType>, <https://w3id.org/tern/ontologies/tern/hasSampleType>, <https://w3id.org/tern/ontologies/tern/hasSampling>, <https://w3id.org/tern/ontologies/tern/hasSamplingPoint>,
+                    <https://w3id.org/tern/ontologies/tern/hasSimpleValue>, <https://w3id.org/tern/ontologies/tern/hasSite>, <https://w3id.org/tern/ontologies/tern/hasSiteType>, <https://w3id.org/tern/ontologies/tern/hasSiteVisit>,
+                    <https://w3id.org/tern/ontologies/tern/hasSubActivity>, <https://w3id.org/tern/ontologies/tern/hasSubSample>, <https://w3id.org/tern/ontologies/tern/hasSurvey>, <https://w3id.org/tern/ontologies/tern/hasValue>,
+                    <https://w3id.org/tern/ontologies/tern/igbpCode>, <https://w3id.org/tern/ontologies/tern/instructions>, <https://w3id.org/tern/ontologies/tern/instrumentType>, <https://w3id.org/tern/ontologies/tern/interventionType>,
+                    <https://w3id.org/tern/ontologies/tern/isAttributeOf>, <https://w3id.org/tern/ontologies/tern/isGlobalMatchOf>, <https://w3id.org/tern/ontologies/tern/isManagedBy>, <https://w3id.org/tern/ontologies/tern/isMemberOf>,
+                    <https://w3id.org/tern/ontologies/tern/isOperatedBy>, <https://w3id.org/tern/ontologies/tern/isSamplingPointOf>, <https://w3id.org/tern/ontologies/tern/isSiteOf>, <https://w3id.org/tern/ontologies/tern/isSiteVisitOf>,
+                    <https://w3id.org/tern/ontologies/tern/isSubActivityOf>, <https://w3id.org/tern/ontologies/tern/isSubSampleOf>, <https://w3id.org/tern/ontologies/tern/length>, <https://w3id.org/tern/ontologies/tern/localValue>,
+                    <https://w3id.org/tern/ontologies/tern/localVocabulary>, <https://w3id.org/tern/ontologies/tern/locationDescription>, <https://w3id.org/tern/ontologies/tern/locationProcedure>, <https://w3id.org/tern/ontologies/tern/manufacturer>,
+                    <https://w3id.org/tern/ontologies/tern/maxAltitude>, <https://w3id.org/tern/ontologies/tern/methodType>, <https://w3id.org/tern/ontologies/tern/minAltitude>, <https://w3id.org/tern/ontologies/tern/observationType>,
+                    <https://w3id.org/tern/ontologies/tern/otherCitationDetails>, <https://w3id.org/tern/ontologies/tern/owner>, <https://w3id.org/tern/ontologies/tern/ozfluxID>, <https://w3id.org/tern/ontologies/tern/platformType>,
+                    <https://w3id.org/tern/ontologies/tern/principalInvestigator>, <https://w3id.org/tern/ontologies/tern/producer>, <https://w3id.org/tern/ontologies/tern/purpose>, <https://w3id.org/tern/ontologies/tern/resourceSpecificUsage>,
+                    <https://w3id.org/tern/ontologies/tern/resultDateTime>, <https://w3id.org/tern/ontologies/tern/sampleCollectionTime>, <https://w3id.org/tern/ontologies/tern/sampleStorageLocation>, <https://w3id.org/tern/ontologies/tern/sampleSubType>,
+                    <https://w3id.org/tern/ontologies/tern/sampleType>, <https://w3id.org/tern/ontologies/tern/samplingType>, <https://w3id.org/tern/ontologies/tern/scope>, <https://w3id.org/tern/ontologies/tern/shortName>,
+                    <https://w3id.org/tern/ontologies/tern/siteDescription>, <https://w3id.org/tern/ontologies/tern/soilClassification>, <https://w3id.org/tern/ontologies/tern/soilHorizonClassifier>, <https://w3id.org/tern/ontologies/tern/stratum>,
+                    <https://w3id.org/tern/ontologies/tern/supplementalInformation>, <https://w3id.org/tern/ontologies/tern/swPoint>, <https://w3id.org/tern/ontologies/tern/systemType>, <https://w3id.org/tern/ontologies/tern/taxon>,
+                    <https://w3id.org/tern/ontologies/tern/technician>, <https://w3id.org/tern/ontologies/tern/transectDirection>, <https://w3id.org/tern/ontologies/tern/transectEndPoint>, <https://w3id.org/tern/ontologies/tern/transectStartPoint>,
+                    <https://w3id.org/tern/ontologies/tern/uncertainty>, <https://w3id.org/tern/ontologies/tern/undertakenAfter>, <https://w3id.org/tern/ontologies/tern/undertakenBefore>, <https://w3id.org/tern/ontologies/tern/undertakenComplementarily>,
+                    <https://w3id.org/tern/ontologies/tern/undertakenConcurrently>, <https://w3id.org/tern/ontologies/tern/unit>, <https://w3id.org/tern/ontologies/tern/valueType>, <https://w3id.org/tern/ontologies/tern/verticalExtent>,
+                    <https://w3id.org/tern/ontologies/tern/vocabulary>, <https://w3id.org/tern/ontologies/tern/width>
+                ))
+            }
+        """ ;
+        ] ;
+    sh:targetClass
+        skos:Collection ,
+        skos:Concept ,
+        skos:ConceptScheme ,
+        skos:OrderedCollection ;
+.

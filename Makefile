@@ -57,3 +57,29 @@ normalize:
 		exit 1; \
 	fi
 	$(PYTHON) $(WORKFLOW) normalize "$(SNAPSHOT)" $(NORMALIZE_FLAGS)
+
+# Registry names of the vocabularies released to RVA.
+RELEASE_SCHEMES ?= "Platform Types" "Parameters" "Instrument Types"
+RELEASE_COLLECTIONS ?= "TERN Methods" "TERN Categorical Collections" "AusPlots Rangelands Methods" "AusPlots Forest Methods"
+
+.PHONY: release
+release:
+	@if [ -z "$(VIOLATIONS_DIR)" ]; then \
+		echo "VIOLATIONS_DIR is required. Usage: make release VIOLATIONS_DIR=<dir>"; \
+		exit 1; \
+	fi
+	@for s in $(RELEASE_SCHEMES); do \
+		$(PYTHON) $(WORKFLOW) pipeline --config "$(CONFIG)" --violations-dir "$(VIOLATIONS_DIR)" --scheme "$$s" $(PIPELINE_FLAGS) || exit 1; \
+	done
+	@for c in $(RELEASE_COLLECTIONS); do \
+		$(PYTHON) $(WORKFLOW) collection-pipeline --config "$(COLLECTIONS_CONFIG)" --violations-dir "$(VIOLATIONS_DIR)" --collection "$$c" --max-depth "$(MAX_DEPTH)" $(COLLECTION_PIPELINE_FLAGS) || exit 1; \
+	done
+
+# Publishes the snapshots in data/release-manifest.json. Needs RVA_USERNAME and RVA_PASSWORD.
+.PHONY: publish
+publish:
+	@if [ -z "$(ENV)" ]; then \
+		echo "ENV is required. Usage: make publish ENV=test|prod (ONLY=<name> | ALL=1) [DRY_RUN=1] [VERSION=YYYY-MM-DD]"; \
+		exit 1; \
+	fi
+	$(PYTHON) $(WORKFLOW) publish --environment "$(ENV)" $(if $(ONLY),--only "$(ONLY)") $(if $(ALL),--all) $(if $(DRY_RUN),--dry-run) $(if $(VERSION),--version "$(VERSION)") $(PUBLISH_FLAGS)

@@ -94,6 +94,7 @@ class RVAClient:
         title: str,
         web_page_url: str,
         release_date: str,
+        note: str | None = None,
     ) -> dict:
         """Mark a new version as current for the vocabulary using the uploaded distribution."""
         metadata = self.get_vocabulary_edit(vocabulary_id)
@@ -105,30 +106,29 @@ class RVAClient:
             if version.get("status") == "current":
                 version["status"] = "superseded"
 
-        versions.append(
-            {
-                "browse-flag": ["includeCollections", "mayResolveResources"],
-                "access-point": [
-                    {
-                        "ap-file": {"upload-id": int(upload_id)},
-                        "source": "user",
-                        "discriminator": "file",
-                    },
-                    {
-                        "ap-web-page": {
-                            "url": web_page_url
-                        },
-                        "source": "user",
-                        "discriminator": "webPage",
-                    },
-                ],
-                "status": "current",
-                "title": title,
-                "release-date": release_date,
-                "do-import": True,
-                "do-publish": True,
-            }
-        )
+        new_version = {
+            "browse-flag": ["includeCollections", "mayResolveResources"],
+            "access-point": [
+                {
+                    "ap-file": {"upload-id": int(upload_id)},
+                    "source": "user",
+                    "discriminator": "file",
+                },
+                {
+                    "ap-web-page": {"url": web_page_url},
+                    "source": "user",
+                    "discriminator": "webPage",
+                },
+            ],
+            "status": "current",
+            "title": title,
+            "release-date": release_date,
+            "do-import": True,
+            "do-publish": True,
+        }
+        if note:
+            new_version["note"] = note
+        versions.append(new_version)
 
         url = f"{self.base_url}resource/vocabularies/{vocabulary_id}"
         headers = {"accept": "application/json", "content-type": "application/json"}

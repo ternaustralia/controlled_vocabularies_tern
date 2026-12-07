@@ -10,6 +10,13 @@
 #     validators:
 #       - shapes/collection-basics.ttl
 #
+#     max_depth: 5                      # Optional: overrides MAX_DEPTH for this entry
+#     exclude:                          # Optional: leave parts out of the release
+#       members: [<collection IRI>]     # cut sub-collections (and what's only reachable through them)
+#       concepts: [<concept IRI>]       # drop concepts
+#       collections: [<collection IRI>] # drop collection nodes
+#     rva: { demo_id: "", prod_id: "", web_page_url: "" }   # Optional: RVA record IDs
+#
 # The baseline validator specified via the Makefile (defaults to
 # shapes/collection-basics.ttl) is always included automatically, so only list
 # additional files when you need extra constraints.
@@ -25,3 +32,50 @@ collections:
     endpoint: "https://graphdb.tern.org.au/repositories/tern_vocabs_core"
     collection: "http://linked.data.gov.au/def/tern-cv/5666ea05-ab09-4cb5-99fe-7d9a7258c209"
     validators: []
+  - id: "http://linked.data.gov.au/def/tern-cv/2fd44aca-168f-4177-b393-0688ce38102c"
+    name: "TERN Methods"
+    endpoint: "https://graphdb.tern.org.au/repositories/tern_vocabs_core"
+    collection: "http://linked.data.gov.au/def/tern-cv/2fd44aca-168f-4177-b393-0688ce38102c"
+    validators:
+      - shapes/predicate-allowlist.ttl
+    rva:
+      demo_id: ""
+      prod_id: "385"
+      web_page_url: "http://linked.data.gov.au/def/tern-cv/2fd44aca-168f-4177-b393-0688ce38102c"
+  - id: "http://linked.data.gov.au/def/tern-cv/235c4646-d7ad-411d-84f6-2feceef4923b"
+    name: "TERN Categorical Collections"
+    endpoint: "https://graphdb.tern.org.au/repositories/tern_vocabs_core"
+    collection: "http://linked.data.gov.au/def/tern-cv/235c4646-d7ad-411d-84f6-2feceef4923b"
+    max_depth: 5
+    validators:
+      - shapes/predicate-allowlist.ttl
+    exclude:
+      members:
+        - "http://linked.data.gov.au/def/tern-cv/5666ea05-ab09-4cb5-99fe-7d9a7258c209"  # ASLS (own RVA record)
+        - "http://linked.data.gov.au/def/tern-cv/bd6f696c-cc8d-4096-b291-a40c834a5bee"  # NVIS (own RVA record)
+        - "http://linked.data.gov.au/def/tern-cv/d2900366-f1cb-47e6-918f-e3645557a992"  # QBEIS
+        - "http://linked.data.gov.au/def/tern-cv/44936b67-d7f7-4e28-a25c-9a6c2f4ec19c"  # NTVSD (empty)
+    rva:
+      demo_id: ""
+      prod_id: "776"
+      web_page_url: "http://linked.data.gov.au/def/tern-cv/235c4646-d7ad-411d-84f6-2feceef4923b"
+  - id: "http://linked.data.gov.au/def/ausplots-cv/3ee6feb4-20aa-4dd8-9f15-48bbbebbac7a"
+    name: "AusPlots Rangelands Methods"
+    endpoint: "https://graphdb.tern.org.au/repositories/ausplots_vocabs_core"
+    collection: "http://linked.data.gov.au/def/ausplots-cv/3ee6feb4-20aa-4dd8-9f15-48bbbebbac7a"
+    validators:
+      - shapes/predicate-allowlist.ttl
+    rva:
+      demo_id: ""
+      prod_id: "779"
+      web_page_url: "http://linked.data.gov.au/def/ausplots-cv/3ee6feb4-20aa-4dd8-9f15-48bbbebbac7a"
+  - id: "http://linked.data.gov.au/def/ausplots-cv/e828781f-4474-4a5f-98f5-1e7796ffdda1"
+    name: "AusPlots Forest Methods"
+    endpoint: "https://graphdb.tern.org.au/repositories/ausplots_vocabs_core"
+    collection: "http://linked.data.gov.au/def/ausplots-cv/e828781f-4474-4a5f-98f5-1e7796ffdda1"
+    validators:
+      - shapes/predicate-allowlist.ttl
+    rva:
+      demo_id: ""
+      prod_id: "780"
+      web_page_url: "http://linked.data.gov.au/def/ausplots-cv/e828781f-4474-4a5f-98f5-1e7796ffdda1"
