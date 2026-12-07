@@ -1,0 +1,175 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema1: <http://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX tern: <https://w3id.org/tern/ontologies/tern/>
+PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+vocab-shapes:PlatformInstance
+    a sh:NodeShape ;
+    rdfs:label "Platform instance" ;
+    sh:message "At least 1 label: rdfs:label, skos:prefLabel or schema:name." ;
+    sh:or (
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path rdfs:label ;
+                ] ;
+        ]
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path skos:prefLabel ;
+                ] ;
+        ]
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path schema1:name ;
+                ] ;
+        ]
+    ) ;
+    sh:property 
+        [
+            sh:hasValue <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+            sh:message "The tern:platformType must be in the platform types scheme." ;
+            sh:path (
+                tern:platformType
+                skos:inScheme
+            ) ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:identifier, as a literal." ;
+            sh:name "identifier" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:identifier ;
+        ] ,
+        [
+            sh:class tern:Platform ;
+            sh:message "sosa:isHostedBy must link to a tern:Platform." ;
+            sh:name "hosted by" ;
+            sh:nodeKind sh:IRI ;
+            sh:path sosa:isHostedBy ;
+        ] ,
+        [
+            sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:dateCommissioned, as an xsd:date." ;
+            sh:name "date commissioned" ;
+            sh:path tern:dateCommissioned ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 geo:hasGeometry, with exactly 1 wgs84:lat and 1 wgs84:long." ;
+            sh:name "geometry" ;
+            sh:node vocab-shapes:PlatformInstance-Geometry ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path geo:hasGeometry ;
+        ] ,
+        [
+            sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:dateDecommissioned, as an xsd:date." ;
+            sh:name "date decommissioned" ;
+            sh:path tern:dateDecommissioned ;
+        ] ,
+        [
+            sh:message "Each tern:hasAttribute needs exactly 1 tern:attribute IRI, and at most 1 tern:hasValue with exactly 1 rdf:value." ;
+            sh:name "attribute" ;
+            sh:node vocab-shapes:PlatformInstance-Attribute ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasAttribute ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:platformType, a skos:Concept." ;
+            sh:minCount 1 ;
+            sh:name "platform type" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:platformType ;
+        ] ;
+    sh:targetClass tern:Platform ;
+.
+
+vocab-shapes:platform-instances
+    a owl:Ontology ;
+    rdfs:label "Platform instance shapes" ;
+    dcterms:modified "2026-12-03"^^xsd:date ;
+    rdfs:comment "Validates a platform instance before it is saved." ;
+    owl:versionInfo "0.1.0" ;
+.
+
+vocab-shapes:PlatformInstance-Attribute
+    a sh:NodeShape ;
+    rdfs:label "Platform instance attribute" ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:hasValue, with exactly 1 rdf:value." ;
+            sh:name "value" ;
+            sh:node vocab-shapes:PlatformInstance-Value ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasValue ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:attribute, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "attribute" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:attribute ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-Geometry
+    a sh:NodeShape ;
+    rdfs:label "Platform instance geometry" ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 wgs84:lat." ;
+            sh:minCount 1 ;
+            sh:name "latitude" ;
+            sh:nodeKind sh:Literal ;
+            sh:path wgs84:lat ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 wgs84:long." ;
+            sh:minCount 1 ;
+            sh:name "longitude" ;
+            sh:nodeKind sh:Literal ;
+            sh:path wgs84:long ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-Value
+    a sh:NodeShape ;
+    rdfs:label "Platform instance attribute value" ;
+    sh:property
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path rdf:value ;
+        ] ;
+.
