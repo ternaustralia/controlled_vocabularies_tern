@@ -1,0 +1,72 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+vocab-shapes:PlatformType
+    a sh:NodeShape ;
+    rdfs:label "Platform type" ;
+    sh:message "At least 1 skos:broader or skos:topConceptOf." ;
+    sh:or (
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:path skos:broader ;
+                ] ;
+        ]
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:path skos:topConceptOf ;
+                ] ;
+        ]
+    ) ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:identifier, as a literal." ;
+            sh:name "identifier" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:identifier ;
+        ] ,
+        [
+            sh:message "At least 1 skos:definition." ;
+            sh:minCount 1 ;
+            sh:name "definition" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:definition ;
+        ] ,
+        [
+            sh:hasValue <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
+            sh:message "skos:inScheme must include the platform types scheme." ;
+            sh:name "scheme" ;
+            sh:nodeKind sh:IRI ;
+            sh:path skos:inScheme ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 skos:prefLabel, at most 1 per language." ;
+            sh:minCount 1 ;
+            sh:name "preferred label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:prefLabel ;
+            sh:uniqueLang true ;
+        ] ;
+    sh:targetClass skos:Concept ;
+.
+
+vocab-shapes:platform-types
+    a owl:Ontology ;
+    rdfs:label "Platform type shapes" ;
+    dcterms:modified "2026-12-03"^^xsd:date ;
+    rdfs:comment "Validates a platform type concept before it is saved." ;
+    owl:versionInfo "0.1.0" ;
+.

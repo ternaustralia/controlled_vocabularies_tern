@@ -1,0 +1,206 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema1: <http://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX tern: <https://w3id.org/tern/ontologies/tern/>
+PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+vocab-shapes:InstrumentInstance
+    a sh:NodeShape ;
+    rdfs:label "Instrument instance" ;
+    sh:message "At least 1 label: rdfs:label, skos:prefLabel or schema:name." ;
+    sh:or (
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path rdfs:label ;
+                ] ;
+        ]
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path skos:prefLabel ;
+                ] ;
+        ]
+        
+        [
+            sh:property
+                [
+                    sh:minCount 1 ;
+                    sh:nodeKind sh:Literal ;
+                    sh:path schema1:name ;
+                ] ;
+        ]
+    ) ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:identifier, as a literal." ;
+            sh:name "identifier" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:identifier ;
+        ] ,
+        [
+            sh:message "Each ssn:hasDeployment needs at least 1 ssn:deployedSystem, at most 1 ssn:deployedOnPlatform, and at most 1 start and end time." ;
+            sh:name "deployment" ;
+            sh:node vocab-shapes:InstrumentInstance-Deployment ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path ssn:hasDeployment ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:serialNumber, as a literal." ;
+            sh:name "serial number" ;
+            sh:nodeKind sh:Literal ;
+            sh:path schema1:serialNumber ;
+        ] ,
+        [
+            sh:hasValue <http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8> ;
+            sh:message "The tern:systemType must be in the instrument types scheme." ;
+            sh:path (
+                tern:systemType
+                skos:inScheme
+            ) ;
+        ] ,
+        [
+            sh:class tern:Platform ;
+            sh:message "At least 1 sosa:isHostedBy, linking to a tern:Platform." ;
+            sh:minCount 1 ;
+            sh:name "hosted by" ;
+            sh:nodeKind sh:IRI ;
+            sh:path sosa:isHostedBy ;
+        ] ,
+        [
+            sh:message "Each tern:hasAttribute needs exactly 1 tern:attribute IRI, and at most 1 tern:hasValue with exactly 1 rdf:value." ;
+            sh:name "attribute" ;
+            sh:node vocab-shapes:InstrumentInstance-Attribute ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasAttribute ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:systemType, a skos:Concept." ;
+            sh:minCount 1 ;
+            sh:name "instrument type" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:systemType ;
+        ] ;
+    sh:targetClass tern:Sensor ;
+.
+
+vocab-shapes:instrument-instances
+    a owl:Ontology ;
+    rdfs:label "Instrument instance shapes" ;
+    dcterms:modified "2026-12-03"^^xsd:date ;
+    rdfs:comment "Validates an instrument instance before it is saved." ;
+    owl:versionInfo "0.1.0" ;
+.
+
+vocab-shapes:InstrumentInstance-Deployment
+    a sh:NodeShape ;
+    rdfs:label "Instrument instance deployment" ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 prov:startedAtTime, as an xsd:date or xsd:dateTime." ;
+            sh:name "start time" ;
+            sh:or (
+                
+                [
+                    sh:datatype xsd:date ;
+                ]
+                
+                [
+                    sh:datatype xsd:dateTime ;
+                ]
+            ) ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:class tern:Platform ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 ssn:deployedOnPlatform, linking to a tern:Platform." ;
+            sh:name "deployed on platform" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ssn:deployedOnPlatform ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 prov:endedAtTime, as an xsd:date or xsd:dateTime." ;
+            sh:name "end time" ;
+            sh:or (
+                
+                [
+                    sh:datatype xsd:date ;
+                ]
+                
+                [
+                    sh:datatype xsd:dateTime ;
+                ]
+            ) ;
+            sh:path prov:endedAtTime ;
+        ] ,
+        [
+            sh:message "At least 1 ssn:deployedSystem, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "deployed system" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ssn:deployedSystem ;
+        ] ,
+        [
+            sh:message "Each tern:hasAttribute needs exactly 1 tern:attribute IRI, and at most 1 tern:hasValue with exactly 1 rdf:value." ;
+            sh:name "attribute" ;
+            sh:node vocab-shapes:InstrumentInstance-Attribute ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasAttribute ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-Value
+    a sh:NodeShape ;
+    rdfs:label "Instrument instance attribute value" ;
+    sh:property
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path rdf:value ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-Attribute
+    a sh:NodeShape ;
+    rdfs:label "Instrument instance attribute" ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:attribute, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "attribute" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:attribute ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:hasValue, with exactly 1 rdf:value." ;
+            sh:name "value" ;
+            sh:node vocab-shapes:InstrumentInstance-Value ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasValue ;
+        ] ;
+.
