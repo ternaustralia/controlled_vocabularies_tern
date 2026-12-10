@@ -2,6 +2,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sdo: <http://schema.org/>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
@@ -10,55 +11,153 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 vocab-shapes:PlatformType
     a sh:NodeShape ;
     rdfs:label "Platform type" ;
-    sh:message "At least 1 skos:broader or skos:topConceptOf." ;
-    sh:or (
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:path skos:broader ;
-                ] ;
-        ]
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:path skos:topConceptOf ;
-                ] ;
-        ]
+    sh:closed true ;
+    sh:ignoredProperties (
+        rdf:type
     ) ;
     sh:property 
         [
-            sh:maxCount 1 ;
-            sh:message "At most 1 dcterms:identifier, as a literal." ;
-            sh:name "identifier" ;
+            sh:message "skos:scopeNote must be text." ;
+            sh:name "scope note" ;
             sh:nodeKind sh:Literal ;
-            sh:path dcterms:identifier ;
+            sh:path skos:scopeNote ;
         ] ,
         [
-            sh:message "At least 1 skos:definition." ;
-            sh:minCount 1 ;
-            sh:name "definition" ;
-            sh:nodeKind sh:Literal ;
-            sh:path skos:definition ;
-        ] ,
-        [
+            sh:class skos:ConceptScheme ;
             sh:hasValue <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
-            sh:message "skos:inScheme must include the platform types scheme." ;
+            sh:message "skos:inScheme must include the platform types scheme, and each value must be a skos:ConceptScheme." ;
+            sh:minCount 1 ;
             sh:name "scheme" ;
             sh:nodeKind sh:IRI ;
             sh:path skos:inScheme ;
         ] ,
         [
             sh:maxCount 1 ;
-            sh:message "Exactly 1 skos:prefLabel, at most 1 per language." ;
+            sh:message "At most 1 dcterms:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:description ;
+        ] ,
+        [
+            sh:message "dcterms:source must be an IRI or text." ;
+            sh:name "source" ;
+            sh:nodeKind sh:IRIOrLiteral ;
+            sh:path dcterms:source ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
+            sh:name "created" ;
+            sh:path dcterms:created ;
+        ] ,
+        [
+            sh:message "schema:citation must be text." ;
+            sh:name "citation" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:citation ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 skos:prefLabel, as text." ;
             sh:minCount 1 ;
             sh:name "preferred label" ;
             sh:nodeKind sh:Literal ;
             sh:path skos:prefLabel ;
-            sh:uniqueLang true ;
+        ] ,
+        [
+            sh:message "skos:altLabel must be text." ;
+            sh:name "alternative label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:altLabel ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 skos:definition, as text." ;
+            sh:minCount 1 ;
+            sh:name "definition" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:definition ;
+        ] ,
+        [
+            sh:class skos:ConceptScheme ;
+            sh:message "skos:topConceptOf must be a skos:ConceptScheme." ;
+            sh:name "top concept of" ;
+            sh:nodeKind sh:IRI ;
+            sh:path skos:topConceptOf ;
+        ] ,
+        [
+            sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 owl:deprecated, as xsd:boolean." ;
+            sh:name "deprecated" ;
+            sh:path owl:deprecated ;
+        ] ,
+        [
+            sh:message "skos:notation must be text." ;
+            sh:name "notation" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:notation ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:modified, as xsd:dateTime." ;
+            sh:name "modified" ;
+            sh:path dcterms:modified ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:message "skos:narrower must be a skos:Concept." ;
+            sh:name "narrower" ;
+            sh:path skos:narrower ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:message "skos:broader must be a skos:Concept." ;
+            sh:name "broader" ;
+            sh:nodeKind sh:IRI ;
+            sh:path skos:broader ;
+        ] ,
+        [
+            sh:message "skos:note must be text." ;
+            sh:name "note" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:note ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "At least 1 skos:broader or skos:topConceptOf." ;
+            sh:prefixes vocab-shapes:platform-types ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    FILTER NOT EXISTS { $this skos:broader|skos:topConceptOf ?any }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "A top concept can't have a skos:broader concept in the same scheme." ;
+            sh:prefixes vocab-shapes:platform-types ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this skos:topConceptOf ?scheme ;
+                        skos:broader ?value .
+                    ?value skos:inScheme ?scheme .
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "A skos:topConceptOf scheme must also be a skos:inScheme value." ;
+            sh:prefixes vocab-shapes:platform-types ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this skos:topConceptOf ?value .
+                    FILTER NOT EXISTS { $this skos:inScheme ?value }
+                }
+                """ ;
         ] ;
     sh:targetClass skos:Concept ;
 .
@@ -66,7 +165,12 @@ vocab-shapes:PlatformType
 vocab-shapes:platform-types
     a owl:Ontology ;
     rdfs:label "Platform type shapes" ;
-    dcterms:modified "2026-12-03"^^xsd:date ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
     rdfs:comment "Validates a platform type concept before it is saved." ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
+    sh:declare
+        [
+            sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ;
+        ] ;
 .

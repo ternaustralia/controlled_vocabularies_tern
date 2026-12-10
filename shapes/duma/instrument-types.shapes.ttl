@@ -2,7 +2,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX schema1: <http://schema.org/>
+PREFIX sdo: <http://schema.org/>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
@@ -11,69 +11,217 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 vocab-shapes:InstrumentType
     a sh:NodeShape ;
     rdfs:label "Instrument type" ;
-    sh:message "At least 1 skos:broader or skos:topConceptOf." ;
-    sh:or (
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:path skos:broader ;
-                ] ;
-        ]
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:path skos:topConceptOf ;
-                ] ;
-        ]
+    sh:closed true ;
+    sh:ignoredProperties (
+        rdf:type
     ) ;
     sh:property 
         [
+            sh:message "skos:scopeNote must be text." ;
+            sh:name "scope note" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:scopeNote ;
+        ] ,
+        [
             sh:maxCount 1 ;
-            sh:message "At most 1 dcterms:identifier, as a literal." ;
-            sh:name "identifier" ;
+            sh:message "At most 1 dcterms:description, as text." ;
+            sh:name "description" ;
             sh:nodeKind sh:Literal ;
-            sh:path dcterms:identifier ;
+            sh:path dcterms:description ;
         ] ,
         [
-            sh:message "At least 1 skos:definition." ;
+            sh:message "skos:exactMatch must be an IRI." ;
+            sh:name "exact match" ;
+            sh:nodeKind sh:IRI ;
+            sh:path skos:exactMatch ;
+        ] ,
+        [
+            sh:message "At least 1 dcterms:source, as an IRI or text." ;
             sh:minCount 1 ;
-            sh:name "definition" ;
-            sh:nodeKind sh:Literal ;
-            sh:path skos:definition ;
+            sh:name "source" ;
+            sh:nodeKind sh:IRIOrLiteral ;
+            sh:path dcterms:source ;
         ] ,
         [
+            sh:class skos:ConceptScheme ;
             sh:hasValue <http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8> ;
-            sh:message "skos:inScheme must include the instrument types scheme." ;
+            sh:message "skos:inScheme must include the instrument types scheme, and each value must be a skos:ConceptScheme." ;
+            sh:minCount 1 ;
             sh:name "scheme" ;
             sh:nodeKind sh:IRI ;
             sh:path skos:inScheme ;
         ] ,
         [
             sh:maxCount 1 ;
-            sh:message "At most 1 schema:model, as a literal." ;
-            sh:name "model" ;
-            sh:nodeKind sh:Literal ;
-            sh:path schema1:model ;
-        ] ,
-        [
-            sh:maxCount 1 ;
-            sh:message "At most 1 schema:manufacturer, as an IRI or a literal." ;
+            sh:message "At most 1 schema:manufacturer, as text or an IRI." ;
             sh:name "manufacturer" ;
             sh:nodeKind sh:IRIOrLiteral ;
-            sh:path schema1:manufacturer ;
+            sh:path sdo:manufacturer ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
+            sh:name "created" ;
+            sh:path dcterms:created ;
+        ] ,
+        [
+            sh:message "schema:citation must be text." ;
+            sh:name "citation" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:citation ;
         ] ,
         [
             sh:maxCount 1 ;
-            sh:message "Exactly 1 skos:prefLabel, at most 1 per language." ;
+            sh:message "Exactly 1 skos:prefLabel, as text." ;
             sh:minCount 1 ;
             sh:name "preferred label" ;
             sh:nodeKind sh:Literal ;
             sh:path skos:prefLabel ;
-            sh:uniqueLang true ;
+        ] ,
+        [
+            sh:message "skos:altLabel must be text." ;
+            sh:name "alternative label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:altLabel ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 skos:definition, as text." ;
+            sh:minCount 1 ;
+            sh:name "definition" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:definition ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:model, as text." ;
+            sh:name "model" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:model ;
+        ] ,
+        [
+            sh:class skos:ConceptScheme ;
+            sh:message "skos:topConceptOf must be a skos:ConceptScheme." ;
+            sh:name "top concept of" ;
+            sh:nodeKind sh:IRI ;
+            sh:path skos:topConceptOf ;
+        ] ,
+        [
+            sh:message "skos:hiddenLabel must be text." ;
+            sh:name "hidden label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:hiddenLabel ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:message "skos:related must be a skos:Concept." ;
+            sh:name "related" ;
+            sh:nodeKind sh:IRI ;
+            sh:path skos:related ;
+        ] ,
+        [
+            sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 owl:deprecated, as xsd:boolean." ;
+            sh:name "deprecated" ;
+            sh:path owl:deprecated ;
+        ] ,
+        [
+            sh:message "skos:notation must be text." ;
+            sh:name "notation" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:notation ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:modified, as xsd:dateTime." ;
+            sh:name "modified" ;
+            sh:path dcterms:modified ;
+        ] ,
+        [
+            sh:message "rdfs:seeAlso must be an IRI." ;
+            sh:name "see also" ;
+            sh:nodeKind sh:IRI ;
+            sh:path rdfs:seeAlso ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:message "skos:narrower must be a skos:Concept." ;
+            sh:name "narrower" ;
+            sh:path skos:narrower ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:message "skos:broader must be a skos:Concept." ;
+            sh:name "broader" ;
+            sh:nodeKind sh:IRI ;
+            sh:path skos:broader ;
+        ] ,
+        [
+            sh:message "skos:note must be text." ;
+            sh:name "note" ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:note ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "schema:manufacturer and schema:model go together: give both or neither." ;
+            sh:prefixes vocab-shapes:instrument-types ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    { $this sdo:manufacturer ?any FILTER NOT EXISTS { $this sdo:model ?model } }
+                    UNION
+                    { $this sdo:model ?any FILTER NOT EXISTS { $this sdo:manufacturer ?maker } }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "At least 1 skos:broader or skos:topConceptOf." ;
+            sh:prefixes vocab-shapes:instrument-types ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    FILTER NOT EXISTS { $this skos:broader|skos:topConceptOf ?any }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "A schema:manufacturer IRI must be a schema:Organization." ;
+            sh:prefixes vocab-shapes:instrument-types ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this sdo:manufacturer ?value .
+                    FILTER isIRI(?value)
+                    FILTER NOT EXISTS { ?value a sdo:Organization }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "A top concept can't have a skos:broader concept in the same scheme." ;
+            sh:prefixes vocab-shapes:instrument-types ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this skos:topConceptOf ?scheme ;
+                        skos:broader ?value .
+                    ?value skos:inScheme ?scheme .
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "A skos:topConceptOf scheme must also be a skos:inScheme value." ;
+            sh:prefixes vocab-shapes:instrument-types ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this skos:topConceptOf ?value .
+                    FILTER NOT EXISTS { $this skos:inScheme ?value }
+                }
+                """ ;
         ] ;
     sh:targetClass skos:Concept ;
 .
@@ -81,7 +229,16 @@ vocab-shapes:InstrumentType
 vocab-shapes:instrument-types
     a owl:Ontology ;
     rdfs:label "Instrument type shapes" ;
-    dcterms:modified "2026-12-03"^^xsd:date ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
     rdfs:comment "Validates an instrument type concept before it is saved." ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
+    sh:declare 
+        [
+            sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "sdo" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ;
+        ] ;
 .
