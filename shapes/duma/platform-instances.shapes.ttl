@@ -1,133 +1,133 @@
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX schema1: <http://schema.org/>
+PREFIX sdo: <http://schema.org/>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX sosa: <http://www.w3.org/ns/sosa/>
 PREFIX tern: <https://w3id.org/tern/ontologies/tern/>
+PREFIX tern-loc: <https://w3id.org/tern/ontologies/loc/>
+PREFIX tern-org: <https://w3id.org/tern/ontologies/org/>
 PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
 PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 vocab-shapes:PlatformInstance
     a sh:NodeShape ;
-    rdfs:label "Platform instance" ;
-    sh:message "At least 1 label: rdfs:label, skos:prefLabel or schema:name." ;
-    sh:or (
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:nodeKind sh:Literal ;
-                    sh:path rdfs:label ;
-                ] ;
-        ]
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:nodeKind sh:Literal ;
-                    sh:path skos:prefLabel ;
-                ] ;
-        ]
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:nodeKind sh:Literal ;
-                    sh:path schema1:name ;
-                ] ;
-        ]
-    ) ;
+    rdfs:label "Platform instance (general)" ;
+    rdfs:comment "Any platform that isn't a site or a flux tower, such as an automatic weather station." ;
+    sh:closed true ;
     sh:property 
         [
-            sh:hasValue <http://linked.data.gov.au/def/tern-cv/fff92d7d-a90e-4781-adc8-84a476f62541> ;
-            sh:message "The tern:platformType must be in the platform types scheme." ;
-            sh:path (
-                tern:platformType
-                skos:inScheme
+            sh:in (
+                tern:Platform
             ) ;
+            sh:message "rdf:type must be tern:Platform only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
         ] ,
         [
             sh:maxCount 1 ;
-            sh:message "At most 1 dcterms:identifier, as a literal." ;
-            sh:name "identifier" ;
-            sh:nodeKind sh:Literal ;
-            sh:path dcterms:identifier ;
-        ] ,
-        [
-            sh:class tern:Platform ;
-            sh:message "sosa:isHostedBy must link to a tern:Platform." ;
-            sh:name "hosted by" ;
-            sh:nodeKind sh:IRI ;
-            sh:path sosa:isHostedBy ;
-        ] ,
-        [
-            sh:datatype xsd:date ;
-            sh:maxCount 1 ;
-            sh:message "At most 1 tern:dateCommissioned, as an xsd:date." ;
-            sh:name "date commissioned" ;
-            sh:path tern:dateCommissioned ;
-        ] ,
-        [
-            sh:maxCount 1 ;
-            sh:message "At most 1 geo:hasGeometry, with exactly 1 wgs84:lat and 1 wgs84:long." ;
-            sh:name "geometry" ;
-            sh:node vocab-shapes:PlatformInstance-Geometry ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path geo:hasGeometry ;
-        ] ,
-        [
-            sh:datatype xsd:date ;
-            sh:maxCount 1 ;
-            sh:message "At most 1 tern:dateDecommissioned, as an xsd:date." ;
-            sh:name "date decommissioned" ;
-            sh:path tern:dateDecommissioned ;
-        ] ,
-        [
-            sh:message "Each tern:hasAttribute needs exactly 1 tern:attribute IRI, and at most 1 tern:hasValue with exactly 1 rdf:value." ;
+            sh:message "At most 1 tern:hasAttribute: the geodetic datum." ;
             sh:name "attribute" ;
-            sh:node vocab-shapes:PlatformInstance-Attribute ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path tern:hasAttribute ;
+            sh:sparql
+                [
+                    sh:message "This attribute isn't allowed on this platform; only the geodetic datum is." ;
+                    sh:prefixes vocab-shapes:platform-instances ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?attribute .
+                        ?attribute tern:attribute ?value .
+                        FILTER (?value != cv:639a419a-3918-43b6-a7af-26799c19a9bd)
+                    }
+                    """ ;
+                ] ;
         ] ,
+        vocab-shapes:PlatformInstance-altLabel ,
+        vocab-shapes:PlatformInstance-collaborator ,
+        vocab-shapes:PlatformInstance-contactPoint ,
+        vocab-shapes:PlatformInstance-created ,
+        vocab-shapes:PlatformInstance-creator ,
+        vocab-shapes:PlatformInstance-dataManager ,
+        vocab-shapes:PlatformInstance-dateCommissioned ,
+        vocab-shapes:PlatformInstance-dateDecommissioned ,
+        vocab-shapes:PlatformInstance-dateOrder ,
+        vocab-shapes:PlatformInstance-description ,
+        vocab-shapes:PlatformInstance-funder ,
+        vocab-shapes:PlatformInstance-geometry ,
+        vocab-shapes:PlatformInstance-hasRef ,
+        vocab-shapes:PlatformInstance-historyNote ,
+        vocab-shapes:PlatformInstance-identifier ,
+        vocab-shapes:PlatformInstance-isHostedBy ,
+        vocab-shapes:PlatformInstance-isManagedBy ,
+        vocab-shapes:PlatformInstance-isReplacedBy ,
+        vocab-shapes:PlatformInstance-label ,
+        vocab-shapes:PlatformInstance-modified ,
+        vocab-shapes:PlatformInstance-note ,
+        vocab-shapes:PlatformInstance-owner ,
+        vocab-shapes:PlatformInstance-platformType ,
+        vocab-shapes:PlatformInstance-principalInvestigator ,
+        vocab-shapes:PlatformInstance-principalInvestigatorRecommended ,
+        vocab-shapes:PlatformInstance-projectManager ,
+        vocab-shapes:PlatformInstance-purpose ,
+        vocab-shapes:PlatformInstance-replaces ,
+        vocab-shapes:PlatformInstance-sfWithin ,
+        vocab-shapes:PlatformInstance-technician ;
+    sh:target
         [
-            sh:class skos:Concept ;
-            sh:maxCount 1 ;
-            sh:message "Exactly 1 tern:platformType, a skos:Concept." ;
-            sh:minCount 1 ;
-            sh:name "platform type" ;
-            sh:nodeKind sh:IRI ;
-            sh:path tern:platformType ;
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a tern:Platform .
+                FILTER NOT EXISTS { ?this a tern:Site }
+                FILTER NOT EXISTS {
+                    ?this tern:platformType ?type .
+                    FILTER (?type IN (
+                        cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                        cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                        cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                        cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                        cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                        cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                        cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                        cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                        cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                    ))
+                }
+            }
+            """ ;
         ] ;
-    sh:targetClass tern:Platform ;
-.
-
-vocab-shapes:platform-instances
-    a owl:Ontology ;
-    rdfs:label "Platform instance shapes" ;
-    dcterms:modified "2026-12-03"^^xsd:date ;
-    rdfs:comment "Validates a platform instance before it is saved." ;
-    owl:versionInfo "0.1.0" ;
 .
 
 vocab-shapes:PlatformInstance-Attribute
     a sh:NodeShape ;
-    rdfs:label "Platform instance attribute" ;
+    rdfs:label "Attribute" ;
+    sh:closed true ;
     sh:property 
         [
+            sh:in (
+                tern:Attribute
+            ) ;
+            sh:message "rdf:type must be tern:Attribute only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
             sh:maxCount 1 ;
-            sh:message "At most 1 tern:hasValue, with exactly 1 rdf:value." ;
-            sh:name "value" ;
-            sh:node vocab-shapes:PlatformInstance-Value ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path tern:hasValue ;
+            sh:message "Exactly 1 tern:hasSimpleValue." ;
+            sh:minCount 1 ;
+            sh:name "simple value" ;
+            sh:path tern:hasSimpleValue ;
         ] ,
         [
             sh:maxCount 1 ;
@@ -136,40 +136,901 @@ vocab-shapes:PlatformInstance-Attribute
             sh:name "attribute" ;
             sh:nodeKind sh:IRI ;
             sh:path tern:attribute ;
-        ] ;
-.
-
-vocab-shapes:PlatformInstance-Geometry
-    a sh:NodeShape ;
-    rdfs:label "Platform instance geometry" ;
-    sh:property 
-        [
-            sh:maxCount 1 ;
-            sh:message "Exactly 1 wgs84:lat." ;
-            sh:minCount 1 ;
-            sh:name "latitude" ;
-            sh:nodeKind sh:Literal ;
-            sh:path wgs84:lat ;
         ] ,
         [
             sh:maxCount 1 ;
-            sh:message "Exactly 1 wgs84:long." ;
+            sh:message "Exactly 1 tern:hasValue: a value node." ;
             sh:minCount 1 ;
+            sh:name "value" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasValue ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "tern:hasSimpleValue must equal the value node's rdf:value." ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this tern:hasSimpleValue ?value ;
+                    tern:hasValue ?node .
+                FILTER NOT EXISTS { ?node rdf:value ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Platform .
+                        FILTER NOT EXISTS { ?record a tern:Site }
+                        FILTER NOT EXISTS {
+                            ?record tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
+                ?owner tern:hasAttribute ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-AttributeText
+    a sh:NodeShape ;
+    rdfs:label "Attribute: text, no unit" ;
+    sh:property 
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Platform .
+                        FILTER NOT EXISTS { ?record a tern:Site }
+                        FILTER NOT EXISTS {
+                            ?record tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:184597f2-c0d4-415b-a46e-8042c0a496d9,
+                    cv:37012c72-03e1-4e3f-af80-9594aade1f3d
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-AttributeTextOrIRI
+    a sh:NodeShape ;
+    rdfs:label "Attribute: text or IRI, no unit" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text or tern:IRI." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "A land ownership type IRI must be in the ownership types collection." ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this tern:attribute cv:bb4709c8-d390-4823-8d23-39a05982c1c3 ;
+                    tern:hasValue/rdf:value ?value .
+                FILTER (isIRI(?value))
+                FILTER NOT EXISTS { cv:65b5787b-2bac-43f7-8c03-0924355b81ff skos:member ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Platform .
+                        FILTER NOT EXISTS { ?record a tern:Site }
+                        FILTER NOT EXISTS {
+                            ?record tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:639a419a-3918-43b6-a7af-26799c19a9bd,
+                    cv:bb4709c8-d390-4823-8d23-39a05982c1c3,
+                    <http://vocabs.lter-europe.net/elter_cl/10416>,
+                    <http://vocabs.lter-europe.net/elter_cl/10387>,
+                    <http://vocabs.lter-europe.net/elter_cl/10520>,
+                    <http://vocabs.lter-europe.net/elter_cl/10435>,
+                    <http://codes.wmo.int/wmdr/ReportingStatus>,
+                    cv:cf38bad4-d095-44a0-ad6b-4eb460c3f1f7,
+                    cv:3138d6c8-e0a8-4f1d-a0d8-18e43f8e1caf,
+                    cv:a953582c-d917-4f43-9744-3f8f5afaacd6,
+                    cv:68d2a8ca-6159-43f1-859a-b623176d7954
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-Point
+    a sh:NodeShape ;
+    rdfs:label "Location point" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-loc:elevation, as xsd:decimal." ;
+            sh:name "elevation" ;
+            sh:path tern-loc:elevation ;
+        ] ,
+        [
+            sh:in (
+                tern-loc:Point
+                geo:Geometry
+            ) ;
+            sh:message "rdf:type must be tern-loc:Point or geo:Geometry." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:datatype geo:wktLiteral ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 geo:asWKT, as geo:wktLiteral." ;
+            sh:minCount 1 ;
+            sh:name "WKT" ;
+            sh:path geo:asWKT ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 90 ;
+            sh:message "Exactly 1 wgs84:lat: an xsd:decimal from -90 to 90." ;
+            sh:minCount 1 ;
+            sh:minInclusive -90 ;
+            sh:name "latitude" ;
+            sh:path wgs84:lat ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 180 ;
+            sh:message "Exactly 1 wgs84:long: an xsd:decimal from -180 to 180." ;
+            sh:minCount 1 ;
+            sh:minInclusive -180 ;
             sh:name "longitude" ;
-            sh:nodeKind sh:Literal ;
             sh:path wgs84:long ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Platform .
+                        FILTER NOT EXISTS { ?record a tern:Site }
+                        FILTER NOT EXISTS {
+                            ?record tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
+                ?owner geo:hasGeometry ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-Role
+    a sh:NodeShape ;
+    rdfs:label "Role" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:endDate." ;
+            sh:name "end date" ;
+            sh:path sdo:endDate ;
+            sh:sparql vocab-shapes:PlatformInstance-yearOrDate ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:description ;
+        ] ,
+        [
+            sh:in (
+                tern-org:Role
+            ) ;
+            sh:message "rdf:type must be tern-org:Role only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:name, as text." ;
+            sh:name "name" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:name ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "person or organisation" ;
+            sh:path rdf:value ;
+            sh:sparql vocab-shapes:PlatformInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 dcterms:type, a skos:Concept." ;
+            sh:minCount 1 ;
+            sh:name "role" ;
+            sh:path dcterms:type ;
+            sh:sparql
+                [
+                    sh:message "dcterms:type must be in the roles scheme." ;
+                    sh:prefixes vocab-shapes:platform-instances ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value skos:inScheme cv:67feb077-32da-4044-8e89-bddc21ef58ed }
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:startDate." ;
+            sh:name "start date" ;
+            sh:path sdo:startDate ;
+            sh:sparql vocab-shapes:PlatformInstance-yearOrDate ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern-org:appliesOn, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "applies on" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern-org:appliesOn ;
+            sh:sparql
+                [
+                    sh:message "tern-org:appliesOn must be the record that has this role." ;
+                    sh:prefixes vocab-shapes:platform-instances ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value tern-org:hasRef $this }
+                    }
+                    """ ;
+                ] ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "schema:endDate can't be before schema:startDate." ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this sdo:startDate ?start ;
+                    sdo:endDate ?value .
+                BIND (IF(datatype(?start) = datatype(?value), STR(?start), SUBSTR(STR(?start), 1, 4)) AS ?startText)
+                BIND (IF(datatype(?start) = datatype(?value), STR(?value), SUBSTR(STR(?value), 1, 4)) AS ?endText)
+                FILTER (?endText < ?startText)
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Platform .
+                        FILTER NOT EXISTS { ?record a tern:Site }
+                        FILTER NOT EXISTS {
+                            ?record tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
+                ?owner tern-org:hasRef ?this .
+            }
+            """ ;
         ] ;
 .
 
 vocab-shapes:PlatformInstance-Value
     a sh:NodeShape ;
-    rdfs:label "Platform instance attribute value" ;
-    sh:property
+    rdfs:label "Value node" ;
+    sh:closed true ;
+    sh:property 
         [
             sh:maxCount 1 ;
             sh:message "Exactly 1 rdf:value." ;
             sh:minCount 1 ;
             sh:name "value" ;
             sh:path rdf:value ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:unit, as an IRI." ;
+            sh:name "unit" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:unit ;
+        ] ,
+        [
+            sh:in (
+                tern:Text
+                tern:Integer
+                tern:Float
+                tern:Boolean
+                tern:Date
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "rdf:type must be tern:Text, tern:Integer, tern:Float, tern:Boolean, tern:Date or tern:IRI, and may add tern:Value." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    FILTER NOT EXISTS {
+                        $this a ?class .
+                        FILTER (?class != tern:Value)
+                    }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "rdf:value must match the class: tern:Text text, tern:Integer xsd:integer, tern:Float xsd:float or xsd:double, tern:Boolean xsd:boolean, tern:Date xsd:date, tern:IRI an IRI." ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this a ?class ;
+                        rdf:value ?value .
+                    FILTER (
+                        (?class = tern:Text && !isLiteral(?value))
+                        || (?class = tern:Integer && (!isLiteral(?value) || datatype(?value) != xsd:integer))
+                        || (?class = tern:Float && (!isLiteral(?value) || !(datatype(?value) IN (xsd:float, xsd:double))))
+                        || (?class = tern:Boolean && (!isLiteral(?value) || datatype(?value) != xsd:boolean))
+                        || (?class = tern:Date && (!isLiteral(?value) || datatype(?value) != xsd:date))
+                        || (?class = tern:IRI && !isIRI(?value))
+                    )
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+                SELECT DISTINCT $this
+                WHERE {
+                    $this a ?first , ?second .
+                    FILTER (?first != tern:Value && ?second != tern:Value && STR(?first) < STR(?second))
+                }
+                """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Platform .
+                        FILTER NOT EXISTS { ?record a tern:Site }
+                        FILTER NOT EXISTS {
+                            ?record tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
+                ?owner sosa:hasResult|tern:hasValue ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-altLabel
+    a sh:PropertyShape ;
+    sh:message "skos:altLabel must be text." ;
+    sh:name "alternative label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:altLabel ;
+.
+
+vocab-shapes:PlatformInstance-collaborator
+    a sh:PropertyShape ;
+    sh:name "collaborator" ;
+    sh:path tern:collaborator ;
+    sh:sparql vocab-shapes:PlatformInstance-personOrOrganization ;
+.
+
+vocab-shapes:PlatformInstance-contactPoint
+    a sh:PropertyShape ;
+    sh:message "At least 1 dcat:contactPoint." ;
+    sh:minCount 1 ;
+    sh:name "contact point" ;
+    sh:path dcat:contactPoint ;
+    sh:sparql vocab-shapes:PlatformInstance-personOrOrganization ;
+.
+
+vocab-shapes:PlatformInstance-created
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
+    sh:name "created" ;
+    sh:path dcterms:created ;
+.
+
+vocab-shapes:PlatformInstance-creator
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:creator, as text." ;
+    sh:name "creator" ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:creator ;
+.
+
+vocab-shapes:PlatformInstance-dataManager
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:dataManager must be a schema:Person." ;
+    sh:name "data manager" ;
+    sh:path tern:dataManager ;
+.
+
+vocab-shapes:PlatformInstance-dateCommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 tern:dateCommissioned, as xsd:date." ;
+    sh:minCount 1 ;
+    sh:name "date commissioned" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:PlatformInstance-dateDecommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:dateDecommissioned, as xsd:date." ;
+    sh:name "date decommissioned" ;
+    sh:path tern:dateDecommissioned ;
+.
+
+vocab-shapes:PlatformInstance-dateOrder
+    a sh:PropertyShape ;
+    sh:lessThanOrEquals tern:dateDecommissioned ;
+    sh:message "tern:dateDecommissioned can't be before tern:dateCommissioned." ;
+    sh:name "date order" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:PlatformInstance-description
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 dcterms:description, as text." ;
+    sh:minCount 1 ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:description ;
+.
+
+vocab-shapes:PlatformInstance-funder
+    a sh:PropertyShape ;
+    sh:name "funder" ;
+    sh:path tern:funder ;
+    sh:sparql vocab-shapes:PlatformInstance-personOrOrganization ;
+.
+
+vocab-shapes:PlatformInstance-geometry
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 geo:hasGeometry: a point." ;
+    sh:minCount 1 ;
+    sh:name "location" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path geo:hasGeometry ;
+.
+
+vocab-shapes:PlatformInstance-hasRef
+    a sh:PropertyShape ;
+    sh:message "tern-org:hasRef must be a role node." ;
+    sh:name "role history" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern-org:hasRef ;
+.
+
+vocab-shapes:PlatformInstance-historyNote
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 skos:historyNote, as text." ;
+    sh:name "history note" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:historyNote ;
+.
+
+vocab-shapes:PlatformInstance-identifier
+    a sh:PropertyShape ;
+    sh:message "dcterms:identifier must be text." ;
+    sh:name "identifier" ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:identifier ;
+.
+
+vocab-shapes:PlatformInstance-isHostedBy
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:message "sosa:isHostedBy must be a tern:Platform." ;
+    sh:name "hosted by" ;
+    sh:path sosa:isHostedBy ;
+.
+
+vocab-shapes:PlatformInstance-isManagedBy
+    a sh:PropertyShape ;
+    sh:name "managed by" ;
+    sh:path tern:isManagedBy ;
+    sh:sparql vocab-shapes:PlatformInstance-personOrOrganization ;
+.
+
+vocab-shapes:PlatformInstance-isReplacedBy
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:message "dcterms:isReplacedBy must be a tern:Platform." ;
+    sh:name "replaced by" ;
+    sh:path dcterms:isReplacedBy ;
+.
+
+vocab-shapes:PlatformInstance-label
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 rdfs:label, as text." ;
+    sh:minCount 1 ;
+    sh:name "label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path rdfs:label ;
+.
+
+vocab-shapes:PlatformInstance-modified
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:modified, as xsd:dateTime." ;
+    sh:name "modified" ;
+    sh:path dcterms:modified ;
+.
+
+vocab-shapes:PlatformInstance-note
+    a sh:PropertyShape ;
+    sh:message "skos:note must be text." ;
+    sh:name "note" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:note ;
+.
+
+vocab-shapes:PlatformInstance-owner
+    a sh:PropertyShape ;
+    sh:class sdo:Organization ;
+    sh:message "tern:owner must be a schema:Organization." ;
+    sh:name "owner" ;
+    sh:path tern:owner ;
+.
+
+vocab-shapes:PlatformInstance-platformType
+    a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 tern:platformType, a skos:Concept." ;
+    sh:minCount 1 ;
+    sh:name "platform type" ;
+    sh:path tern:platformType ;
+    sh:sparql
+        [
+            sh:message "tern:platformType must be in the platform types scheme." ;
+            sh:prefixes vocab-shapes:platform-instances ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this $PATH ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme cv:fff92d7d-a90e-4781-adc8-84a476f62541 }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PlatformInstance-principalInvestigator
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:principalInvestigator must be a schema:Person." ;
+    sh:name "principal investigator" ;
+    sh:path tern:principalInvestigator ;
+.
+
+vocab-shapes:PlatformInstance-principalInvestigatorRecommended
+    a sh:PropertyShape ;
+    sh:message "Recommended: at least 1 tern:principalInvestigator." ;
+    sh:minCount 1 ;
+    sh:name "principal investigator (recommended)" ;
+    sh:path tern:principalInvestigator ;
+    sh:severity sh:Warning ;
+.
+
+vocab-shapes:PlatformInstance-projectManager
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:projectManager must be a schema:Person." ;
+    sh:name "project manager" ;
+    sh:path tern:projectManager ;
+.
+
+vocab-shapes:PlatformInstance-purpose
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:purpose, as text." ;
+    sh:name "purpose" ;
+    sh:nodeKind sh:Literal ;
+    sh:path tern:purpose ;
+.
+
+vocab-shapes:PlatformInstance-replaces
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:message "dcterms:replaces must be a tern:Platform." ;
+    sh:name "replaces" ;
+    sh:path dcterms:replaces ;
+.
+
+vocab-shapes:PlatformInstance-sfWithin
+    a sh:PropertyShape ;
+    sh:message "geo:sfWithin must be an IRI." ;
+    sh:name "within" ;
+    sh:nodeKind sh:IRI ;
+    sh:path geo:sfWithin ;
+.
+
+vocab-shapes:PlatformInstance-technician
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:technician must be a schema:Person." ;
+    sh:name "technician" ;
+    sh:path tern:technician ;
+.
+
+vocab-shapes:PlatformInstance-yearOrDate
+    a sh:SPARQLConstraint ;
+    sh:message "Must be a valid xsd:gYear (e.g. 2013) or xsd:date (e.g. 2013-01-01)." ;
+    sh:prefixes vocab-shapes:platform-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER (!(isLiteral(?value) && (
+                (datatype(?value) = xsd:gYear && REGEX(STR(?value), "^-?[0-9]{4}(Z|[+-][0-9]{2}:[0-9]{2})?$"))
+                || (datatype(?value) = xsd:date && REGEX(STR(?value), "^-?[0-9]{4}-[0-9]{2}-[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$"))
+            )))
+        }
+        """ ;
+.
+
+vocab-shapes:PlatformInstance-personOrOrganization
+    a sh:SPARQLConstraint ;
+    sh:message "Each value must be a schema:Person or schema:Organization." ;
+    sh:prefixes vocab-shapes:platform-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER NOT EXISTS { ?value a sdo:Person }
+            FILTER NOT EXISTS { ?value a sdo:Organization }
+        }
+        """ ;
+.
+
+vocab-shapes:platform-instances
+    a owl:Ontology ;
+    rdfs:label "Platform instance shapes" ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
+    rdfs:comment "Validates a platform instance that isn't a site or a flux tower, such as an automatic weather station. Sites and flux towers have their own shapes files." ;
+    owl:versionInfo "0.2.0" ;
+    sh:declare 
+        [
+            sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ;
+        ] ,
+        [
+            sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ;
+            sh:prefix "geo" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/loc/"^^xsd:anyURI ;
+            sh:prefix "tern-loc" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+            sh:prefix "rdf" ;
+        ] ,
+        [
+            sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "sdo" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/ssn/"^^xsd:anyURI ;
+            sh:prefix "ssn" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/org/"^^xsd:anyURI ;
+            sh:prefix "tern-org" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/tern/"^^xsd:anyURI ;
+            sh:prefix "tern" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+            sh:prefix "sosa" ;
+        ] ,
+        [
+            sh:namespace "http://linked.data.gov.au/def/tern-cv/"^^xsd:anyURI ;
+            sh:prefix "cv" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ;
         ] ;
 .

@@ -1,0 +1,2356 @@
+PREFIX cv: <http://linked.data.gov.au/def/tern-cv/>
+PREFIX data: <http://linked.data.gov.au/def/datatype/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sdo: <http://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX tern: <https://w3id.org/tern/ontologies/tern/>
+PREFIX tern-loc: <https://w3id.org/tern/ontologies/loc/>
+PREFIX tern-org: <https://w3id.org/tern/ontologies/org/>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+vocab-shapes:SiteInstance
+    a sh:NodeShape ;
+    rdfs:label "Site" ;
+    rdfs:comment "A tern:Site, or a platform with one of the site platform types." ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:name "site type" ;
+            sh:path tern:platformType ;
+            sh:sparql
+                [
+                    sh:message "A site's tern:platformType must be one of the site types." ;
+                    sh:prefixes vocab-shapes:platform-instances-sites ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER (?value NOT IN (
+                            cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                            cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                            cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                            cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                            cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                            cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                            cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                            cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                        ))
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:siteShape, a skos:Concept." ;
+            sh:name "site shape" ;
+            sh:path tern:siteShape ;
+            sh:sparql
+                [
+                    sh:message "tern:siteShape must be in the plot shapes collection." ;
+                    sh:prefixes vocab-shapes:platform-instances-sites ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { cv:726c1713-62ef-4cb9-a3f2-a95ac0b042c5 skos:member ?value }
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:name "ecoimages identifier (recommended)" ;
+            sh:path dcterms:identifier ;
+            sh:severity sh:Warning ;
+            sh:sparql
+                [
+                    sh:message "Recommended: a dcterms:identifier typed tern:ecoimageName." ;
+                    sh:prefixes vocab-shapes:platform-instances-sites ;
+                    sh:select """
+                    SELECT $this
+                    WHERE {
+                        FILTER NOT EXISTS {
+                            $this $PATH ?identifier .
+                            FILTER (isLiteral(?identifier) && datatype(?identifier) = tern:ecoimageName)
+                        }
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:locationDescription, as text." ;
+            sh:name "location description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path tern:locationDescription ;
+        ] ,
+        [
+            sh:class tern:Site ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:isPartOf: a tern:Site." ;
+            sh:name "parent site" ;
+            sh:path dcterms:isPartOf ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:area: a quantitative measure node." ;
+            sh:name "area" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:area ;
+        ] ,
+        [
+            sh:in (
+                tern:Site
+                tern:Platform
+            ) ;
+            sh:message "rdf:type must be tern:Site and tern:Platform, and nothing else." ;
+            sh:minCount 2 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:class tern:Site ;
+            sh:message "dcterms:hasPart must be a tern:Site." ;
+            sh:name "sub-site" ;
+            sh:path dcterms:hasPart ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:siteDescription, as text." ;
+            sh:minCount 1 ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path tern:siteDescription ;
+        ] ,
+        [
+            sh:message "tern:hasAttribute must be an attribute node." ;
+            sh:name "site attribute" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasAttribute ;
+            sh:sparql
+                [
+                    sh:message "This attribute isn't allowed on a site." ;
+                    sh:prefixes vocab-shapes:platform-instances-sites ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?attribute .
+                        ?attribute tern:attribute ?value .
+                        FILTER (?value NOT IN (
+                            cv:bb4709c8-d390-4823-8d23-39a05982c1c3,
+                            <http://vocabs.lter-europe.net/elter_cl/10416>,
+                            <http://vocabs.lter-europe.net/elter_cl/10387>,
+                            <http://vocabs.lter-europe.net/elter_cl/10520>,
+                            <http://vocabs.lter-europe.net/elter_cl/10435>,
+                            <http://codes.wmo.int/wmdr/ReportingStatus>,
+                            cv:184597f2-c0d4-415b-a46e-8042c0a496d9,
+                            cv:37012c72-03e1-4e3f-af80-9594aade1f3d,
+                            cv:639a419a-3918-43b6-a7af-26799c19a9bd
+                        ))
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 rdfs:seeAlso, as an IRI." ;
+            sh:name "supersite URL" ;
+            sh:nodeKind sh:IRI ;
+            sh:path rdfs:seeAlso ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:length: an xsd:decimal of 0 or more." ;
+            sh:minInclusive 0 ;
+            sh:name "length" ;
+            sh:path tern:length ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:polygon: a polygon node." ;
+            sh:name "polygon" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:polygon ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:sameAs, as an IRI." ;
+            sh:name "DEIMS ID" ;
+            sh:nodeKind sh:IRI ;
+            sh:path sdo:sameAs ;
+        ] ,
+        [
+            sh:class sdo:Organization ;
+            sh:message "schema:affiliation must be a schema:Organization." ;
+            sh:name "network affiliation" ;
+            sh:path sdo:affiliation ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:width: an xsd:decimal of 0 or more." ;
+            sh:minInclusive 0 ;
+            sh:name "width" ;
+            sh:path tern:width ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:swPoint: a legacy point node." ;
+            sh:name "south-west point" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:swPoint ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:centroidPoint: a legacy point node." ;
+            sh:name "centroid point" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:centroidPoint ;
+        ] ,
+        vocab-shapes:SiteInstance-altLabel ,
+        vocab-shapes:SiteInstance-climateCode ,
+        vocab-shapes:SiteInstance-collaborator ,
+        vocab-shapes:SiteInstance-contactPoint ,
+        vocab-shapes:SiteInstance-created ,
+        vocab-shapes:SiteInstance-creator ,
+        vocab-shapes:SiteInstance-dataManager ,
+        vocab-shapes:SiteInstance-dateCommissioned ,
+        vocab-shapes:SiteInstance-dateDecommissioned ,
+        vocab-shapes:SiteInstance-dateOrder ,
+        vocab-shapes:SiteInstance-funder ,
+        vocab-shapes:SiteInstance-geometry ,
+        vocab-shapes:SiteInstance-hasObservation ,
+        vocab-shapes:SiteInstance-hasRef ,
+        vocab-shapes:SiteInstance-historyNote ,
+        vocab-shapes:SiteInstance-identifier ,
+        vocab-shapes:SiteInstance-igbpCode ,
+        vocab-shapes:SiteInstance-isHostedBy ,
+        vocab-shapes:SiteInstance-isManagedBy ,
+        vocab-shapes:SiteInstance-isReplacedBy ,
+        vocab-shapes:SiteInstance-label ,
+        vocab-shapes:SiteInstance-modified ,
+        vocab-shapes:SiteInstance-note ,
+        vocab-shapes:SiteInstance-owner ,
+        vocab-shapes:SiteInstance-platformType ,
+        vocab-shapes:SiteInstance-principalInvestigator ,
+        vocab-shapes:SiteInstance-principalInvestigatorRecommended ,
+        vocab-shapes:SiteInstance-projectManager ,
+        vocab-shapes:SiteInstance-purpose ,
+        vocab-shapes:SiteInstance-replaces ,
+        vocab-shapes:SiteInstance-sfWithin ,
+        vocab-shapes:SiteInstance-technician ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                { ?this a tern:Site }
+                UNION
+                {
+                    ?this a tern:Platform ;
+                        tern:platformType ?type .
+                    FILTER (?type IN (
+                        cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                        cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                        cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                        cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                        cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                        cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                        cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                        cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                    ))
+                }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-Attribute
+    a sh:NodeShape ;
+    rdfs:label "Attribute" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:in (
+                tern:Attribute
+            ) ;
+            sh:message "rdf:type must be tern:Attribute only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:hasSimpleValue." ;
+            sh:minCount 1 ;
+            sh:name "simple value" ;
+            sh:path tern:hasSimpleValue ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:attribute, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "attribute" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:attribute ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:hasValue: a value node." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasValue ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "tern:hasSimpleValue must equal the value node's rdf:value." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this tern:hasSimpleValue ?value ;
+                    tern:hasValue ?node .
+                FILTER NOT EXISTS { ?node rdf:value ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasAttribute ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-AttributeText
+    a sh:NodeShape ;
+    rdfs:label "Attribute: text, no unit" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:184597f2-c0d4-415b-a46e-8042c0a496d9,
+                    cv:37012c72-03e1-4e3f-af80-9594aade1f3d
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-AttributeTextOrIRI
+    a sh:NodeShape ;
+    rdfs:label "Attribute: text or IRI, no unit" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text or tern:IRI." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "A land ownership type IRI must be in the ownership types collection." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this tern:attribute cv:bb4709c8-d390-4823-8d23-39a05982c1c3 ;
+                    tern:hasValue/rdf:value ?value .
+                FILTER (isIRI(?value))
+                FILTER NOT EXISTS { cv:65b5787b-2bac-43f7-8c03-0924355b81ff skos:member ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:639a419a-3918-43b6-a7af-26799c19a9bd,
+                    cv:bb4709c8-d390-4823-8d23-39a05982c1c3,
+                    <http://vocabs.lter-europe.net/elter_cl/10416>,
+                    <http://vocabs.lter-europe.net/elter_cl/10387>,
+                    <http://vocabs.lter-europe.net/elter_cl/10520>,
+                    <http://vocabs.lter-europe.net/elter_cl/10435>,
+                    <http://codes.wmo.int/wmdr/ReportingStatus>,
+                    cv:cf38bad4-d095-44a0-ad6b-4eb460c3f1f7,
+                    cv:3138d6c8-e0a8-4f1d-a0d8-18e43f8e1caf,
+                    cv:a953582c-d917-4f43-9744-3f8f5afaacd6,
+                    cv:68d2a8ca-6159-43f1-859a-b623176d7954
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-FeatureOfInterest
+    a sh:NodeShape ;
+    rdfs:label "Feature of interest" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:hasSite, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "site" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:hasSite ;
+        ] ,
+        [
+            sh:in (
+                tern:FeatureOfInterest
+            ) ;
+            sh:message "rdf:type must be tern:FeatureOfInterest only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:featureType, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "feature type" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:featureType ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner sosa:hasFeatureOfInterest ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-LegacyPoint
+    a sh:NodeShape ;
+    rdfs:label "Legacy site point" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:in (
+                tern-loc:Point
+            ) ;
+            sh:message "rdf:type must be tern-loc:Point only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-loc:elevation: a quantitative measure node." ;
+            sh:name "elevation" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern-loc:elevation ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdfs:label, as text." ;
+            sh:minCount 1 ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:datatype geo:wktLiteral ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 geo:asWKT, as geo:wktLiteral." ;
+            sh:name "WKT" ;
+            sh:path geo:asWKT ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-loc:latitude: a quantitative measure node." ;
+            sh:name "latitude" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern-loc:latitude ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-loc:longitude: a quantitative measure node." ;
+            sh:name "longitude" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern-loc:longitude ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:centroidPoint|tern:swPoint ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-Observation
+    a sh:NodeShape ;
+    rdfs:label "Site characteristic (observation)" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 sosa:hasSimpleResult." ;
+            sh:name "simple result" ;
+            sh:path sosa:hasSimpleResult ;
+        ] ,
+        [
+            sh:in (
+                tern:Observation
+            ) ;
+            sh:message "rdf:type must be tern:Observation only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 sosa:observedProperty, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "observable property" ;
+            sh:nodeKind sh:IRI ;
+            sh:path sosa:observedProperty ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 sosa:hasFeatureOfInterest: a feature of interest node." ;
+            sh:name "feature of interest" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path sosa:hasFeatureOfInterest ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 sosa:hasResult: a value node." ;
+            sh:name "result" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path sosa:hasResult ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "The feature of interest's tern:hasSite must be the record that has this observation." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this sosa:hasFeatureOfInterest/tern:hasSite ?value .
+                    FILTER NOT EXISTS { ?value tern:hasObservation $this }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "sosa:hasSimpleResult must equal the result's rdf:value." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this sosa:hasSimpleResult ?value ;
+                        sosa:hasResult ?result .
+                    FILTER NOT EXISTS { ?result rdf:value ?value }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "At least 1 sosa:hasResult or sosa:hasSimpleResult." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    FILTER NOT EXISTS { $this sosa:hasResult|sosa:hasSimpleResult ?any }
+                }
+                """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationCanopyHeight
+    a sh:NodeShape ;
+    rdfs:label "Observation: canopy height" ;
+    sh:property 
+        [
+            sh:in (
+                cv:2be2d5ce-ca9d-4dff-8e79-948983944f95
+            ) ;
+            sh:message "The feature type must be vegetation." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:M
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The result needs tern:unit unit:M." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Float." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty cv:c1920aed1295ee17a2aa05a9616e9b11d35e05b56f72ccc9a3748eb31c913551 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationDominantSpecies
+    a sh:NodeShape ;
+    rdfs:label "Observation: most dominant species" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Text." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                cv:2be2d5ce-ca9d-4dff-8e79-948983944f95
+            ) ;
+            sh:message "The feature type must be vegetation." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The result takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty cv:ea001a27-3217-45c2-a7b5-96a104986def .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationOrganicMatter
+    a sh:NodeShape ;
+    rdfs:label "Observation: mass fraction of organic matter in soil" ;
+    sh:property 
+        [
+            sh:in (
+                unit:PERCENT
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The result needs tern:unit unit:PERCENT." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                cv:06461021-a6c2-4175-9651-23653c2b9116
+            ) ;
+            sh:message "The feature type must be soil surface." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Float." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty cv:0935ec749194261fe2bc437610cfffab975010ec9d892b6de49dfe567cdbeed8 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationPrecipitation
+    a sh:NodeShape ;
+    rdfs:label "Observation: precipitation annual mean" ;
+    sh:property 
+        [
+            sh:in (
+                unit:MilliM
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The result needs tern:unit unit:MilliM." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Float." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                cv:e196c39e-959f-4dd4-8816-d0a58b7cc630
+            ) ;
+            sh:message "The feature type must be weather." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty cv:cb2a4d5a-090c-431a-88fe-72afe197c35d .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationSoil
+    a sh:NodeShape ;
+    rdfs:label "Observation: soil type" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Text or tern:IRI." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                cv:98e8d72d-f361-41ed-af9d-6e7f90c1dfce
+            ) ;
+            sh:message "The feature type must be soil." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The result takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty cv:ed2ebb7c-561a-4892-9662-3b3aaa9ec768 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationSoilDensity
+    a sh:NodeShape ;
+    rdfs:label "Observation: soil density" ;
+    sh:property 
+        [
+            sh:in (
+                cv:06461021-a6c2-4175-9651-23653c2b9116
+            ) ;
+            sh:message "The feature type must be soil surface." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Float." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:KiloGM-PER-M3
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The result needs tern:unit unit:KiloGM-PER-M3." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty cv:6bfe76a010ac8d68b6c7bfe80ca02d58ad3ac2c5b15d32a077cda796316267c5 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationTemperature
+    a sh:NodeShape ;
+    rdfs:label "Observation: annual mean, mean maximum and mean minimum temperature" ;
+    sh:property 
+        [
+            sh:in (
+                unit:DEG_C
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The result needs tern:unit unit:DEG_C." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                cv:e196c39e-959f-4dd4-8816-d0a58b7cc630
+            ) ;
+            sh:message "The feature type must be weather." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Float." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty ?property .
+                FILTER (?property IN (
+                    cv:eaa90e7f-7e44-47b1-af26-e5606b9e3cea,
+                    cv:192f71e8-09a5-44ea-9e39-941b3c42e88f,
+                    cv:f7114fc4-00a5-497a-9e82-0f365a04d984
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationTemperatureRange
+    a sh:NodeShape ;
+    rdfs:label "Observation: maximum and minimum temperature range" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Float
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Float or tern:Text." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:DEG_C
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "If given, the result's tern:unit must be unit:DEG_C." ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                cv:e196c39e-959f-4dd4-8816-d0a58b7cc630
+            ) ;
+            sh:message "The feature type must be weather." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty ?property .
+                FILTER (?property IN (
+                    cv:de3871f5-99e0-4665-b564-4c610bc62af7,
+                    cv:64c3cceb-8ad3-44c1-a37c-0b545fc1bb1d
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-ObservationVegetationType
+    a sh:NodeShape ;
+    rdfs:label "Observation: vegetation type" ;
+    sh:property 
+        [
+            sh:maxCount 0 ;
+            sh:message "The result takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                sosa:hasResult
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                cv:2be2d5ce-ca9d-4dff-8e79-948983944f95
+            ) ;
+            sh:message "The feature type must be vegetation." ;
+            sh:name "feature type" ;
+            sh:path (
+                sosa:hasFeatureOfInterest
+                tern:featureType
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Text
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "The result must be a tern:Text or tern:IRI." ;
+            sh:name "result class" ;
+            sh:path (
+                sosa:hasResult
+                rdf:type
+            ) ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "A vegetation type IRI must be in the NVIS major vegetation groups collection." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this sosa:hasSimpleResult|(sosa:hasResult/rdf:value) ?value .
+                FILTER (isIRI(?value))
+                FILTER NOT EXISTS { cv:2aa40711-7c6d-506f-ae57-90551476d521 skos:member ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:hasObservation ?this .
+                ?this sosa:observedProperty cv:aa523f22-5809-4602-b309-bfa924c882b4 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-Point
+    a sh:NodeShape ;
+    rdfs:label "Location point" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-loc:elevation, as xsd:decimal." ;
+            sh:name "elevation" ;
+            sh:path tern-loc:elevation ;
+        ] ,
+        [
+            sh:in (
+                tern-loc:Point
+                geo:Geometry
+            ) ;
+            sh:message "rdf:type must be tern-loc:Point or geo:Geometry." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:datatype geo:wktLiteral ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 geo:asWKT, as geo:wktLiteral." ;
+            sh:minCount 1 ;
+            sh:name "WKT" ;
+            sh:path geo:asWKT ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 90 ;
+            sh:message "Exactly 1 wgs84:lat: an xsd:decimal from -90 to 90." ;
+            sh:minCount 1 ;
+            sh:minInclusive -90 ;
+            sh:name "latitude" ;
+            sh:path wgs84:lat ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 180 ;
+            sh:message "Exactly 1 wgs84:long: an xsd:decimal from -180 to 180." ;
+            sh:minCount 1 ;
+            sh:minInclusive -180 ;
+            sh:name "longitude" ;
+            sh:path wgs84:long ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner geo:hasGeometry ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-Polygon
+    a sh:NodeShape ;
+    rdfs:label "Site polygon" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 rdfs:label, as text." ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:in (
+                tern-loc:Polygon
+            ) ;
+            sh:message "rdf:type must be tern-loc:Polygon only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:datatype geo:wktLiteral ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 geo:asWKT, as geo:wktLiteral." ;
+            sh:minCount 1 ;
+            sh:name "WKT" ;
+            sh:path geo:asWKT ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern:polygon ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-QuantitativeMeasure
+    a sh:NodeShape ;
+    rdfs:label "Legacy quantitative measure" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 rdfs:label, as text." ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 data:value, as xsd:decimal." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path data:value ;
+        ] ,
+        [
+            sh:in (
+                data:QuantitativeMeasure
+            ) ;
+            sh:message "rdf:type must be data:QuantitativeMeasure only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 data:unit, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:nodeKind sh:IRI ;
+            sh:path data:unit ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                { ?owner tern:area ?this }
+                UNION
+                {
+                    ?owner tern:centroidPoint|tern:swPoint ?point .
+                    ?point tern-loc:latitude|tern-loc:longitude|tern-loc:elevation ?this .
+                }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-Role
+    a sh:NodeShape ;
+    rdfs:label "Role" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:endDate." ;
+            sh:name "end date" ;
+            sh:path sdo:endDate ;
+            sh:sparql vocab-shapes:SiteInstance-yearOrDate ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:description ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:name, as text." ;
+            sh:name "name" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:name ;
+        ] ,
+        [
+            sh:in (
+                tern-org:Role
+            ) ;
+            sh:message "rdf:type must be tern-org:Role only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "person or organisation" ;
+            sh:path rdf:value ;
+            sh:sparql vocab-shapes:SiteInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:startDate." ;
+            sh:name "start date" ;
+            sh:path sdo:startDate ;
+            sh:sparql vocab-shapes:SiteInstance-yearOrDate ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 dcterms:type, a skos:Concept." ;
+            sh:minCount 1 ;
+            sh:name "role" ;
+            sh:path dcterms:type ;
+            sh:sparql
+                [
+                    sh:message "dcterms:type must be in the roles scheme." ;
+                    sh:prefixes vocab-shapes:platform-instances-sites ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value skos:inScheme cv:67feb077-32da-4044-8e89-bddc21ef58ed }
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern-org:appliesOn, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "applies on" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern-org:appliesOn ;
+            sh:sparql
+                [
+                    sh:message "tern-org:appliesOn must be the record that has this role." ;
+                    sh:prefixes vocab-shapes:platform-instances-sites ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value tern-org:hasRef $this }
+                    }
+                    """ ;
+                ] ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "schema:endDate can't be before schema:startDate." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this sdo:startDate ?start ;
+                    sdo:endDate ?value .
+                BIND (IF(datatype(?start) = datatype(?value), STR(?start), SUBSTR(STR(?start), 1, 4)) AS ?startText)
+                BIND (IF(datatype(?start) = datatype(?value), STR(?value), SUBSTR(STR(?value), 1, 4)) AS ?endText)
+                FILTER (?endText < ?startText)
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner tern-org:hasRef ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-Value
+    a sh:NodeShape ;
+    rdfs:label "Value node" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path rdf:value ;
+        ] ,
+        [
+            sh:in (
+                tern:Text
+                tern:Integer
+                tern:Float
+                tern:Boolean
+                tern:Date
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "rdf:type must be tern:Text, tern:Integer, tern:Float, tern:Boolean, tern:Date or tern:IRI, and may add tern:Value." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:unit, as an IRI." ;
+            sh:name "unit" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:unit ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "rdf:value must match the class: tern:Text text, tern:Integer xsd:integer, tern:Float xsd:float or xsd:double, tern:Boolean xsd:boolean, tern:Date xsd:date, tern:IRI an IRI." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this a ?class ;
+                        rdf:value ?value .
+                    FILTER (
+                        (?class = tern:Text && !isLiteral(?value))
+                        || (?class = tern:Integer && (!isLiteral(?value) || datatype(?value) != xsd:integer))
+                        || (?class = tern:Float && (!isLiteral(?value) || !(datatype(?value) IN (xsd:float, xsd:double))))
+                        || (?class = tern:Boolean && (!isLiteral(?value) || datatype(?value) != xsd:boolean))
+                        || (?class = tern:Date && (!isLiteral(?value) || datatype(?value) != xsd:date))
+                        || (?class = tern:IRI && !isIRI(?value))
+                    )
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+                SELECT DISTINCT $this
+                WHERE {
+                    $this a ?first , ?second .
+                    FILTER (?first != tern:Value && ?second != tern:Value && STR(?first) < STR(?second))
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    FILTER NOT EXISTS {
+                        $this a ?class .
+                        FILTER (?class != tern:Value)
+                    }
+                }
+                """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        { ?record a tern:Site }
+                        UNION
+                        {
+                            ?record a tern:Platform ;
+                                tern:platformType ?type .
+                            FILTER (?type IN (
+                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                            ))
+                        }
+                    }
+                }
+                ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest)* ?owner .
+                ?owner sosa:hasResult|tern:hasValue ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-description
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 dcterms:description, as text." ;
+    sh:minCount 1 ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:description ;
+.
+
+vocab-shapes:SiteInstance-altLabel
+    a sh:PropertyShape ;
+    sh:message "skos:altLabel must be text." ;
+    sh:name "alternative label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:altLabel ;
+.
+
+vocab-shapes:SiteInstance-climateCode
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:climateCode, as text." ;
+    sh:name "climate code" ;
+    sh:nodeKind sh:Literal ;
+    sh:path tern:climateCode ;
+.
+
+vocab-shapes:SiteInstance-collaborator
+    a sh:PropertyShape ;
+    sh:name "collaborator" ;
+    sh:path tern:collaborator ;
+    sh:sparql vocab-shapes:SiteInstance-personOrOrganization ;
+.
+
+vocab-shapes:SiteInstance-contactPoint
+    a sh:PropertyShape ;
+    sh:message "At least 1 dcat:contactPoint." ;
+    sh:minCount 1 ;
+    sh:name "contact point" ;
+    sh:path dcat:contactPoint ;
+    sh:sparql vocab-shapes:SiteInstance-personOrOrganization ;
+.
+
+vocab-shapes:SiteInstance-created
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
+    sh:name "created" ;
+    sh:path dcterms:created ;
+.
+
+vocab-shapes:SiteInstance-creator
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:creator, as text." ;
+    sh:name "creator" ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:creator ;
+.
+
+vocab-shapes:SiteInstance-dataManager
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:dataManager must be a schema:Person." ;
+    sh:name "data manager" ;
+    sh:path tern:dataManager ;
+.
+
+vocab-shapes:SiteInstance-dateCommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 tern:dateCommissioned, as xsd:date." ;
+    sh:minCount 1 ;
+    sh:name "date commissioned" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:SiteInstance-dateDecommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:dateDecommissioned, as xsd:date." ;
+    sh:name "date decommissioned" ;
+    sh:path tern:dateDecommissioned ;
+.
+
+vocab-shapes:SiteInstance-dateOrder
+    a sh:PropertyShape ;
+    sh:lessThanOrEquals tern:dateDecommissioned ;
+    sh:message "tern:dateDecommissioned can't be before tern:dateCommissioned." ;
+    sh:name "date order" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:SiteInstance-funder
+    a sh:PropertyShape ;
+    sh:name "funder" ;
+    sh:path tern:funder ;
+    sh:sparql vocab-shapes:SiteInstance-personOrOrganization ;
+.
+
+vocab-shapes:SiteInstance-geometry
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 geo:hasGeometry: a point." ;
+    sh:minCount 1 ;
+    sh:name "location" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path geo:hasGeometry ;
+.
+
+vocab-shapes:SiteInstance-hasObservation
+    a sh:PropertyShape ;
+    sh:message "tern:hasObservation must be an observation node." ;
+    sh:name "site characteristic" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern:hasObservation ;
+    sh:sparql
+        [
+            sh:message "This observable property isn't allowed on a site or flux tower." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this $PATH ?observation .
+                ?observation sosa:observedProperty ?value .
+                FILTER (?value NOT IN (
+                    cv:ed2ebb7c-561a-4892-9662-3b3aaa9ec768,
+                    cv:cb2a4d5a-090c-431a-88fe-72afe197c35d,
+                    cv:eaa90e7f-7e44-47b1-af26-e5606b9e3cea,
+                    cv:192f71e8-09a5-44ea-9e39-941b3c42e88f,
+                    cv:f7114fc4-00a5-497a-9e82-0f365a04d984,
+                    cv:de3871f5-99e0-4665-b564-4c610bc62af7,
+                    cv:64c3cceb-8ad3-44c1-a37c-0b545fc1bb1d,
+                    cv:aa523f22-5809-4602-b309-bfa924c882b4,
+                    cv:c1920aed1295ee17a2aa05a9616e9b11d35e05b56f72ccc9a3748eb31c913551,
+                    cv:6bfe76a010ac8d68b6c7bfe80ca02d58ad3ac2c5b15d32a077cda796316267c5,
+                    cv:0935ec749194261fe2bc437610cfffab975010ec9d892b6de49dfe567cdbeed8,
+                    cv:ea001a27-3217-45c2-a7b5-96a104986def
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-hasRef
+    a sh:PropertyShape ;
+    sh:message "tern-org:hasRef must be a role node." ;
+    sh:name "role history" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern-org:hasRef ;
+.
+
+vocab-shapes:SiteInstance-historyNote
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 skos:historyNote, as text." ;
+    sh:name "history note" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:historyNote ;
+.
+
+vocab-shapes:SiteInstance-identifier
+    a sh:PropertyShape ;
+    sh:message "dcterms:identifier must be text." ;
+    sh:name "identifier" ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:identifier ;
+.
+
+vocab-shapes:SiteInstance-igbpCode
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:igbpCode, as text." ;
+    sh:name "IGBP code" ;
+    sh:nodeKind sh:Literal ;
+    sh:path tern:igbpCode ;
+.
+
+vocab-shapes:SiteInstance-isHostedBy
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:message "sosa:isHostedBy must be a tern:Platform." ;
+    sh:name "hosted by" ;
+    sh:path sosa:isHostedBy ;
+.
+
+vocab-shapes:SiteInstance-isManagedBy
+    a sh:PropertyShape ;
+    sh:name "managed by" ;
+    sh:path tern:isManagedBy ;
+    sh:sparql vocab-shapes:SiteInstance-personOrOrganization ;
+.
+
+vocab-shapes:SiteInstance-isReplacedBy
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:message "dcterms:isReplacedBy must be a tern:Platform." ;
+    sh:name "replaced by" ;
+    sh:path dcterms:isReplacedBy ;
+.
+
+vocab-shapes:SiteInstance-label
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 rdfs:label, as text." ;
+    sh:minCount 1 ;
+    sh:name "label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path rdfs:label ;
+.
+
+vocab-shapes:SiteInstance-modified
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:modified, as xsd:dateTime." ;
+    sh:name "modified" ;
+    sh:path dcterms:modified ;
+.
+
+vocab-shapes:SiteInstance-note
+    a sh:PropertyShape ;
+    sh:message "skos:note must be text." ;
+    sh:name "note" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:note ;
+.
+
+vocab-shapes:SiteInstance-owner
+    a sh:PropertyShape ;
+    sh:class sdo:Organization ;
+    sh:message "tern:owner must be a schema:Organization." ;
+    sh:name "owner" ;
+    sh:path tern:owner ;
+.
+
+vocab-shapes:SiteInstance-platformType
+    a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 tern:platformType, a skos:Concept." ;
+    sh:minCount 1 ;
+    sh:name "platform type" ;
+    sh:path tern:platformType ;
+    sh:sparql
+        [
+            sh:message "tern:platformType must be in the platform types scheme." ;
+            sh:prefixes vocab-shapes:platform-instances-sites ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this $PATH ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme cv:fff92d7d-a90e-4781-adc8-84a476f62541 }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:SiteInstance-principalInvestigator
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:principalInvestigator must be a schema:Person." ;
+    sh:name "principal investigator" ;
+    sh:path tern:principalInvestigator ;
+.
+
+vocab-shapes:SiteInstance-principalInvestigatorRecommended
+    a sh:PropertyShape ;
+    sh:message "Recommended: at least 1 tern:principalInvestigator." ;
+    sh:minCount 1 ;
+    sh:name "principal investigator (recommended)" ;
+    sh:path tern:principalInvestigator ;
+    sh:severity sh:Warning ;
+.
+
+vocab-shapes:SiteInstance-projectManager
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:projectManager must be a schema:Person." ;
+    sh:name "project manager" ;
+    sh:path tern:projectManager ;
+.
+
+vocab-shapes:SiteInstance-purpose
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:purpose, as text." ;
+    sh:name "purpose" ;
+    sh:nodeKind sh:Literal ;
+    sh:path tern:purpose ;
+.
+
+vocab-shapes:SiteInstance-replaces
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:message "dcterms:replaces must be a tern:Platform." ;
+    sh:name "replaces" ;
+    sh:path dcterms:replaces ;
+.
+
+vocab-shapes:SiteInstance-sfWithin
+    a sh:PropertyShape ;
+    sh:message "geo:sfWithin must be an IRI." ;
+    sh:name "within" ;
+    sh:nodeKind sh:IRI ;
+    sh:path geo:sfWithin ;
+.
+
+vocab-shapes:SiteInstance-technician
+    a sh:PropertyShape ;
+    sh:class sdo:Person ;
+    sh:message "tern:technician must be a schema:Person." ;
+    sh:name "technician" ;
+    sh:path tern:technician ;
+.
+
+vocab-shapes:SiteInstance-yearOrDate
+    a sh:SPARQLConstraint ;
+    sh:message "Must be a valid xsd:gYear (e.g. 2013) or xsd:date (e.g. 2013-01-01)." ;
+    sh:prefixes vocab-shapes:platform-instances-sites ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER (!(isLiteral(?value) && (
+                (datatype(?value) = xsd:gYear && REGEX(STR(?value), "^-?[0-9]{4}(Z|[+-][0-9]{2}:[0-9]{2})?$"))
+                || (datatype(?value) = xsd:date && REGEX(STR(?value), "^-?[0-9]{4}-[0-9]{2}-[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$"))
+            )))
+        }
+        """ ;
+.
+
+vocab-shapes:SiteInstance-personOrOrganization
+    a sh:SPARQLConstraint ;
+    sh:message "Each value must be a schema:Person or schema:Organization." ;
+    sh:prefixes vocab-shapes:platform-instances-sites ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER NOT EXISTS { ?value a sdo:Person }
+            FILTER NOT EXISTS { ?value a sdo:Organization }
+        }
+        """ ;
+.
+
+vocab-shapes:platform-instances-sites
+    a owl:Ontology ;
+    rdfs:label "Site instance shapes" ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
+    rdfs:comment "Validates a site: a tern:Site, or a platform with one of the site platform types." ;
+    owl:versionInfo "0.1.0" ;
+    sh:declare 
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/tern/"^^xsd:anyURI ;
+            sh:prefix "tern" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+            sh:prefix "sosa" ;
+        ] ,
+        [
+            sh:namespace "http://linked.data.gov.au/def/tern-cv/"^^xsd:anyURI ;
+            sh:prefix "cv" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ;
+        ] ,
+        [
+            sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ;
+            sh:prefix "geo" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/loc/"^^xsd:anyURI ;
+            sh:prefix "tern-loc" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+            sh:prefix "rdf" ;
+        ] ,
+        [
+            sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "sdo" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/ssn/"^^xsd:anyURI ;
+            sh:prefix "ssn" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/org/"^^xsd:anyURI ;
+            sh:prefix "tern-org" ;
+        ] ;
+.
