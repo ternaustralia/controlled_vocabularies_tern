@@ -1,0 +1,2075 @@
+PREFIX cv: <http://linked.data.gov.au/def/tern-cv/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sdo: <http://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX tern: <https://w3id.org/tern/ontologies/tern/>
+PREFIX tern-loc: <https://w3id.org/tern/ontologies/loc/>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+vocab-shapes:PhenocamInstance
+    a sh:NodeShape ;
+    rdfs:label "Phenocam" ;
+    rdfs:comment "An instrument whose instrument type is Phenocamera or a narrower concept." ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:message "A phenocam needs 1 schema:serialNumber." ;
+            sh:minCount 1 ;
+            sh:name "serial number (phenocams)" ;
+            sh:path sdo:serialNumber ;
+        ] ,
+        [
+            sh:message "A phenocam needs at least 1 tern:owner." ;
+            sh:minCount 1 ;
+            sh:name "owner (phenocams)" ;
+            sh:path tern:owner ;
+        ] ,
+        [
+            sh:message "A phenocam needs at least 1 ssn:hasDeployment." ;
+            sh:minCount 1 ;
+            sh:name "deployment (phenocams)" ;
+            sh:path ssn:hasDeployment ;
+        ] ,
+        [
+            sh:message "A phenocam needs 1 tern:dateCommissioned." ;
+            sh:minCount 1 ;
+            sh:name "date commissioned (phenocams)" ;
+            sh:path tern:dateCommissioned ;
+        ] ,
+        [
+            sh:message "A phenocam needs at least 1 tern:funder." ;
+            sh:minCount 1 ;
+            sh:name "funder (phenocams)" ;
+            sh:path tern:funder ;
+        ] ,
+        [
+            sh:message "A phenocam needs at least 1 prov:wasAssociatedWith: the site PI." ;
+            sh:minCount 1 ;
+            sh:name "site PI (phenocams)" ;
+            sh:path prov:wasAssociatedWith ;
+        ] ,
+        vocab-shapes:PhenocamInstance-altLabel ,
+        vocab-shapes:PhenocamInstance-contactPoint ,
+        vocab-shapes:PhenocamInstance-created ,
+        vocab-shapes:PhenocamInstance-dateCommissioned ,
+        vocab-shapes:PhenocamInstance-dateDecommissioned ,
+        vocab-shapes:PhenocamInstance-dateOrder ,
+        vocab-shapes:PhenocamInstance-exactMatch ,
+        vocab-shapes:PhenocamInstance-funder ,
+        vocab-shapes:PhenocamInstance-hasCalibration ,
+        vocab-shapes:PhenocamInstance-hasChangeEvent ,
+        vocab-shapes:PhenocamInstance-hasDeployment ,
+        vocab-shapes:PhenocamInstance-isHostedBy ,
+        vocab-shapes:PhenocamInstance-label ,
+        vocab-shapes:PhenocamInstance-modified ,
+        vocab-shapes:PhenocamInstance-owner ,
+        vocab-shapes:PhenocamInstance-scopeNote ,
+        vocab-shapes:PhenocamInstance-serialNumber ,
+        vocab-shapes:PhenocamInstance-source ,
+        vocab-shapes:PhenocamInstance-systemType ,
+        vocab-shapes:PhenocamInstance-type ,
+        vocab-shapes:PhenocamInstance-wasAssociatedWith ;
+    sh:sparql
+        vocab-shapes:PhenocamInstance-deploymentEvent ,
+        vocab-shapes:PhenocamInstance-deploymentEventTime ,
+        vocab-shapes:PhenocamInstance-eventOwnDeployment ,
+        vocab-shapes:PhenocamInstance-oneDeploymentEvent ,
+        vocab-shapes:PhenocamInstance-oneOpenDeployment ,
+        vocab-shapes:PhenocamInstance-oneRetirementEvent ,
+        vocab-shapes:PhenocamInstance-openDeploymentHost ,
+        vocab-shapes:PhenocamInstance-retirementEvent ,
+        vocab-shapes:PhenocamInstance-retirementEventDate ,
+        vocab-shapes:PhenocamInstance-retirementNeedsDate ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a tern:Sensor ;
+                    tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-Attribute
+    a sh:NodeShape ;
+    rdfs:label "Attribute" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:in (
+                tern:Attribute
+            ) ;
+            sh:message "rdf:type must be tern:Attribute only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:hasSimpleValue." ;
+            sh:minCount 1 ;
+            sh:name "simple value" ;
+            sh:path tern:hasSimpleValue ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:attribute, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "attribute" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:attribute ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:hasValue: a value node." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasValue ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "tern:hasSimpleValue must equal the value node's rdf:value." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this tern:hasSimpleValue ?value ;
+                    tern:hasValue ?node .
+                FILTER NOT EXISTS { ?node rdf:value ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeCategorical
+    a sh:NodeShape ;
+    rdfs:label "Attribute: a concept from its collection" ;
+    sh:property 
+        [
+            sh:in (
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:IRI." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "The value must be in the attribute's collection." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                { $this tern:attribute cv:098fab0f-34cd-420a-a185-604e9f619596 . BIND (cv:e6079fc9-098e-4a62-b82f-a776ed807023 AS ?collection) }
+                UNION { $this tern:attribute cv:a5034efd-309d-4baf-9d72-0823a0f7fb9d . BIND (cv:28844af9-6792-4117-bf46-3c0a4c3fe159 AS ?collection) }
+                UNION { $this tern:attribute cv:f4b8ca12-8e1e-46e7-80a6-69f395d885d9 . BIND (cv:021cc0b4-bc72-46b9-9fc0-f758bcf98757 AS ?collection) }
+                UNION { $this tern:attribute cv:e1e0845a-0984-45aa-b81e-fdd189396322 . BIND (cv:094fd902-8d5b-4953-b9ee-0bc476689cbd AS ?collection) }
+                UNION { $this tern:attribute cv:067d68ca-d223-4fb9-b784-d1baa6015726 . BIND (cv:1a14b939-4a1d-4133-9f09-dd76d49889d8 AS ?collection) }
+                UNION { $this tern:attribute cv:7e736994-785c-48f5-a3be-44e572ea9fdc . BIND (cv:ea053d3b-b77c-4599-a8b6-d5d5e3bacd1c AS ?collection) }
+                $this tern:hasValue/rdf:value ?value .
+                FILTER NOT EXISTS { ?collection skos:member ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:098fab0f-34cd-420a-a185-604e9f619596,
+                    cv:a5034efd-309d-4baf-9d72-0823a0f7fb9d,
+                    cv:f4b8ca12-8e1e-46e7-80a6-69f395d885d9,
+                    cv:e1e0845a-0984-45aa-b81e-fdd189396322,
+                    cv:067d68ca-d223-4fb9-b784-d1baa6015726,
+                    cv:7e736994-785c-48f5-a3be-44e572ea9fdc
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeClockTime
+    a sh:NodeShape ;
+    rdfs:label "Attribute: a time of day, HH:MM" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:message "The value must be a time of day as HH:MM, e.g. 06:30." ;
+            sh:name "format" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+            sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:b6daf02f-6871-4dc4-afe5-23bfa5870dc6,
+                    cv:43fede9f-6375-40fe-a76a-e0038869cebb
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeDate
+    a sh:NodeShape ;
+    rdfs:label "Attribute: a date, no unit" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Date
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Date." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:558dbd5d-f083-44ed-a586-6112115ba20e .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeDatum
+    a sh:NodeShape ;
+    rdfs:label "Attribute: geodetic datum, text or IRI, no unit" ;
+    sh:property 
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Text
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text or tern:IRI." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:639a419a-3918-43b6-a7af-26799c19a9bd .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeHeading
+    a sh:NodeShape ;
+    rdfs:label "Attribute: camera heading" ;
+    sh:property 
+        [
+            sh:maxInclusive 360 ;
+            sh:message "The value must be from 0 to 360." ;
+            sh:minInclusive 0 ;
+            sh:name "range" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Float." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:DEG
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The value needs tern:unit unit:DEG." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:feb11abc-263f-48f7-847f-d0149babad73 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeInterval
+    a sh:NodeShape ;
+    rdfs:label "Attribute: image capture interval" ;
+    sh:property 
+        [
+            sh:message "The value must be 1 or more." ;
+            sh:minInclusive 1 ;
+            sh:name "range" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Integer
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Integer." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:MIN
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The value needs tern:unit unit:MIN." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:04a85424-733b-42f1-95cc-6a105e0ece90 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeMetres
+    a sh:NodeShape ;
+    rdfs:label "Attribute: Float in metres, 0 or more" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Float." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:M
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The value needs tern:unit unit:M." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:message "The value must be 0 or more." ;
+            sh:minInclusive 0 ;
+            sh:name "range" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:b273bb40-3ac5-4aa2-94f4-b33a6f9e56d0,
+                    cv:0a3ac195-230a-4bfa-b9ba-788502ac2921
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributePercent
+    a sh:NodeShape ;
+    rdfs:label "Attribute: Float percentage" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Float." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxInclusive 100 ;
+            sh:message "The value must be from 0 to 100." ;
+            sh:minInclusive 0 ;
+            sh:name "range" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:PERCENT
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The value needs tern:unit unit:PERCENT." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:e08ed6bc-fdca-4f55-9c8f-075b426d496f,
+                    cv:dfe85254-f3a3-48ac-b06d-48f9eff29ccf
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeResolution
+    a sh:NodeShape ;
+    rdfs:label "Attribute: image resolution, WIDTHxHEIGHT" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:message "The value must be WIDTHxHEIGHT in pixels, e.g. 1296x960." ;
+            sh:name "format" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+            sh:pattern "^[1-9][0-9]*x[1-9][0-9]*$" ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:c9cb5ae6-4a58-48e1-b945-68a9dcd30c6f .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeText
+    a sh:NodeShape ;
+    rdfs:label "Attribute: text, no unit" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute ?concept .
+                FILTER (?concept IN (
+                    cv:c5f237d8-8e9d-4478-960c-10a1b167627a,
+                    cv:31893d65-f264-4bd0-9b50-c0b2d37f3437,
+                    cv:d13f1d47-1b39-4615-92ed-dcc6c16ec497
+                ))
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeTilt
+    a sh:NodeShape ;
+    rdfs:label "Attribute: camera tilt" ;
+    sh:property 
+        [
+            sh:maxInclusive 0 ;
+            sh:message "The value must be from -90 to 0 (zenith angle minus 90)." ;
+            sh:minInclusive -90 ;
+            sh:name "range" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+        ] ,
+        [
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Float." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:in (
+                unit:DEG
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "The value needs tern:unit unit:DEG." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:3f4f0980-df1e-4c09-abca-9ba364c4e934 .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-AttributeTimeZone
+    a sh:NodeShape ;
+    rdfs:label "Attribute: time zone offset, ±HH:MM" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ,
+        [
+            sh:message "The value must be an offset from UTC as ±HH:MM, e.g. +10:00." ;
+            sh:name "format" ;
+            sh:path (
+                tern:hasValue
+                rdf:value
+            ) ;
+            sh:pattern "^[+-](0[0-9]|1[0-4]):[0-5][0-9]$" ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:bdf99310-e9b6-410d-b4b2-83b919ce293a .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-Calibration
+    a sh:NodeShape ;
+    rdfs:label "Calibration" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:message "tern:calibratesProperty must be an IRI." ;
+            sh:name "property calibrated" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:calibratesProperty ;
+        ] ,
+        [
+            sh:in (
+                tern:Calibration
+            ) ;
+            sh:message "rdf:type must be tern:Calibration only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:description ;
+        ] ,
+        [
+            sh:message "tern:verifiesCapability must be an IRI." ;
+            sh:name "capability verified" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:verifiesCapability ;
+        ] ,
+        [
+            sh:name "calibrated by" ;
+            sh:path tern:calibratedBy ;
+            sh:sparql vocab-shapes:PhenocamInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:lessThanOrEquals prov:endedAtTime ;
+            sh:message "prov:endedAtTime can't be before prov:startedAtTime." ;
+            sh:name "time order" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:message "Recommended: at least 1 tern:calibratedBy." ;
+            sh:minCount 1 ;
+            sh:name "calibrated by (recommended)" ;
+            sh:path tern:calibratedBy ;
+            sh:severity sh:Warning ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 prov:endedAtTime, as xsd:dateTime." ;
+            sh:name "end" ;
+            sh:path prov:endedAtTime ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:calibrationOffset: a value node." ;
+            sh:name "offset" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:calibrationOffset ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 prov:startedAtTime, as xsd:dateTime." ;
+            sh:minCount 1 ;
+            sh:name "start" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:calibrationActualResult: a value node." ;
+            sh:name "actual result" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:calibrationActualResult ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:calibrationReferenceResult: a value node." ;
+            sh:name "reference result" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:calibrationReferenceResult ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 sosa:usedProcedure, as text." ;
+            sh:minCount 1 ;
+            sh:name "method" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sosa:usedProcedure ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasCalibration ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-CalibrationResult
+    a sh:NodeShape ;
+    rdfs:label "Calibration result" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path rdf:value ;
+            sh:sparql
+                [
+                    sh:message "rdf:value must be an xsd:float or xsd:double." ;
+                    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER (!isLiteral(?value) || !(datatype(?value) IN (xsd:float, xsd:double)))
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:hasValue tern:Float ;
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "rdf:type must be tern:Float, and may add tern:Value." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:unit, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:unit ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-ChangeEvent
+    a sh:NodeShape ;
+    rdfs:label "Change event" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:name "by" ;
+            sh:path prov:wasAssociatedWith ;
+            sh:sparql vocab-shapes:PhenocamInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 rdfs:label, as text." ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:description ;
+        ] ,
+        [
+            sh:in (
+                cv:930a169a-c57d-41a1-8338-2caa97be1989
+                cv:1e8f3f84-6d58-4888-81f0-0241c2059624
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 dcterms:type: 'deployment' or 'retirement', from the instrument change event types." ;
+            sh:minCount 1 ;
+            sh:name "event type" ;
+            sh:path dcterms:type ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 prov:atTime, as xsd:dateTime." ;
+            sh:minCount 1 ;
+            sh:name "time" ;
+            sh:path prov:atTime ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:deployment, as an IRI." ;
+            sh:name "deployment" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:deployment ;
+        ] ,
+        [
+            sh:hasValue org:ChangeEvent ;
+            sh:in (
+                org:ChangeEvent
+                prov:Activity
+            ) ;
+            sh:message "rdf:type must be org:ChangeEvent, and may add prov:Activity." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "A 'deployment' change event needs a tern:deployment." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT $this
+            WHERE {
+                $this dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 .
+                FILTER NOT EXISTS { $this tern:deployment ?deployment }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasChangeEvent ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-Deployment
+    a sh:NodeShape ;
+    rdfs:label "Deployment" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:description ;
+        ] ,
+        [
+            sh:name "set up by" ;
+            sh:path prov:wasAssociatedWith ;
+            sh:sparql vocab-shapes:PhenocamInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:class tern:Platform ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 ssn:deployedOnPlatform, a tern:Platform." ;
+            sh:minCount 1 ;
+            sh:name "deployed on platform" ;
+            sh:path ssn:deployedOnPlatform ;
+        ] ,
+        [
+            sh:in (
+                tern:Deployment
+            ) ;
+            sh:message "rdf:type must be tern:Deployment only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:lessThanOrEquals prov:endedAtTime ;
+            sh:message "prov:endedAtTime can't be before prov:startedAtTime." ;
+            sh:name "time order" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:message "dcterms:identifier must be text." ;
+            sh:name "deployment ID" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:identifier ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 prov:endedAtTime, as xsd:dateTime." ;
+            sh:name "end" ;
+            sh:path prov:endedAtTime ;
+        ] ,
+        [
+            sh:message "sosa:usedProcedure must be text." ;
+            sh:name "method" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sosa:usedProcedure ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 prov:startedAtTime, as xsd:dateTime." ;
+            sh:minCount 1 ;
+            sh:name "start" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:message "tern:hasAttribute must be an attribute node." ;
+            sh:name "attribute" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasAttribute ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 geo:hasGeometry: a point." ;
+            sh:name "location" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path geo:hasGeometry ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 ssn:deployedSystem, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "deployed system" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ssn:deployedSystem ;
+            sh:sparql
+                [
+                    sh:message "ssn:deployedSystem must be the instrument that has this deployment." ;
+                    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value ssn:hasDeployment $this }
+                    }
+                    """ ;
+                ] ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner ssn:hasDeployment ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-PhenocamDeployment
+    a sh:NodeShape ;
+    rdfs:label "Phenocam deployment" ;
+    sh:property 
+        [
+            sh:message "Recommended: at least 1 prov:wasAssociatedWith: who set it up." ;
+            sh:minCount 1 ;
+            sh:name "set up by (recommended)" ;
+            sh:path prov:wasAssociatedWith ;
+            sh:severity sh:Warning ;
+        ] ,
+        [
+            sh:message "A phenocam deployment needs 1 geo:hasGeometry: a point." ;
+            sh:minCount 1 ;
+            sh:name "location (phenocams)" ;
+            sh:path geo:hasGeometry ;
+        ] ,
+        [
+            sh:name "attribute" ;
+            sh:path tern:hasAttribute ;
+            sh:sparql
+                [
+                    sh:message "This attribute isn't allowed on a phenocam deployment." ;
+                    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?attribute .
+                        ?attribute tern:attribute ?value .
+                        FILTER (?value NOT IN (
+                            cv:098fab0f-34cd-420a-a185-604e9f619596,
+                            cv:a5034efd-309d-4baf-9d72-0823a0f7fb9d,
+                            cv:f4b8ca12-8e1e-46e7-80a6-69f395d885d9,
+                            cv:639a419a-3918-43b6-a7af-26799c19a9bd,
+                            cv:b273bb40-3ac5-4aa2-94f4-b33a6f9e56d0,
+                            cv:feb11abc-263f-48f7-847f-d0149babad73,
+                            cv:3f4f0980-df1e-4c09-abca-9ba364c4e934,
+                            cv:04a85424-733b-42f1-95cc-6a105e0ece90,
+                            cv:b6daf02f-6871-4dc4-afe5-23bfa5870dc6,
+                            cv:43fede9f-6375-40fe-a76a-e0038869cebb,
+                            cv:bdf99310-e9b6-410d-b4b2-83b919ce293a,
+                            cv:e1e0845a-0984-45aa-b81e-fdd189396322,
+                            cv:0a3ac195-230a-4bfa-b9ba-788502ac2921,
+                            cv:c5f237d8-8e9d-4478-960c-10a1b167627a,
+                            cv:c9cb5ae6-4a58-48e1-b945-68a9dcd30c6f,
+                            cv:31893d65-f264-4bd0-9b50-c0b2d37f3437,
+                            cv:067d68ca-d223-4fb9-b784-d1baa6015726,
+                            cv:7e736994-785c-48f5-a3be-44e572ea9fdc,
+                            cv:558dbd5d-f083-44ed-a586-6112115ba20e,
+                            cv:e08ed6bc-fdca-4f55-9c8f-075b426d496f,
+                            cv:dfe85254-f3a3-48ac-b06d-48f9eff29ccf,
+                            cv:d13f1d47-1b39-4615-92ed-dcc6c16ec497
+                        ))
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:message "A phenocam deployment needs at least 1 dcterms:identifier: the FOV ID." ;
+            sh:minCount 1 ;
+            sh:name "FOV ID" ;
+            sh:path dcterms:identifier ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "A decommissioned deployment needs a prov:endedAtTime." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    $this tern:hasAttribute ?attribute .
+                    ?attribute tern:attribute cv:098fab0f-34cd-420a-a185-604e9f619596 ;
+                        tern:hasSimpleValue cv:bcff6165-fd4f-4550-addd-88fb86abb54c .
+                    FILTER NOT EXISTS { $this prov:endedAtTime ?end }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "The daily capture end time must be after the start time." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this tern:hasAttribute ?start , ?end .
+                    ?start tern:attribute cv:b6daf02f-6871-4dc4-afe5-23bfa5870dc6 ;
+                        tern:hasSimpleValue ?startTime .
+                    ?end tern:attribute cv:43fede9f-6375-40fe-a76a-e0038869cebb ;
+                        tern:hasSimpleValue ?value .
+                    FILTER (STR(?value) <= STR(?startTime))
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "A required deployment attribute is missing." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    { BIND (cv:098fab0f-34cd-420a-a185-604e9f619596 AS ?value) }
+                    UNION { BIND (cv:a5034efd-309d-4baf-9d72-0823a0f7fb9d AS ?value) }
+                    UNION { BIND (cv:f4b8ca12-8e1e-46e7-80a6-69f395d885d9 AS ?value) }
+                    UNION { BIND (cv:639a419a-3918-43b6-a7af-26799c19a9bd AS ?value) }
+                    UNION { BIND (cv:b273bb40-3ac5-4aa2-94f4-b33a6f9e56d0 AS ?value) }
+                    UNION { BIND (cv:feb11abc-263f-48f7-847f-d0149babad73 AS ?value) }
+                    UNION { BIND (cv:3f4f0980-df1e-4c09-abca-9ba364c4e934 AS ?value) }
+                    UNION { BIND (cv:04a85424-733b-42f1-95cc-6a105e0ece90 AS ?value) }
+                    UNION { BIND (cv:b6daf02f-6871-4dc4-afe5-23bfa5870dc6 AS ?value) }
+                    UNION { BIND (cv:43fede9f-6375-40fe-a76a-e0038869cebb AS ?value) }
+                    UNION { BIND (cv:bdf99310-e9b6-410d-b4b2-83b919ce293a AS ?value) }
+                    FILTER NOT EXISTS {
+                        $this tern:hasAttribute ?attribute .
+                        ?attribute tern:attribute ?value .
+                    }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "The FOV flux tower footprint is only for a deployment on a flux tower." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this tern:hasAttribute ?attribute ;
+                        ssn:deployedOnPlatform ?value .
+                    ?attribute tern:attribute cv:dfe85254-f3a3-48ac-b06d-48f9eff29ccf .
+                    FILTER NOT EXISTS { ?value tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "At most 1 attribute for each concept." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT DISTINCT $this ?value
+                WHERE {
+                    $this tern:hasAttribute ?first , ?second .
+                    ?first tern:attribute ?value .
+                    ?second tern:attribute ?value .
+                    FILTER (?first != ?second)
+                }
+                """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner ssn:hasDeployment ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-PhenocamDeploymentRecommended
+    a sh:NodeShape ;
+    rdfs:label "Phenocam deployment: recommended attributes" ;
+    sh:severity sh:Warning ;
+    sh:sparql
+        [
+            sh:message "Recommended: this deployment attribute." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                { BIND (cv:e1e0845a-0984-45aa-b81e-fdd189396322 AS ?value) }
+                UNION { BIND (cv:0a3ac195-230a-4bfa-b9ba-788502ac2921 AS ?value) }
+                UNION { BIND (cv:c5f237d8-8e9d-4478-960c-10a1b167627a AS ?value) }
+                UNION { BIND (cv:c9cb5ae6-4a58-48e1-b945-68a9dcd30c6f AS ?value) }
+                UNION { BIND (cv:31893d65-f264-4bd0-9b50-c0b2d37f3437 AS ?value) }
+                UNION { BIND (cv:067d68ca-d223-4fb9-b784-d1baa6015726 AS ?value) }
+                UNION { BIND (cv:7e736994-785c-48f5-a3be-44e572ea9fdc AS ?value) }
+                UNION { BIND (cv:558dbd5d-f083-44ed-a586-6112115ba20e AS ?value) }
+                FILTER NOT EXISTS {
+                    $this tern:hasAttribute ?attribute .
+                    ?attribute tern:attribute ?value .
+                }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner ssn:hasDeployment ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-Point
+    a sh:NodeShape ;
+    rdfs:label "Location point" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-loc:elevation, as xsd:decimal." ;
+            sh:name "elevation" ;
+            sh:path tern-loc:elevation ;
+        ] ,
+        [
+            sh:in (
+                tern-loc:Point
+                geo:Geometry
+            ) ;
+            sh:message "rdf:type must be tern-loc:Point or geo:Geometry." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:datatype geo:wktLiteral ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 geo:asWKT, as geo:wktLiteral." ;
+            sh:minCount 1 ;
+            sh:name "WKT" ;
+            sh:path geo:asWKT ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 90 ;
+            sh:message "Exactly 1 wgs84:lat: an xsd:decimal from -90 to 90." ;
+            sh:minCount 1 ;
+            sh:minInclusive -90 ;
+            sh:name "latitude" ;
+            sh:path wgs84:lat ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 180 ;
+            sh:message "Exactly 1 wgs84:long: an xsd:decimal from -180 to 180." ;
+            sh:minCount 1 ;
+            sh:minInclusive -180 ;
+            sh:name "longitude" ;
+            sh:path wgs84:long ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner geo:hasGeometry ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-Value
+    a sh:NodeShape ;
+    rdfs:label "Value node" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path rdf:value ;
+        ] ,
+        [
+            sh:in (
+                tern:Text
+                tern:Integer
+                tern:Float
+                tern:Boolean
+                tern:Date
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "rdf:type must be tern:Text, tern:Integer, tern:Float, tern:Boolean, tern:Date or tern:IRI, and may add tern:Value." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:unit, as an IRI." ;
+            sh:name "unit" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:unit ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    FILTER NOT EXISTS {
+                        $this a ?class .
+                        FILTER (?class != tern:Value)
+                    }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "rdf:value must match the class: tern:Text text, tern:Integer xsd:integer, tern:Float xsd:float or xsd:double, tern:Boolean xsd:boolean, tern:Date xsd:date, tern:IRI an IRI." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this a ?class ;
+                        rdf:value ?value .
+                    FILTER (
+                        (?class = tern:Text && !isLiteral(?value))
+                        || (?class = tern:Integer && (!isLiteral(?value) || datatype(?value) != xsd:integer))
+                        || (?class = tern:Float && (!isLiteral(?value) || !(datatype(?value) IN (xsd:float, xsd:double))))
+                        || (?class = tern:Boolean && (!isLiteral(?value) || datatype(?value) != xsd:boolean))
+                        || (?class = tern:Date && (!isLiteral(?value) || datatype(?value) != xsd:date))
+                        || (?class = tern:IRI && !isIRI(?value))
+                    )
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+                SELECT DISTINCT $this
+                WHERE {
+                    $this a ?first , ?second .
+                    FILTER (?first != tern:Value && ?second != tern:Value && STR(?first) < STR(?second))
+                }
+                """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor ;
+                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner sosa:hasResult|tern:hasValue ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-altLabel
+    a sh:PropertyShape ;
+    sh:message "skos:altLabel must be text." ;
+    sh:name "alternative label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:altLabel ;
+.
+
+vocab-shapes:PhenocamInstance-contactPoint
+    a sh:PropertyShape ;
+    sh:name "contact point" ;
+    sh:path dcat:contactPoint ;
+    sh:sparql vocab-shapes:PhenocamInstance-personOrOrganization ;
+.
+
+vocab-shapes:PhenocamInstance-created
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
+    sh:name "created" ;
+    sh:path dcterms:created ;
+.
+
+vocab-shapes:PhenocamInstance-dateCommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:dateCommissioned, as xsd:date." ;
+    sh:name "date commissioned" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:PhenocamInstance-dateDecommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:dateDecommissioned, as xsd:date." ;
+    sh:name "date decommissioned" ;
+    sh:path tern:dateDecommissioned ;
+.
+
+vocab-shapes:PhenocamInstance-dateOrder
+    a sh:PropertyShape ;
+    sh:lessThanOrEquals tern:dateDecommissioned ;
+    sh:message "tern:dateDecommissioned can't be before tern:dateCommissioned." ;
+    sh:name "date order" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:PhenocamInstance-deploymentEvent
+    a sh:SPARQLConstraint ;
+    sh:message "Each deployment needs a 'deployment' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this ssn:hasDeployment ?value .
+            FILTER NOT EXISTS {
+                $this tern:hasChangeEvent ?event .
+                ?event dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                    tern:deployment ?value .
+            }
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-deploymentEventTime
+    a sh:SPARQLConstraint ;
+    sh:message "A 'deployment' change event's prov:atTime must be its deployment's prov:startedAtTime." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?value .
+            ?value dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                tern:deployment ?deployment ;
+                prov:atTime ?time .
+            ?deployment prov:startedAtTime ?start .
+            FILTER (?time != ?start)
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-eventOwnDeployment
+    a sh:SPARQLConstraint ;
+    sh:message "A change event's tern:deployment must be one of the instrument's own deployments." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?event .
+            ?event tern:deployment ?value .
+            FILTER NOT EXISTS { $this ssn:hasDeployment ?value }
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-exactMatch
+    a sh:PropertyShape ;
+    sh:message "skos:exactMatch must be an IRI." ;
+    sh:name "exact match" ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:exactMatch ;
+.
+
+vocab-shapes:PhenocamInstance-funder
+    a sh:PropertyShape ;
+    sh:name "funder" ;
+    sh:path tern:funder ;
+    sh:sparql vocab-shapes:PhenocamInstance-personOrOrganization ;
+.
+
+vocab-shapes:PhenocamInstance-hasCalibration
+    a sh:PropertyShape ;
+    sh:message "tern:hasCalibration must be a calibration node." ;
+    sh:name "calibration" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern:hasCalibration ;
+.
+
+vocab-shapes:PhenocamInstance-hasChangeEvent
+    a sh:PropertyShape ;
+    sh:message "tern:hasChangeEvent must be a change event node." ;
+    sh:name "change event" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern:hasChangeEvent ;
+.
+
+vocab-shapes:PhenocamInstance-hasDeployment
+    a sh:PropertyShape ;
+    sh:message "ssn:hasDeployment must be a deployment node." ;
+    sh:name "deployment" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path ssn:hasDeployment ;
+.
+
+vocab-shapes:PhenocamInstance-isHostedBy
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 sosa:isHostedBy, a tern:Platform." ;
+    sh:minCount 1 ;
+    sh:name "hosted by" ;
+    sh:path sosa:isHostedBy ;
+.
+
+vocab-shapes:PhenocamInstance-label
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 rdfs:label, as text." ;
+    sh:minCount 1 ;
+    sh:name "label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path rdfs:label ;
+.
+
+vocab-shapes:PhenocamInstance-modified
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:modified, as xsd:dateTime." ;
+    sh:name "modified" ;
+    sh:path dcterms:modified ;
+.
+
+vocab-shapes:PhenocamInstance-oneDeploymentEvent
+    a sh:SPARQLConstraint ;
+    sh:message "Each deployment has at most 1 'deployment' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT DISTINCT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?first , ?second .
+            ?first dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                tern:deployment ?value .
+            ?second dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                tern:deployment ?value .
+            FILTER (?first != ?second)
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-oneOpenDeployment
+    a sh:SPARQLConstraint ;
+    sh:message "At most 1 deployment without prov:endedAtTime." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT DISTINCT $this
+        WHERE {
+            $this ssn:hasDeployment ?first , ?second .
+            FILTER (?first != ?second)
+            FILTER NOT EXISTS { ?first prov:endedAtTime ?firstEnd }
+            FILTER NOT EXISTS { ?second prov:endedAtTime ?secondEnd }
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-oneRetirementEvent
+    a sh:SPARQLConstraint ;
+    sh:message "At most 1 'retirement' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT DISTINCT $this
+        WHERE {
+            $this tern:hasChangeEvent ?first , ?second .
+            ?first dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            ?second dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            FILTER (?first != ?second)
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-openDeploymentHost
+    a sh:SPARQLConstraint ;
+    sh:message "The open deployment's ssn:deployedOnPlatform must be the instrument's sosa:isHostedBy." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this ssn:hasDeployment ?deployment .
+            ?deployment ssn:deployedOnPlatform ?value .
+            FILTER NOT EXISTS { ?deployment prov:endedAtTime ?end }
+            FILTER NOT EXISTS { $this sosa:isHostedBy ?value }
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-owner
+    a sh:PropertyShape ;
+    sh:class sdo:Organization ;
+    sh:message "tern:owner must be a schema:Organization." ;
+    sh:name "owner" ;
+    sh:path tern:owner ;
+.
+
+vocab-shapes:PhenocamInstance-retirementEvent
+    a sh:SPARQLConstraint ;
+    sh:message "A tern:dateDecommissioned needs a 'retirement' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:dateDecommissioned ?value .
+            FILTER NOT EXISTS {
+                $this tern:hasChangeEvent ?event .
+                ?event dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            }
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-retirementEventDate
+    a sh:SPARQLConstraint ;
+    sh:message "The 'retirement' change event's prov:atTime must be on the tern:dateDecommissioned." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:dateDecommissioned ?date ;
+                tern:hasChangeEvent ?value .
+            ?value dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 ;
+                prov:atTime ?time .
+            FILTER (SUBSTR(STR(?time), 1, 10) != STR(?date))
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-retirementNeedsDate
+    a sh:SPARQLConstraint ;
+    sh:message "A 'retirement' change event needs a tern:dateDecommissioned." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?value .
+            ?value dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            FILTER NOT EXISTS { $this tern:dateDecommissioned ?date }
+        }
+        """ ;
+.
+
+vocab-shapes:PhenocamInstance-scopeNote
+    a sh:PropertyShape ;
+    sh:message "skos:scopeNote must be text." ;
+    sh:name "scope note" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:scopeNote ;
+.
+
+vocab-shapes:PhenocamInstance-serialNumber
+    a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 schema:serialNumber, as xsd:string." ;
+    sh:name "serial number" ;
+    sh:path sdo:serialNumber ;
+.
+
+vocab-shapes:PhenocamInstance-source
+    a sh:PropertyShape ;
+    sh:message "dcterms:source must be an IRI." ;
+    sh:name "source" ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:source ;
+.
+
+vocab-shapes:PhenocamInstance-systemType
+    a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 tern:systemType, a skos:Concept." ;
+    sh:minCount 1 ;
+    sh:name "instrument type" ;
+    sh:path tern:systemType ;
+    sh:sparql
+        [
+            sh:message "tern:systemType must be in the instrument types scheme." ;
+            sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this $PATH ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme cv:a3088b5c-622d-4e25-8a75-4c4961b0dfe8 }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:PhenocamInstance-type
+    a sh:PropertyShape ;
+    sh:in (
+        tern:Sensor
+    ) ;
+    sh:message "rdf:type must be tern:Sensor only." ;
+    sh:minCount 1 ;
+    sh:name "type" ;
+    sh:path rdf:type ;
+.
+
+vocab-shapes:PhenocamInstance-wasAssociatedWith
+    a sh:PropertyShape ;
+    sh:name "associated with" ;
+    sh:path prov:wasAssociatedWith ;
+    sh:sparql vocab-shapes:PhenocamInstance-personOrOrganization ;
+.
+
+vocab-shapes:PhenocamInstance-personOrOrganization
+    a sh:SPARQLConstraint ;
+    sh:message "Each value must be a schema:Person or schema:Organization." ;
+    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER NOT EXISTS { ?value a sdo:Person }
+            FILTER NOT EXISTS { ?value a sdo:Organization }
+        }
+        """ ;
+.
+
+vocab-shapes:instrument-instances-phenocams
+    a owl:Ontology ;
+    rdfs:label "Phenocam instance shapes" ;
+    dcterms:modified "2026-12-16"^^xsd:date ;
+    rdfs:comment "Validates a phenocam: an instrument whose instrument type is Phenocamera or a narrower concept." ;
+    owl:versionInfo "0.1.0" ;
+    sh:declare 
+        [
+            sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ;
+        ] ,
+        [
+            sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ;
+            sh:prefix "geo" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+            sh:prefix "rdf" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI ;
+            sh:prefix "org" ;
+        ] ,
+        [
+            sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "sdo" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/ssn/"^^xsd:anyURI ;
+            sh:prefix "ssn" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/tern/"^^xsd:anyURI ;
+            sh:prefix "tern" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+            sh:prefix "sosa" ;
+        ] ,
+        [
+            sh:namespace "http://linked.data.gov.au/def/tern-cv/"^^xsd:anyURI ;
+            sh:prefix "cv" ;
+        ] ,
+        [
+            sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+            sh:prefix "dcterms" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ;
+        ] ;
+.

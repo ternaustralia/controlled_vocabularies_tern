@@ -1,192 +1,100 @@
+PREFIX cv: <http://linked.data.gov.au/def/tern-cv/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX org: <http://www.w3.org/ns/org#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX schema1: <http://schema.org/>
+PREFIX sdo: <http://schema.org/>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX sosa: <http://www.w3.org/ns/sosa/>
 PREFIX ssn: <http://www.w3.org/ns/ssn/>
 PREFIX tern: <https://w3id.org/tern/ontologies/tern/>
+PREFIX tern-loc: <https://w3id.org/tern/ontologies/loc/>
 PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 vocab-shapes:InstrumentInstance
     a sh:NodeShape ;
-    rdfs:label "Instrument instance" ;
-    sh:message "At least 1 label: rdfs:label, skos:prefLabel or schema:name." ;
-    sh:or (
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:nodeKind sh:Literal ;
-                    sh:path rdfs:label ;
-                ] ;
-        ]
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:nodeKind sh:Literal ;
-                    sh:path skos:prefLabel ;
-                ] ;
-        ]
-        
-        [
-            sh:property
-                [
-                    sh:minCount 1 ;
-                    sh:nodeKind sh:Literal ;
-                    sh:path schema1:name ;
-                ] ;
-        ]
-    ) ;
-    sh:property 
-        [
-            sh:maxCount 1 ;
-            sh:message "At most 1 dcterms:identifier, as a literal." ;
-            sh:name "identifier" ;
-            sh:nodeKind sh:Literal ;
-            sh:path dcterms:identifier ;
-        ] ,
-        [
-            sh:message "Each ssn:hasDeployment needs at least 1 ssn:deployedSystem, at most 1 ssn:deployedOnPlatform, and at most 1 start and end time." ;
-            sh:name "deployment" ;
-            sh:node vocab-shapes:InstrumentInstance-Deployment ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path ssn:hasDeployment ;
-        ] ,
-        [
-            sh:maxCount 1 ;
-            sh:message "At most 1 schema:serialNumber, as a literal." ;
-            sh:name "serial number" ;
-            sh:nodeKind sh:Literal ;
-            sh:path schema1:serialNumber ;
-        ] ,
-        [
-            sh:hasValue <http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8> ;
-            sh:message "The tern:systemType must be in the instrument types scheme." ;
-            sh:path (
-                tern:systemType
-                skos:inScheme
-            ) ;
-        ] ,
-        [
-            sh:class tern:Platform ;
-            sh:message "At least 1 sosa:isHostedBy, linking to a tern:Platform." ;
-            sh:minCount 1 ;
-            sh:name "hosted by" ;
-            sh:nodeKind sh:IRI ;
-            sh:path sosa:isHostedBy ;
-        ] ,
-        [
-            sh:message "Each tern:hasAttribute needs exactly 1 tern:attribute IRI, and at most 1 tern:hasValue with exactly 1 rdf:value." ;
-            sh:name "attribute" ;
-            sh:node vocab-shapes:InstrumentInstance-Attribute ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path tern:hasAttribute ;
-        ] ,
-        [
-            sh:class skos:Concept ;
-            sh:maxCount 1 ;
-            sh:message "Exactly 1 tern:systemType, a skos:Concept." ;
-            sh:minCount 1 ;
-            sh:name "instrument type" ;
-            sh:nodeKind sh:IRI ;
-            sh:path tern:systemType ;
-        ] ;
-    sh:targetClass tern:Sensor ;
-.
-
-vocab-shapes:instrument-instances
-    a owl:Ontology ;
-    rdfs:label "Instrument instance shapes" ;
-    dcterms:modified "2026-12-03"^^xsd:date ;
-    rdfs:comment "Validates an instrument instance before it is saved." ;
-    owl:versionInfo "0.1.0" ;
-.
-
-vocab-shapes:InstrumentInstance-Deployment
-    a sh:NodeShape ;
-    rdfs:label "Instrument instance deployment" ;
-    sh:property 
-        [
-            sh:maxCount 1 ;
-            sh:message "At most 1 prov:startedAtTime, as an xsd:date or xsd:dateTime." ;
-            sh:name "start time" ;
-            sh:or (
-                
-                [
-                    sh:datatype xsd:date ;
-                ]
-                
-                [
-                    sh:datatype xsd:dateTime ;
-                ]
-            ) ;
-            sh:path prov:startedAtTime ;
-        ] ,
-        [
-            sh:class tern:Platform ;
-            sh:maxCount 1 ;
-            sh:message "At most 1 ssn:deployedOnPlatform, linking to a tern:Platform." ;
-            sh:name "deployed on platform" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ssn:deployedOnPlatform ;
-        ] ,
-        [
-            sh:maxCount 1 ;
-            sh:message "At most 1 prov:endedAtTime, as an xsd:date or xsd:dateTime." ;
-            sh:name "end time" ;
-            sh:or (
-                
-                [
-                    sh:datatype xsd:date ;
-                ]
-                
-                [
-                    sh:datatype xsd:dateTime ;
-                ]
-            ) ;
-            sh:path prov:endedAtTime ;
-        ] ,
-        [
-            sh:message "At least 1 ssn:deployedSystem, as an IRI." ;
-            sh:minCount 1 ;
-            sh:name "deployed system" ;
-            sh:nodeKind sh:IRI ;
-            sh:path ssn:deployedSystem ;
-        ] ,
-        [
-            sh:message "Each tern:hasAttribute needs exactly 1 tern:attribute IRI, and at most 1 tern:hasValue with exactly 1 rdf:value." ;
-            sh:name "attribute" ;
-            sh:node vocab-shapes:InstrumentInstance-Attribute ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:path tern:hasAttribute ;
-        ] ;
-.
-
-vocab-shapes:InstrumentInstance-Value
-    a sh:NodeShape ;
-    rdfs:label "Instrument instance attribute value" ;
+    rdfs:label "Instrument instance (general)" ;
+    rdfs:comment "Any instrument that isn't a phenocam or a flux tower's own sensor, such as an acoustic recorder or a satellite instrument." ;
+    sh:closed true ;
     sh:property
+        vocab-shapes:InstrumentInstance-altLabel ,
+        vocab-shapes:InstrumentInstance-contactPoint ,
+        vocab-shapes:InstrumentInstance-created ,
+        vocab-shapes:InstrumentInstance-dateCommissioned ,
+        vocab-shapes:InstrumentInstance-dateDecommissioned ,
+        vocab-shapes:InstrumentInstance-dateOrder ,
+        vocab-shapes:InstrumentInstance-exactMatch ,
+        vocab-shapes:InstrumentInstance-funder ,
+        vocab-shapes:InstrumentInstance-hasCalibration ,
+        vocab-shapes:InstrumentInstance-hasChangeEvent ,
+        vocab-shapes:InstrumentInstance-hasDeployment ,
+        vocab-shapes:InstrumentInstance-isHostedBy ,
+        vocab-shapes:InstrumentInstance-label ,
+        vocab-shapes:InstrumentInstance-modified ,
+        vocab-shapes:InstrumentInstance-owner ,
+        vocab-shapes:InstrumentInstance-scopeNote ,
+        vocab-shapes:InstrumentInstance-serialNumber ,
+        vocab-shapes:InstrumentInstance-source ,
+        vocab-shapes:InstrumentInstance-systemType ,
+        vocab-shapes:InstrumentInstance-type ,
+        vocab-shapes:InstrumentInstance-wasAssociatedWith ;
+    sh:sparql
+        vocab-shapes:InstrumentInstance-deploymentEvent ,
+        vocab-shapes:InstrumentInstance-deploymentEventTime ,
+        vocab-shapes:InstrumentInstance-eventOwnDeployment ,
+        vocab-shapes:InstrumentInstance-oneDeploymentEvent ,
+        vocab-shapes:InstrumentInstance-oneOpenDeployment ,
+        vocab-shapes:InstrumentInstance-oneRetirementEvent ,
+        vocab-shapes:InstrumentInstance-openDeploymentHost ,
+        vocab-shapes:InstrumentInstance-retirementEvent ,
+        vocab-shapes:InstrumentInstance-retirementEventDate ,
+        vocab-shapes:InstrumentInstance-retirementNeedsDate ;
+    sh:target
         [
-            sh:maxCount 1 ;
-            sh:message "Exactly 1 rdf:value." ;
-            sh:minCount 1 ;
-            sh:name "value" ;
-            sh:path rdf:value ;
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a tern:Sensor .
+                FILTER NOT EXISTS { ?this tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                FILTER NOT EXISTS {
+                    ?platform sosa:hosts ?this .
+                    FILTER (STR(?this) = CONCAT(STR(?platform), "/sensor"))
+                }
+            }
+            """ ;
         ] ;
 .
 
 vocab-shapes:InstrumentInstance-Attribute
     a sh:NodeShape ;
-    rdfs:label "Instrument instance attribute" ;
+    rdfs:label "Attribute" ;
+    sh:closed true ;
     sh:property 
+        [
+            sh:in (
+                tern:Attribute
+            ) ;
+            sh:message "rdf:type must be tern:Attribute only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:hasSimpleValue." ;
+            sh:minCount 1 ;
+            sh:name "simple value" ;
+            sh:path tern:hasSimpleValue ;
+        ] ,
         [
             sh:maxCount 1 ;
             sh:message "Exactly 1 tern:attribute, as an IRI." ;
@@ -197,10 +105,1153 @@ vocab-shapes:InstrumentInstance-Attribute
         ] ,
         [
             sh:maxCount 1 ;
-            sh:message "At most 1 tern:hasValue, with exactly 1 rdf:value." ;
+            sh:message "Exactly 1 tern:hasValue: a value node." ;
+            sh:minCount 1 ;
             sh:name "value" ;
-            sh:node vocab-shapes:InstrumentInstance-Value ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:path tern:hasValue ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "tern:hasSimpleValue must equal the value node's rdf:value." ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this tern:hasSimpleValue ?value ;
+                    tern:hasValue ?node .
+                FILTER NOT EXISTS { ?node rdf:value ?value }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-AttributeDatum
+    a sh:NodeShape ;
+    rdfs:label "Attribute: geodetic datum, text or IRI, no unit" ;
+    sh:property 
+        [
+            sh:in (
+                tern:Text
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "The value must be a tern:Text or tern:IRI." ;
+            sh:name "value class" ;
+            sh:path (
+                tern:hasValue
+                rdf:type
+            ) ;
+        ] ,
+        [
+            sh:maxCount 0 ;
+            sh:message "The value takes no tern:unit." ;
+            sh:name "unit" ;
+            sh:path (
+                tern:hasValue
+                tern:unit
+            ) ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasAttribute ?this .
+                ?this tern:attribute cv:639a419a-3918-43b6-a7af-26799c19a9bd .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-Calibration
+    a sh:NodeShape ;
+    rdfs:label "Calibration" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:message "tern:calibratesProperty must be an IRI." ;
+            sh:name "property calibrated" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:calibratesProperty ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:description ;
+        ] ,
+        [
+            sh:message "tern:verifiesCapability must be an IRI." ;
+            sh:name "capability verified" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:verifiesCapability ;
+        ] ,
+        [
+            sh:in (
+                tern:Calibration
+            ) ;
+            sh:message "rdf:type must be tern:Calibration only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:name "calibrated by" ;
+            sh:path tern:calibratedBy ;
+            sh:sparql vocab-shapes:InstrumentInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:lessThanOrEquals prov:endedAtTime ;
+            sh:message "prov:endedAtTime can't be before prov:startedAtTime." ;
+            sh:name "time order" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:message "Recommended: at least 1 tern:calibratedBy." ;
+            sh:minCount 1 ;
+            sh:name "calibrated by (recommended)" ;
+            sh:path tern:calibratedBy ;
+            sh:severity sh:Warning ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 prov:endedAtTime, as xsd:dateTime." ;
+            sh:name "end" ;
+            sh:path prov:endedAtTime ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:calibrationOffset: a value node." ;
+            sh:name "offset" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:calibrationOffset ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 prov:startedAtTime, as xsd:dateTime." ;
+            sh:minCount 1 ;
+            sh:name "start" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:calibrationActualResult: a value node." ;
+            sh:name "actual result" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:calibrationActualResult ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:calibrationReferenceResult: a value node." ;
+            sh:name "reference result" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:calibrationReferenceResult ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 sosa:usedProcedure, as text." ;
+            sh:minCount 1 ;
+            sh:name "method" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sosa:usedProcedure ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasCalibration ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-CalibrationResult
+    a sh:NodeShape ;
+    rdfs:label "Calibration result" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path rdf:value ;
+            sh:sparql
+                [
+                    sh:message "rdf:value must be an xsd:float or xsd:double." ;
+                    sh:prefixes vocab-shapes:instrument-instances ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER (!isLiteral(?value) || !(datatype(?value) IN (xsd:float, xsd:double)))
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:hasValue tern:Float ;
+            sh:in (
+                tern:Float
+                tern:Value
+            ) ;
+            sh:message "rdf:type must be tern:Float, and may add tern:Value." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern:unit, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "unit" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:unit ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-ChangeEvent
+    a sh:NodeShape ;
+    rdfs:label "Change event" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:name "by" ;
+            sh:path prov:wasAssociatedWith ;
+            sh:sparql vocab-shapes:InstrumentInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 rdfs:label, as text." ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:description ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 prov:atTime, as xsd:dateTime." ;
+            sh:minCount 1 ;
+            sh:name "time" ;
+            sh:path prov:atTime ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:deployment, as an IRI." ;
+            sh:name "deployment" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:deployment ;
+        ] ,
+        [
+            sh:in (
+                cv:930a169a-c57d-41a1-8338-2caa97be1989
+                cv:1e8f3f84-6d58-4888-81f0-0241c2059624
+            ) ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 dcterms:type: 'deployment' or 'retirement', from the instrument change event types." ;
+            sh:minCount 1 ;
+            sh:name "event type" ;
+            sh:path dcterms:type ;
+        ] ,
+        [
+            sh:hasValue org:ChangeEvent ;
+            sh:in (
+                org:ChangeEvent
+                prov:Activity
+            ) ;
+            sh:message "rdf:type must be org:ChangeEvent, and may add prov:Activity." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "A 'deployment' change event needs a tern:deployment." ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT $this
+            WHERE {
+                $this dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 .
+                FILTER NOT EXISTS { $this tern:deployment ?deployment }
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner tern:hasChangeEvent ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-Deployment
+    a sh:NodeShape ;
+    rdfs:label "Deployment" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 dcterms:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:description ;
+        ] ,
+        [
+            sh:in (
+                tern:Deployment
+            ) ;
+            sh:message "rdf:type must be tern:Deployment only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:class tern:Platform ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 ssn:deployedOnPlatform, a tern:Platform." ;
+            sh:minCount 1 ;
+            sh:name "deployed on platform" ;
+            sh:path ssn:deployedOnPlatform ;
+        ] ,
+        [
+            sh:name "set up by" ;
+            sh:path prov:wasAssociatedWith ;
+            sh:sparql vocab-shapes:InstrumentInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:lessThanOrEquals prov:endedAtTime ;
+            sh:message "prov:endedAtTime can't be before prov:startedAtTime." ;
+            sh:name "time order" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:message "dcterms:identifier must be text." ;
+            sh:name "deployment ID" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:identifier ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 prov:endedAtTime, as xsd:dateTime." ;
+            sh:name "end" ;
+            sh:path prov:endedAtTime ;
+        ] ,
+        [
+            sh:message "sosa:usedProcedure must be text." ;
+            sh:name "method" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sosa:usedProcedure ;
+        ] ,
+        [
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 prov:startedAtTime, as xsd:dateTime." ;
+            sh:minCount 1 ;
+            sh:name "start" ;
+            sh:path prov:startedAtTime ;
+        ] ,
+        [
+            sh:message "tern:hasAttribute must be an attribute node." ;
+            sh:name "attribute" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path tern:hasAttribute ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 geo:hasGeometry: a point." ;
+            sh:name "location" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path geo:hasGeometry ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 ssn:deployedSystem, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "deployed system" ;
+            sh:nodeKind sh:IRI ;
+            sh:path ssn:deployedSystem ;
+            sh:sparql
+                [
+                    sh:message "ssn:deployedSystem must be the instrument that has this deployment." ;
+                    sh:prefixes vocab-shapes:instrument-instances ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value ssn:hasDeployment $this }
+                    }
+                    """ ;
+                ] ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner ssn:hasDeployment ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-DeploymentAttributes
+    a sh:NodeShape ;
+    rdfs:label "Deployment attributes" ;
+    sh:property
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:hasAttribute: the geodetic datum." ;
+            sh:name "attribute" ;
+            sh:path tern:hasAttribute ;
+            sh:sparql
+                [
+                    sh:message "This attribute isn't allowed on this deployment; only the geodetic datum is." ;
+                    sh:prefixes vocab-shapes:instrument-instances ;
+                    sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this $PATH ?attribute .
+                    ?attribute tern:attribute ?value .
+                    FILTER (?value != cv:639a419a-3918-43b6-a7af-26799c19a9bd)
+                }
+                """ ;
+                ] ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner ssn:hasDeployment ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-Point
+    a sh:NodeShape ;
+    rdfs:label "Location point" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:in (
+                tern-loc:Point
+                geo:Geometry
+            ) ;
+            sh:message "rdf:type must be tern-loc:Point or geo:Geometry." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-loc:elevation, as xsd:decimal." ;
+            sh:name "elevation" ;
+            sh:path tern-loc:elevation ;
+        ] ,
+        [
+            sh:datatype geo:wktLiteral ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 geo:asWKT, as geo:wktLiteral." ;
+            sh:minCount 1 ;
+            sh:name "WKT" ;
+            sh:path geo:asWKT ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 90 ;
+            sh:message "Exactly 1 wgs84:lat: an xsd:decimal from -90 to 90." ;
+            sh:minCount 1 ;
+            sh:minInclusive -90 ;
+            sh:name "latitude" ;
+            sh:path wgs84:lat ;
+        ] ,
+        [
+            sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 180 ;
+            sh:message "Exactly 1 wgs84:long: an xsd:decimal from -180 to 180." ;
+            sh:minCount 1 ;
+            sh:minInclusive -180 ;
+            sh:name "longitude" ;
+            sh:path wgs84:long ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner geo:hasGeometry ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-Value
+    a sh:NodeShape ;
+    rdfs:label "Value node" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "value" ;
+            sh:path rdf:value ;
+        ] ,
+        [
+            sh:in (
+                tern:Text
+                tern:Integer
+                tern:Float
+                tern:Boolean
+                tern:Date
+                tern:IRI
+                tern:Value
+            ) ;
+            sh:message "rdf:type must be tern:Text, tern:Integer, tern:Float, tern:Boolean, tern:Date or tern:IRI, and may add tern:Value." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern:unit, as an IRI." ;
+            sh:name "unit" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern:unit ;
+        ] ;
+    sh:sparql 
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+                SELECT $this
+                WHERE {
+                    FILTER NOT EXISTS {
+                        $this a ?class .
+                        FILTER (?class != tern:Value)
+                    }
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "rdf:value must match the class: tern:Text text, tern:Integer xsd:integer, tern:Float xsd:float or xsd:double, tern:Boolean xsd:boolean, tern:Date xsd:date, tern:IRI an IRI." ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+                SELECT $this ?value
+                WHERE {
+                    $this a ?class ;
+                        rdf:value ?value .
+                    FILTER (
+                        (?class = tern:Text && !isLiteral(?value))
+                        || (?class = tern:Integer && (!isLiteral(?value) || datatype(?value) != xsd:integer))
+                        || (?class = tern:Float && (!isLiteral(?value) || !(datatype(?value) IN (xsd:float, xsd:double))))
+                        || (?class = tern:Boolean && (!isLiteral(?value) || datatype(?value) != xsd:boolean))
+                        || (?class = tern:Date && (!isLiteral(?value) || datatype(?value) != xsd:date))
+                        || (?class = tern:IRI && !isIRI(?value))
+                    )
+                }
+                """ ;
+        ] ,
+        [
+            sh:message "Exactly 1 value class besides tern:Value." ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+                SELECT DISTINCT $this
+                WHERE {
+                    $this a ?first , ?second .
+                    FILTER (?first != tern:Value && ?second != tern:Value && STR(?first) < STR(?second))
+                }
+                """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a tern:Sensor .
+                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                        FILTER NOT EXISTS {
+                            ?platform sosa:hosts ?record .
+                            FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
+                        }
+                    }
+                }
+                ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
+                ?owner sosa:hasResult|tern:hasValue ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-altLabel
+    a sh:PropertyShape ;
+    sh:message "skos:altLabel must be text." ;
+    sh:name "alternative label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:altLabel ;
+.
+
+vocab-shapes:InstrumentInstance-contactPoint
+    a sh:PropertyShape ;
+    sh:name "contact point" ;
+    sh:path dcat:contactPoint ;
+    sh:sparql vocab-shapes:InstrumentInstance-personOrOrganization ;
+.
+
+vocab-shapes:InstrumentInstance-created
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
+    sh:name "created" ;
+    sh:path dcterms:created ;
+.
+
+vocab-shapes:InstrumentInstance-dateCommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:dateCommissioned, as xsd:date." ;
+    sh:name "date commissioned" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:InstrumentInstance-dateDecommissioned
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern:dateDecommissioned, as xsd:date." ;
+    sh:name "date decommissioned" ;
+    sh:path tern:dateDecommissioned ;
+.
+
+vocab-shapes:InstrumentInstance-dateOrder
+    a sh:PropertyShape ;
+    sh:lessThanOrEquals tern:dateDecommissioned ;
+    sh:message "tern:dateDecommissioned can't be before tern:dateCommissioned." ;
+    sh:name "date order" ;
+    sh:path tern:dateCommissioned ;
+.
+
+vocab-shapes:InstrumentInstance-deploymentEvent
+    a sh:SPARQLConstraint ;
+    sh:message "Each deployment needs a 'deployment' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this ssn:hasDeployment ?value .
+            FILTER NOT EXISTS {
+                $this tern:hasChangeEvent ?event .
+                ?event dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                    tern:deployment ?value .
+            }
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-deploymentEventTime
+    a sh:SPARQLConstraint ;
+    sh:message "A 'deployment' change event's prov:atTime must be its deployment's prov:startedAtTime." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?value .
+            ?value dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                tern:deployment ?deployment ;
+                prov:atTime ?time .
+            ?deployment prov:startedAtTime ?start .
+            FILTER (?time != ?start)
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-eventOwnDeployment
+    a sh:SPARQLConstraint ;
+    sh:message "A change event's tern:deployment must be one of the instrument's own deployments." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?event .
+            ?event tern:deployment ?value .
+            FILTER NOT EXISTS { $this ssn:hasDeployment ?value }
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-exactMatch
+    a sh:PropertyShape ;
+    sh:message "skos:exactMatch must be an IRI." ;
+    sh:name "exact match" ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:exactMatch ;
+.
+
+vocab-shapes:InstrumentInstance-funder
+    a sh:PropertyShape ;
+    sh:name "funder" ;
+    sh:path tern:funder ;
+    sh:sparql vocab-shapes:InstrumentInstance-personOrOrganization ;
+.
+
+vocab-shapes:InstrumentInstance-hasCalibration
+    a sh:PropertyShape ;
+    sh:message "tern:hasCalibration must be a calibration node." ;
+    sh:name "calibration" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern:hasCalibration ;
+.
+
+vocab-shapes:InstrumentInstance-hasChangeEvent
+    a sh:PropertyShape ;
+    sh:message "tern:hasChangeEvent must be a change event node." ;
+    sh:name "change event" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern:hasChangeEvent ;
+.
+
+vocab-shapes:InstrumentInstance-hasDeployment
+    a sh:PropertyShape ;
+    sh:message "ssn:hasDeployment must be a deployment node." ;
+    sh:name "deployment" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path ssn:hasDeployment ;
+.
+
+vocab-shapes:InstrumentInstance-isHostedBy
+    a sh:PropertyShape ;
+    sh:class tern:Platform ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 sosa:isHostedBy, a tern:Platform." ;
+    sh:minCount 1 ;
+    sh:name "hosted by" ;
+    sh:path sosa:isHostedBy ;
+.
+
+vocab-shapes:InstrumentInstance-label
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 rdfs:label, as text." ;
+    sh:minCount 1 ;
+    sh:name "label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path rdfs:label ;
+.
+
+vocab-shapes:InstrumentInstance-modified
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:modified, as xsd:dateTime." ;
+    sh:name "modified" ;
+    sh:path dcterms:modified ;
+.
+
+vocab-shapes:InstrumentInstance-oneDeploymentEvent
+    a sh:SPARQLConstraint ;
+    sh:message "Each deployment has at most 1 'deployment' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT DISTINCT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?first , ?second .
+            ?first dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                tern:deployment ?value .
+            ?second dcterms:type cv:930a169a-c57d-41a1-8338-2caa97be1989 ;
+                tern:deployment ?value .
+            FILTER (?first != ?second)
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-oneOpenDeployment
+    a sh:SPARQLConstraint ;
+    sh:message "At most 1 deployment without prov:endedAtTime." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT DISTINCT $this
+        WHERE {
+            $this ssn:hasDeployment ?first , ?second .
+            FILTER (?first != ?second)
+            FILTER NOT EXISTS { ?first prov:endedAtTime ?firstEnd }
+            FILTER NOT EXISTS { ?second prov:endedAtTime ?secondEnd }
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-oneRetirementEvent
+    a sh:SPARQLConstraint ;
+    sh:message "At most 1 'retirement' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT DISTINCT $this
+        WHERE {
+            $this tern:hasChangeEvent ?first , ?second .
+            ?first dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            ?second dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            FILTER (?first != ?second)
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-openDeploymentHost
+    a sh:SPARQLConstraint ;
+    sh:message "The open deployment's ssn:deployedOnPlatform must be the instrument's sosa:isHostedBy." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this ssn:hasDeployment ?deployment .
+            ?deployment ssn:deployedOnPlatform ?value .
+            FILTER NOT EXISTS { ?deployment prov:endedAtTime ?end }
+            FILTER NOT EXISTS { $this sosa:isHostedBy ?value }
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-owner
+    a sh:PropertyShape ;
+    sh:class sdo:Organization ;
+    sh:message "tern:owner must be a schema:Organization." ;
+    sh:name "owner" ;
+    sh:path tern:owner ;
+.
+
+vocab-shapes:InstrumentInstance-retirementEvent
+    a sh:SPARQLConstraint ;
+    sh:message "A tern:dateDecommissioned needs a 'retirement' change event." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:dateDecommissioned ?value .
+            FILTER NOT EXISTS {
+                $this tern:hasChangeEvent ?event .
+                ?event dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            }
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-retirementEventDate
+    a sh:SPARQLConstraint ;
+    sh:message "The 'retirement' change event's prov:atTime must be on the tern:dateDecommissioned." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:dateDecommissioned ?date ;
+                tern:hasChangeEvent ?value .
+            ?value dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 ;
+                prov:atTime ?time .
+            FILTER (SUBSTR(STR(?time), 1, 10) != STR(?date))
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-retirementNeedsDate
+    a sh:SPARQLConstraint ;
+    sh:message "A 'retirement' change event needs a tern:dateDecommissioned." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this tern:hasChangeEvent ?value .
+            ?value dcterms:type cv:1e8f3f84-6d58-4888-81f0-0241c2059624 .
+            FILTER NOT EXISTS { $this tern:dateDecommissioned ?date }
+        }
+        """ ;
+.
+
+vocab-shapes:InstrumentInstance-scopeNote
+    a sh:PropertyShape ;
+    sh:message "skos:scopeNote must be text." ;
+    sh:name "scope note" ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:scopeNote ;
+.
+
+vocab-shapes:InstrumentInstance-serialNumber
+    a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 schema:serialNumber, as xsd:string." ;
+    sh:name "serial number" ;
+    sh:path sdo:serialNumber ;
+.
+
+vocab-shapes:InstrumentInstance-source
+    a sh:PropertyShape ;
+    sh:message "dcterms:source must be an IRI." ;
+    sh:name "source" ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:source ;
+.
+
+vocab-shapes:InstrumentInstance-systemType
+    a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 tern:systemType, a skos:Concept." ;
+    sh:minCount 1 ;
+    sh:name "instrument type" ;
+    sh:path tern:systemType ;
+    sh:sparql
+        [
+            sh:message "tern:systemType must be in the instrument types scheme." ;
+            sh:prefixes vocab-shapes:instrument-instances ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this $PATH ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme cv:a3088b5c-622d-4e25-8a75-4c4961b0dfe8 }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:InstrumentInstance-type
+    a sh:PropertyShape ;
+    sh:in (
+        tern:Sensor
+    ) ;
+    sh:message "rdf:type must be tern:Sensor only." ;
+    sh:minCount 1 ;
+    sh:name "type" ;
+    sh:path rdf:type ;
+.
+
+vocab-shapes:InstrumentInstance-wasAssociatedWith
+    a sh:PropertyShape ;
+    sh:name "associated with" ;
+    sh:path prov:wasAssociatedWith ;
+    sh:sparql vocab-shapes:InstrumentInstance-personOrOrganization ;
+.
+
+vocab-shapes:InstrumentInstance-personOrOrganization
+    a sh:SPARQLConstraint ;
+    sh:message "Each value must be a schema:Person or schema:Organization." ;
+    sh:prefixes vocab-shapes:instrument-instances ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER NOT EXISTS { ?value a sdo:Person }
+            FILTER NOT EXISTS { ?value a sdo:Organization }
+        }
+        """ ;
+.
+
+vocab-shapes:instrument-instances
+    a owl:Ontology ;
+    rdfs:label "Instrument instance shapes" ;
+    dcterms:modified "2026-12-16"^^xsd:date ;
+    rdfs:comment "Validates an instrument that isn't a phenocam, such as an acoustic recorder or a satellite instrument. Phenocams have their own shapes file." ;
+    owl:versionInfo "0.2.0" ;
+    sh:declare 
+        [
+            sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/tern/"^^xsd:anyURI ;
+            sh:prefix "tern" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+            sh:prefix "sosa" ;
+        ] ,
+        [
+            sh:namespace "http://linked.data.gov.au/def/tern-cv/"^^xsd:anyURI ;
+            sh:prefix "cv" ;
+        ] ,
+        [
+            sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+            sh:prefix "dcterms" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ;
+        ] ,
+        [
+            sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ;
+            sh:prefix "geo" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+            sh:prefix "rdf" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI ;
+            sh:prefix "org" ;
+        ] ,
+        [
+            sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "sdo" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/ssn/"^^xsd:anyURI ;
+            sh:prefix "ssn" ;
         ] ;
 .
