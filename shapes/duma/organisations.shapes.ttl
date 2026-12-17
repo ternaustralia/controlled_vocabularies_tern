@@ -1,0 +1,800 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sdo: <http://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX tern-org: <https://w3id.org/tern/ontologies/org/>
+PREFIX vocab-shapes: <https://w3id.org/tern/shapes/vocabs/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+vocab-shapes:OrganisationInstance
+    a sh:NodeShape ;
+    rdfs:label "Organisation" ;
+    rdfs:comment "A schema:Organization that isn't a schema:Project." ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:name "funder" ;
+            sh:path sdo:funder ;
+            sh:sparql vocab-shapes:OrganisationInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:in (
+                sdo:Organization
+                prov:Agent
+                sdo:Consortium
+                sdo:Cooperative
+                sdo:Corporation
+                sdo:EducationalOrganization
+                sdo:FundingAgency
+                sdo:FundingScheme
+                sdo:GovernmentOrganization
+                sdo:LocalBusiness
+                sdo:MedicalOrganization
+                sdo:NGO
+                sdo:ResearchOrganization
+                tern-org:FederalGovernmentOrganization
+                tern-org:IndigenousCommunity
+                tern-org:Manufacturer
+                tern-org:PartnerOrganization
+                tern-org:RegionalGovernmentOrganization
+                tern-org:StateGovernmentOrganization
+            ) ;
+            sh:message "rdf:type must be schema:Organization, and may add prov:Agent and the organisation types DUMA Pro offers." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:message "schema:areaServed must be an IRI." ;
+            sh:name "area served" ;
+            sh:nodeKind sh:IRI ;
+            sh:path sdo:areaServed ;
+        ] ,
+        [
+            sh:name "primary site (recommended)" ;
+            sh:path org:hasPrimarySite ;
+            sh:severity sh:Warning ;
+            sh:sparql
+                [
+                    sh:message "Recommended: an org:hasPrimarySite, except for a manufacturer." ;
+                    sh:prefixes vocab-shapes:organisations ;
+                    sh:select """
+                    SELECT $this
+                    WHERE {
+                        FILTER NOT EXISTS { $this $PATH ?site }
+                        FILTER NOT EXISTS { $this a tern-org:Manufacturer }
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        vocab-shapes:OrganisationInstance-agorID ,
+        vocab-shapes:OrganisationInstance-alternateName ,
+        vocab-shapes:OrganisationInstance-changedBy ,
+        vocab-shapes:OrganisationInstance-created ,
+        vocab-shapes:OrganisationInstance-description ,
+        vocab-shapes:OrganisationInstance-dissolutionDate ,
+        vocab-shapes:OrganisationInstance-dissolutionDateRecommended ,
+        vocab-shapes:OrganisationInstance-email ,
+        vocab-shapes:OrganisationInstance-foundingDate ,
+        vocab-shapes:OrganisationInstance-hasPrimarySite ,
+        vocab-shapes:OrganisationInstance-hasRef ,
+        vocab-shapes:OrganisationInstance-hasSite ,
+        vocab-shapes:OrganisationInstance-isDissolved ,
+        vocab-shapes:OrganisationInstance-label ,
+        vocab-shapes:OrganisationInstance-member ,
+        vocab-shapes:OrganisationInstance-memberOf ,
+        vocab-shapes:OrganisationInstance-modified ,
+        vocab-shapes:OrganisationInstance-name ,
+        vocab-shapes:OrganisationInstance-parentOrganization ,
+        vocab-shapes:OrganisationInstance-resultedFrom ,
+        vocab-shapes:OrganisationInstance-rorID ,
+        vocab-shapes:OrganisationInstance-sameAs ,
+        vocab-shapes:OrganisationInstance-subOrganization ,
+        vocab-shapes:OrganisationInstance-taxID ,
+        vocab-shapes:OrganisationInstance-telephone ,
+        vocab-shapes:OrganisationInstance-url ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a sdo:Organization .
+                FILTER NOT EXISTS { ?this a sdo:Project }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-Address
+    a sh:NodeShape ;
+    rdfs:label "Postal address" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:postOfficeBoxNumber, as text." ;
+            sh:name "PO box" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:postOfficeBoxNumber ;
+        ] ,
+        [
+            sh:in (
+                sdo:PostalAddress
+            ) ;
+            sh:message "rdf:type must be schema:PostalAddress only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 rdfs:label, as text." ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern-org:fullAddressLine, as text." ;
+            sh:minCount 1 ;
+            sh:name "full address" ;
+            sh:nodeKind sh:Literal ;
+            sh:path tern-org:fullAddressLine ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 schema:addressLocality, as text." ;
+            sh:minCount 1 ;
+            sh:name "locality" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:addressLocality ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 schema:streetAddress, as text." ;
+            sh:minCount 1 ;
+            sh:name "street address" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:streetAddress ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 schema:addressRegion, as text." ;
+            sh:minCount 1 ;
+            sh:name "region" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:addressRegion ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 schema:addressCountry, as text." ;
+            sh:minCount 1 ;
+            sh:name "country" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:addressCountry ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 schema:postalCode, as text." ;
+            sh:minCount 1 ;
+            sh:name "postal code" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:postalCode ;
+        ] ,
+        vocab-shapes:OrganisationInstance-created ,
+        vocab-shapes:OrganisationInstance-modified ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a sdo:Organization .
+                        FILTER NOT EXISTS { ?record a sdo:Project }
+                    }
+                }
+                ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
+                ?owner org:siteAddress ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-ChangeEvent
+    a sh:NodeShape ;
+    rdfs:label "Organisation change event" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:description ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdfs:label, as text." ;
+            sh:minCount 1 ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:class sdo:Organization ;
+            sh:message "At least 1 org:resultingOrganization, a schema:Organization." ;
+            sh:minCount 1 ;
+            sh:name "resulting organisation" ;
+            sh:path org:resultingOrganization ;
+        ] ,
+        [
+            sh:class sdo:Organization ;
+            sh:message "At least 1 org:originalOrganization, a schema:Organization." ;
+            sh:minCount 1 ;
+            sh:name "original organisation" ;
+            sh:path org:originalOrganization ;
+        ] ,
+        [
+            sh:hasValue org:ChangeEvent ;
+            sh:in (
+                org:ChangeEvent
+                prov:Activity
+            ) ;
+            sh:message "rdf:type must be org:ChangeEvent, and may add prov:Activity." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a sdo:Organization .
+                        FILTER NOT EXISTS { ?record a sdo:Project }
+                    }
+                }
+                ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
+                ?owner org:changedBy|org:resultedFrom ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-Role
+    a sh:NodeShape ;
+    rdfs:label "Role" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:endDate." ;
+            sh:name "end date" ;
+            sh:path sdo:endDate ;
+            sh:sparql vocab-shapes:OrganisationInstance-yearOrDate ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdf:value." ;
+            sh:minCount 1 ;
+            sh:name "person or organisation" ;
+            sh:path rdf:value ;
+            sh:sparql vocab-shapes:OrganisationInstance-personOrOrganization ;
+        ] ,
+        [
+            sh:in (
+                tern-org:Role
+            ) ;
+            sh:message "rdf:type must be tern-org:Role only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:description, as text." ;
+            sh:name "description" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:description ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:name, as text." ;
+            sh:name "name" ;
+            sh:nodeKind sh:Literal ;
+            sh:path sdo:name ;
+        ] ,
+        [
+            sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 dcterms:type, a skos:Concept." ;
+            sh:minCount 1 ;
+            sh:name "role" ;
+            sh:path dcterms:type ;
+            sh:sparql
+                [
+                    sh:message "dcterms:type must be in the roles scheme." ;
+                    sh:prefixes vocab-shapes:organisations ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value skos:inScheme cv:67feb077-32da-4044-8e89-bddc21ef58ed }
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 schema:startDate." ;
+            sh:name "start date" ;
+            sh:path sdo:startDate ;
+            sh:sparql vocab-shapes:OrganisationInstance-yearOrDate ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 tern-org:appliesOn, as an IRI." ;
+            sh:minCount 1 ;
+            sh:name "applies on" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern-org:appliesOn ;
+            sh:sparql
+                [
+                    sh:message "tern-org:appliesOn must be the record that has this role." ;
+                    sh:prefixes vocab-shapes:organisations ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value tern-org:hasRef $this }
+                    }
+                    """ ;
+                ] ;
+        ] ;
+    sh:sparql
+        [
+            sh:message "schema:endDate can't be before schema:startDate." ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this sdo:startDate ?start ;
+                    sdo:endDate ?value .
+                BIND (IF(datatype(?start) = datatype(?value), STR(?start), SUBSTR(STR(?start), 1, 4)) AS ?startText)
+                BIND (IF(datatype(?start) = datatype(?value), STR(?value), SUBSTR(STR(?value), 1, 4)) AS ?endText)
+                FILTER (?endText < ?startText)
+            }
+            """ ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a sdo:Organization .
+                        FILTER NOT EXISTS { ?record a sdo:Project }
+                    }
+                }
+                ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
+                ?owner tern-org:hasRef ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-Site
+    a sh:NodeShape ;
+    rdfs:label "Organisation site" ;
+    sh:closed true ;
+    sh:property 
+        [
+            sh:in (
+                org:Site
+            ) ;
+            sh:message "rdf:type must be org:Site only." ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:path rdf:type ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "Exactly 1 rdfs:label, as text." ;
+            sh:minCount 1 ;
+            sh:name "label" ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ;
+        ] ,
+        [
+            sh:message "Recommended: an org:siteAddress." ;
+            sh:minCount 1 ;
+            sh:name "address (recommended)" ;
+            sh:path org:siteAddress ;
+            sh:severity sh:Warning ;
+        ] ,
+        [
+            sh:class sdo:Organization ;
+            sh:message "At least 1 org:siteOf, a schema:Organization." ;
+            sh:minCount 1 ;
+            sh:name "site of" ;
+            sh:path org:siteOf ;
+        ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 org:siteAddress: an address node." ;
+            sh:name "address" ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:path org:siteAddress ;
+        ] ;
+    sh:target
+        [
+            a sh:SPARQLTarget ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT ?this
+            WHERE {
+                {
+                    SELECT ?record
+                    WHERE {
+                        ?record a sdo:Organization .
+                        FILTER NOT EXISTS { ?record a sdo:Project }
+                    }
+                }
+                ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
+                ?owner org:hasSite|org:hasPrimarySite ?this .
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-agorID
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern-org:agorID, as text." ;
+    sh:name "AGOR ID" ;
+    sh:nodeKind sh:Literal ;
+    sh:path tern-org:agorID ;
+.
+
+vocab-shapes:OrganisationInstance-alternateName
+    a sh:PropertyShape ;
+    sh:message "schema:alternateName must be text." ;
+    sh:name "alternate name" ;
+    sh:nodeKind sh:Literal ;
+    sh:path sdo:alternateName ;
+.
+
+vocab-shapes:OrganisationInstance-changedBy
+    a sh:PropertyShape ;
+    sh:message "org:changedBy must be a change event node." ;
+    sh:name "changed by" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path org:changedBy ;
+.
+
+vocab-shapes:OrganisationInstance-description
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 schema:description, as text." ;
+    sh:name "description" ;
+    sh:nodeKind sh:Literal ;
+    sh:path sdo:description ;
+.
+
+vocab-shapes:OrganisationInstance-dissolutionDate
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 schema:dissolutionDate, as xsd:date." ;
+    sh:name "dissolution date" ;
+    sh:path sdo:dissolutionDate ;
+    sh:sparql
+        [
+            sh:message "schema:dissolutionDate is only for a dissolved organisation: tern-org:isDissolved true." ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this $PATH ?value .
+                FILTER NOT EXISTS {
+                    $this tern-org:isDissolved ?dissolved .
+                    FILTER (?dissolved = true)
+                }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-dissolutionDateRecommended
+    a sh:PropertyShape ;
+    sh:name "dissolution date (recommended)" ;
+    sh:path sdo:dissolutionDate ;
+    sh:severity sh:Warning ;
+    sh:sparql
+        [
+            sh:message "Recommended: a schema:dissolutionDate for a dissolved organisation." ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT $this
+            WHERE {
+                $this tern-org:isDissolved ?dissolved .
+                FILTER (?dissolved = true)
+                FILTER NOT EXISTS { $this $PATH ?date }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-email
+    a sh:PropertyShape ;
+    sh:message "schema:email must be text like name@example.org." ;
+    sh:name "email" ;
+    sh:nodeKind sh:Literal ;
+    sh:path sdo:email ;
+    sh:pattern "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" ;
+.
+
+vocab-shapes:OrganisationInstance-foundingDate
+    a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 schema:foundingDate, as xsd:date." ;
+    sh:name "founding date" ;
+    sh:path sdo:foundingDate ;
+.
+
+vocab-shapes:OrganisationInstance-hasPrimarySite
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 org:hasPrimarySite: a site node." ;
+    sh:name "primary site" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path org:hasPrimarySite ;
+    sh:sparql
+        [
+            sh:message "org:hasPrimarySite must also be an org:hasSite value." ;
+            sh:prefixes vocab-shapes:organisations ;
+            sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this $PATH ?value .
+                FILTER NOT EXISTS { $this org:hasSite ?value }
+            }
+            """ ;
+        ] ;
+.
+
+vocab-shapes:OrganisationInstance-hasRef
+    a sh:PropertyShape ;
+    sh:message "tern-org:hasRef must be a role node." ;
+    sh:name "role history" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path tern-org:hasRef ;
+.
+
+vocab-shapes:OrganisationInstance-hasSite
+    a sh:PropertyShape ;
+    sh:message "At least 1 org:hasSite: a site node." ;
+    sh:minCount 1 ;
+    sh:name "site" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path org:hasSite ;
+.
+
+vocab-shapes:OrganisationInstance-isDissolved
+    a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 tern-org:isDissolved, as xsd:boolean." ;
+    sh:minCount 1 ;
+    sh:name "is dissolved" ;
+    sh:path tern-org:isDissolved ;
+.
+
+vocab-shapes:OrganisationInstance-label
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 rdfs:label, as text." ;
+    sh:minCount 1 ;
+    sh:name "label" ;
+    sh:nodeKind sh:Literal ;
+    sh:path rdfs:label ;
+.
+
+vocab-shapes:OrganisationInstance-member
+    a sh:PropertyShape ;
+    sh:name "member" ;
+    sh:path sdo:member ;
+    sh:sparql vocab-shapes:OrganisationInstance-personOrOrganization ;
+.
+
+vocab-shapes:OrganisationInstance-memberOf
+    a sh:PropertyShape ;
+    sh:class sdo:Organization ;
+    sh:message "schema:memberOf must be a schema:Organization." ;
+    sh:name "member of" ;
+    sh:path sdo:memberOf ;
+.
+
+vocab-shapes:OrganisationInstance-name
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "Exactly 1 schema:name, as text." ;
+    sh:minCount 1 ;
+    sh:name "name" ;
+    sh:nodeKind sh:Literal ;
+    sh:path sdo:name ;
+.
+
+vocab-shapes:OrganisationInstance-parentOrganization
+    a sh:PropertyShape ;
+    sh:class sdo:Organization ;
+    sh:message "schema:parentOrganization must be a schema:Organization." ;
+    sh:name "parent organisation" ;
+    sh:path sdo:parentOrganization ;
+.
+
+vocab-shapes:OrganisationInstance-resultedFrom
+    a sh:PropertyShape ;
+    sh:message "org:resultedFrom must be a change event node." ;
+    sh:name "resulted from" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path org:resultedFrom ;
+.
+
+vocab-shapes:OrganisationInstance-rorID
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 tern-org:rorID: an IRI like https://ror.org/00rqy9422." ;
+    sh:name "ROR ID" ;
+    sh:nodeKind sh:IRI ;
+    sh:path tern-org:rorID ;
+    sh:pattern "^https://ror\\.org/0[a-z0-9]{6}[0-9]{2}$" ;
+.
+
+vocab-shapes:OrganisationInstance-sameAs
+    a sh:PropertyShape ;
+    sh:message "schema:sameAs must be an IRI." ;
+    sh:name "same as" ;
+    sh:nodeKind sh:IRI ;
+    sh:path sdo:sameAs ;
+.
+
+vocab-shapes:OrganisationInstance-subOrganization
+    a sh:PropertyShape ;
+    sh:class sdo:Organization ;
+    sh:message "schema:subOrganization must be a schema:Organization." ;
+    sh:name "sub-organisation" ;
+    sh:path sdo:subOrganization ;
+.
+
+vocab-shapes:OrganisationInstance-taxID
+    a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 schema:taxID, as text." ;
+    sh:name "tax ID" ;
+    sh:nodeKind sh:Literal ;
+    sh:path sdo:taxID ;
+.
+
+vocab-shapes:OrganisationInstance-telephone
+    a sh:PropertyShape ;
+    sh:message "schema:telephone must be E.164 text, e.g. +61733461234." ;
+    sh:name "telephone" ;
+    sh:nodeKind sh:Literal ;
+    sh:path sdo:telephone ;
+    sh:pattern "^\\+[1-9][0-9]{1,14}$" ;
+.
+
+vocab-shapes:OrganisationInstance-url
+    a sh:PropertyShape ;
+    sh:message "schema:url must be an IRI." ;
+    sh:name "website" ;
+    sh:nodeKind sh:IRI ;
+    sh:path sdo:url ;
+.
+
+vocab-shapes:OrganisationInstance-created
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
+    sh:name "created" ;
+    sh:path dcterms:created ;
+.
+
+vocab-shapes:OrganisationInstance-modified
+    a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:message "At most 1 dcterms:modified, as xsd:dateTime." ;
+    sh:name "modified" ;
+    sh:path dcterms:modified ;
+.
+
+vocab-shapes:OrganisationInstance-yearOrDate
+    a sh:SPARQLConstraint ;
+    sh:message "Must be a valid xsd:gYear (e.g. 2013) or xsd:date (e.g. 2013-01-01)." ;
+    sh:prefixes vocab-shapes:organisations ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER (!(isLiteral(?value) && (
+                (datatype(?value) = xsd:gYear && REGEX(STR(?value), "^-?[0-9]{4}(Z|[+-][0-9]{2}:[0-9]{2})?$"))
+                || (datatype(?value) = xsd:date && REGEX(STR(?value), "^-?[0-9]{4}-[0-9]{2}-[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?$"))
+            )))
+        }
+        """ ;
+.
+
+vocab-shapes:OrganisationInstance-personOrOrganization
+    a sh:SPARQLConstraint ;
+    sh:message "Each value must be a schema:Person or schema:Organization." ;
+    sh:prefixes vocab-shapes:organisations ;
+    sh:select """
+        SELECT $this ?value
+        WHERE {
+            $this $PATH ?value .
+            FILTER NOT EXISTS { ?value a sdo:Person }
+            FILTER NOT EXISTS { ?value a sdo:Organization }
+        }
+        """ ;
+.
+
+vocab-shapes:organisations
+    a owl:Ontology ;
+    rdfs:label "Organisation shapes" ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    rdfs:comment "Validates an organisation that isn't a project, with its sites, postal addresses, change events and roles. Projects have their own shapes file." ;
+    owl:versionInfo "0.1.0" ;
+    sh:declare 
+        [
+            sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+            sh:prefix "rdf" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI ;
+            sh:prefix "org" ;
+        ] ,
+        [
+            sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "sdo" ;
+        ] ,
+        [
+            sh:namespace "https://w3id.org/tern/ontologies/org/"^^xsd:anyURI ;
+            sh:prefix "tern-org" ;
+        ] ,
+        [
+            sh:namespace "http://linked.data.gov.au/def/tern-cv/"^^xsd:anyURI ;
+            sh:prefix "cv" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ;
+        ] ,
+        [
+            sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ;
+        ] ;
+.
