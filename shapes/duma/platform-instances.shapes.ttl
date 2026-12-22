@@ -31,6 +31,32 @@ vocab-shapes:PlatformInstance
             sh:path rdf:type ;
         ] ,
         [
+            sh:name "platform type (not a site or flux tower)" ;
+            sh:path tern:platformType ;
+            sh:sparql
+                [
+                    sh:message "Sites and flux towers have their own profiles." ;
+                    sh:prefixes vocab-shapes:platform-instances ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER (?value IN (
+                            cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
+                            cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
+                            cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
+                            cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
+                            cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
+                            cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
+                            cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
+                            cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
+                            cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
+                        ))
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
             sh:maxCount 1 ;
             sh:message "At most 1 tern:hasAttribute: the geodetic datum." ;
             sh:name "attribute" ;
@@ -87,22 +113,9 @@ vocab-shapes:PlatformInstance
             sh:select """
             SELECT ?this
             WHERE {
-                ?this a tern:Platform .
-                FILTER NOT EXISTS { ?this a tern:Site }
-                FILTER NOT EXISTS {
-                    ?this tern:platformType ?type .
-                    FILTER (?type IN (
-                        cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
-                        cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                        cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                        cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                        cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                        cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                        cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                        cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                        cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                    ))
-                }
+                { ?this a tern:Platform }
+                UNION
+                { ?this a tern:Site }
             }
             """ ;
         ] ;
@@ -168,22 +181,9 @@ vocab-shapes:PlatformInstance-Attribute
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
@@ -228,22 +228,9 @@ vocab-shapes:PlatformInstance-AttributeText
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
@@ -308,22 +295,9 @@ vocab-shapes:PlatformInstance-AttributeTextOrIRI
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
@@ -407,22 +381,9 @@ vocab-shapes:PlatformInstance-Point
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
@@ -547,22 +508,9 @@ vocab-shapes:PlatformInstance-Role
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .
@@ -660,22 +608,9 @@ vocab-shapes:PlatformInstance-Value
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd,
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef)* ?owner .

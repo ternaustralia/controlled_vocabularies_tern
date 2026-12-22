@@ -32,6 +32,12 @@ vocab-shapes:FluxTowerInstance
             sh:path tern:ozfluxID ;
         ] ,
         [
+            sh:hasValue cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd ;
+            sh:message "A flux tower's tern:platformType must be flux tower." ;
+            sh:name "platform type (flux towers)" ;
+            sh:path tern:platformType ;
+        ] ,
+        [
             sh:in (
                 tern:Platform
             ) ;
@@ -136,22 +142,9 @@ vocab-shapes:FluxTowerInstance
             sh:select """
             SELECT ?this
             WHERE {
-                ?this a tern:Platform ;
-                    tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                FILTER NOT EXISTS { ?this a tern:Site }
-                FILTER NOT EXISTS {
-                    ?this tern:platformType ?type .
-                    FILTER (?type IN (
-                        cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                        cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                        cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                        cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                        cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                        cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                        cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                        cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                    ))
-                }
+                { ?this a tern:Platform }
+                UNION
+                { ?this a tern:Site }
             }
             """ ;
         ] ;
@@ -217,22 +210,9 @@ vocab-shapes:FluxTowerInstance-Attribute
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -282,22 +262,9 @@ vocab-shapes:FluxTowerInstance-AttributeFrequency
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -347,22 +314,9 @@ vocab-shapes:FluxTowerInstance-AttributeMetres
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -415,22 +369,9 @@ vocab-shapes:FluxTowerInstance-AttributeSonicAzimuth
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -479,22 +420,9 @@ vocab-shapes:FluxTowerInstance-AttributeSonicDistance
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -544,22 +472,9 @@ vocab-shapes:FluxTowerInstance-AttributeText
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -624,22 +539,9 @@ vocab-shapes:FluxTowerInstance-AttributeTextOrIRI
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -699,22 +601,9 @@ vocab-shapes:FluxTowerInstance-AttributeTimeStep
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -798,22 +687,9 @@ vocab-shapes:FluxTowerInstance-Deployment
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -863,22 +739,9 @@ vocab-shapes:FluxTowerInstance-FeatureOfInterest
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -974,22 +837,9 @@ vocab-shapes:FluxTowerInstance-Observation
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1049,22 +899,9 @@ vocab-shapes:FluxTowerInstance-ObservationCanopyHeight
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1121,22 +958,9 @@ vocab-shapes:FluxTowerInstance-ObservationDominantSpecies
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1197,22 +1021,9 @@ vocab-shapes:FluxTowerInstance-ObservationOrganicMatter
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1273,22 +1084,9 @@ vocab-shapes:FluxTowerInstance-ObservationPrecipitation
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1346,22 +1144,9 @@ vocab-shapes:FluxTowerInstance-ObservationSoil
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1422,22 +1207,9 @@ vocab-shapes:FluxTowerInstance-ObservationSoilDensity
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1498,22 +1270,9 @@ vocab-shapes:FluxTowerInstance-ObservationTemperature
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1579,22 +1338,9 @@ vocab-shapes:FluxTowerInstance-ObservationTemperatureRange
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1669,22 +1415,9 @@ vocab-shapes:FluxTowerInstance-ObservationVegetationType
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1755,22 +1488,9 @@ vocab-shapes:FluxTowerInstance-Point
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1895,22 +1615,9 @@ vocab-shapes:FluxTowerInstance-Role
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -1969,22 +1676,9 @@ vocab-shapes:FluxTowerInstance-Sensor
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .
@@ -2083,22 +1777,9 @@ vocab-shapes:FluxTowerInstance-Value
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Platform ;
-                            tern:platformType cv:f27edca5-cdf1-48e9-9d00-b40c356d5fcd .
-                        FILTER NOT EXISTS { ?record a tern:Site }
-                        FILTER NOT EXISTS {
-                            ?record tern:platformType ?type .
-                            FILTER (?type IN (
-                                cv:0ee29616-6dcc-4c1c-b28d-d46d0e7b96d6, cv:233b7244-4b1f-494e-b07b-3057260184d5,
-                                cv:27859180-8b77-4e64-9d2d-f23b2c3528b2, cv:324507fd-d313-46bb-9a29-668363b74702,
-                                cv:7a417346-cdd5-4c7e-a023-7da60ad6eeab, cv:7d1df0d4-2ead-4592-9103-0ef597ce3ebe,
-                                cv:87a54bb3-a558-4bec-b716-72e5f64c3c96, cv:902fdc69-40cb-4a74-81f7-453dad99790f,
-                                cv:a5f14ca1-bdd6-4bce-950d-4bc4aec135a0, cv:b597d380-048f-478e-8237-0b86c860211e,
-                                cv:b883322b-58ed-4a71-b518-bc0d6b4cc1f4, cv:c4e56c21-5ea7-4990-a226-b53e99df32ef,
-                                cv:cbc05e07-77a8-4423-9e80-e303b8590750, cv:f23e2dc0-60a2-4c9e-9e9c-09d2fb2c1f9b,
-                                cv:fd410b06-b19b-48fb-aba5-ddc4c473f70a
-                            ))
-                        }
+                        { ?record a tern:Platform }
+                        UNION
+                        { ?record a tern:Site }
                     }
                 }
                 ?record (geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern-org:hasRef|tern:hasObservation|sosa:hasResult|sosa:hasFeatureOfInterest|sosa:hosts|^ssn:deployedOnPlatform)* ?owner .

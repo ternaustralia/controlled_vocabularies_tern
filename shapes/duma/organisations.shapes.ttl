@@ -106,7 +106,6 @@ vocab-shapes:OrganisationInstance
             SELECT ?this
             WHERE {
                 ?this a sdo:Organization .
-                FILTER NOT EXISTS { ?this a sdo:Project }
             }
             """ ;
         ] ;
@@ -201,7 +200,6 @@ vocab-shapes:OrganisationInstance-Address
                     SELECT ?record
                     WHERE {
                         ?record a sdo:Organization .
-                        FILTER NOT EXISTS { ?record a sdo:Project }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
@@ -267,7 +265,6 @@ vocab-shapes:OrganisationInstance-ChangeEvent
                     SELECT ?record
                     WHERE {
                         ?record a sdo:Organization .
-                        FILTER NOT EXISTS { ?record a sdo:Project }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
@@ -393,7 +390,6 @@ vocab-shapes:OrganisationInstance-Role
                     SELECT ?record
                     WHERE {
                         ?record a sdo:Organization .
-                        FILTER NOT EXISTS { ?record a sdo:Project }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
@@ -457,7 +453,6 @@ vocab-shapes:OrganisationInstance-Site
                     SELECT ?record
                     WHERE {
                         ?record a sdo:Organization .
-                        FILTER NOT EXISTS { ?record a sdo:Project }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .

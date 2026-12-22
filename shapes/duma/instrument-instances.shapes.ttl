@@ -23,7 +23,23 @@ vocab-shapes:InstrumentInstance
     rdfs:label "Instrument instance (general)" ;
     rdfs:comment "Any instrument that isn't a phenocam or a flux tower's own sensor, such as an acoustic recorder or a satellite instrument." ;
     sh:closed true ;
-    sh:property
+    sh:property 
+        [
+            sh:name "instrument type (not a phenocam)" ;
+            sh:path tern:systemType ;
+            sh:sparql
+                [
+                    sh:message "Phenocams have their own profile." ;
+                    sh:prefixes vocab-shapes:instrument-instances ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        ?value skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                    }
+                    """ ;
+                ] ;
+        ] ,
         vocab-shapes:InstrumentInstance-altLabel ,
         vocab-shapes:InstrumentInstance-contactPoint ,
         vocab-shapes:InstrumentInstance-created ,
@@ -64,7 +80,6 @@ vocab-shapes:InstrumentInstance
             SELECT ?this
             WHERE {
                 ?this a tern:Sensor .
-                FILTER NOT EXISTS { ?this tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                 FILTER NOT EXISTS {
                     ?platform sosa:hosts ?this .
                     FILTER (STR(?this) = CONCAT(STR(?platform), "/sensor"))
@@ -135,7 +150,6 @@ vocab-shapes:InstrumentInstance-Attribute
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -186,7 +200,6 @@ vocab-shapes:InstrumentInstance-AttributeDatum
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -307,7 +320,6 @@ vocab-shapes:InstrumentInstance-Calibration
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -375,7 +387,6 @@ vocab-shapes:InstrumentInstance-CalibrationResult
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -473,7 +484,6 @@ vocab-shapes:InstrumentInstance-ChangeEvent
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -598,7 +608,6 @@ vocab-shapes:InstrumentInstance-Deployment
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -646,7 +655,6 @@ vocab-shapes:InstrumentInstance-DeploymentAttributes
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -721,7 +729,6 @@ vocab-shapes:InstrumentInstance-Point
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))
@@ -824,7 +831,6 @@ vocab-shapes:InstrumentInstance-Value
                     SELECT ?record
                     WHERE {
                         ?record a tern:Sensor .
-                        FILTER NOT EXISTS { ?record tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
                         FILTER NOT EXISTS {
                             ?platform sosa:hosts ?record .
                             FILTER (STR(?record) = CONCAT(STR(?platform), "/sensor"))

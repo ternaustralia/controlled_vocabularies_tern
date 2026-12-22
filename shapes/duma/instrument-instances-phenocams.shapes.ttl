@@ -44,6 +44,22 @@ vocab-shapes:PhenocamInstance
             sh:path ssn:hasDeployment ;
         ] ,
         [
+            sh:name "instrument type (phenocams)" ;
+            sh:path tern:systemType ;
+            sh:sparql
+                [
+                    sh:message "A phenocam's tern:systemType must be Phenocamera or narrower." ;
+                    sh:prefixes vocab-shapes:instrument-instances-phenocams ;
+                    sh:select """
+                    SELECT $this ?value
+                    WHERE {
+                        $this $PATH ?value .
+                        FILTER NOT EXISTS { ?value skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 }
+                    }
+                    """ ;
+                ] ;
+        ] ,
+        [
             sh:message "A phenocam needs 1 tern:dateCommissioned." ;
             sh:minCount 1 ;
             sh:name "date commissioned (phenocams)" ;
@@ -100,8 +116,7 @@ vocab-shapes:PhenocamInstance
             sh:select """
             SELECT ?this
             WHERE {
-                ?this a tern:Sensor ;
-                    tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                ?this a tern:Sensor .
             }
             """ ;
         ] ;
@@ -167,8 +182,7 @@ vocab-shapes:PhenocamInstance-Attribute
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -231,8 +245,7 @@ vocab-shapes:PhenocamInstance-AttributeCategorical
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -295,8 +308,7 @@ vocab-shapes:PhenocamInstance-AttributeClockTime
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -346,8 +358,7 @@ vocab-shapes:PhenocamInstance-AttributeDate
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -394,8 +405,7 @@ vocab-shapes:PhenocamInstance-AttributeDatum
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -455,8 +465,7 @@ vocab-shapes:PhenocamInstance-AttributeHeading
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -515,8 +524,7 @@ vocab-shapes:PhenocamInstance-AttributeInterval
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -575,8 +583,7 @@ vocab-shapes:PhenocamInstance-AttributeMetres
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -640,8 +647,7 @@ vocab-shapes:PhenocamInstance-AttributePercent
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -700,8 +706,7 @@ vocab-shapes:PhenocamInstance-AttributeResolution
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -747,8 +752,7 @@ vocab-shapes:PhenocamInstance-AttributeText
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -813,8 +817,7 @@ vocab-shapes:PhenocamInstance-AttributeTilt
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -869,8 +872,7 @@ vocab-shapes:PhenocamInstance-AttributeTimeZone
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -986,8 +988,7 @@ vocab-shapes:PhenocamInstance-Calibration
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -1050,8 +1051,7 @@ vocab-shapes:PhenocamInstance-CalibrationResult
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -1144,8 +1144,7 @@ vocab-shapes:PhenocamInstance-ChangeEvent
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -1265,8 +1264,7 @@ vocab-shapes:PhenocamInstance-Deployment
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -1428,8 +1426,7 @@ vocab-shapes:PhenocamInstance-PhenocamDeployment
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -1475,8 +1472,7 @@ vocab-shapes:PhenocamInstance-PhenocamDeploymentRecommended
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -1546,8 +1542,7 @@ vocab-shapes:PhenocamInstance-Point
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .
@@ -1645,8 +1640,7 @@ vocab-shapes:PhenocamInstance-Value
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a tern:Sensor ;
-                            tern:systemType/skos:broader* cv:a557c1f3-dce7-4575-a28b-6e4890328fa3 .
+                        ?record a tern:Sensor .
                     }
                 }
                 ?record (ssn:hasDeployment|geo:hasGeometry|tern:hasAttribute|tern:hasValue|tern:hasCalibration|tern:calibrationReferenceResult|tern:calibrationActualResult|tern:calibrationOffset|tern:hasChangeEvent)* ?owner .

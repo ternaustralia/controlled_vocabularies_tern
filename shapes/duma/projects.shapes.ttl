@@ -81,7 +81,9 @@ vocab-shapes:ProjectInstance
             sh:select """
             SELECT ?this
             WHERE {
-                ?this a sdo:Project .
+                { ?this a sdo:Project }
+                UNION
+                { ?this a sdo:Organization }
             }
             """ ;
         ] ;
@@ -175,7 +177,9 @@ vocab-shapes:ProjectInstance-Address
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a sdo:Project .
+                        { ?record a sdo:Project }
+                        UNION
+                        { ?record a sdo:Organization }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
@@ -240,7 +244,9 @@ vocab-shapes:ProjectInstance-ChangeEvent
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a sdo:Project .
+                        { ?record a sdo:Project }
+                        UNION
+                        { ?record a sdo:Organization }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
@@ -365,7 +371,9 @@ vocab-shapes:ProjectInstance-Role
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a sdo:Project .
+                        { ?record a sdo:Project }
+                        UNION
+                        { ?record a sdo:Organization }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
@@ -428,7 +436,9 @@ vocab-shapes:ProjectInstance-Site
                 {
                     SELECT ?record
                     WHERE {
-                        ?record a sdo:Project .
+                        { ?record a sdo:Project }
+                        UNION
+                        { ?record a sdo:Organization }
                     }
                 }
                 ?record (org:hasSite|org:hasPrimarySite|org:siteAddress|org:changedBy|org:resultedFrom|tern-org:hasRef)* ?owner .
