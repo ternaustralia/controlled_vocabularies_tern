@@ -1951,9 +1951,9 @@ vocab-shapes:PhenocamInstance-serialNumber
 
 vocab-shapes:PhenocamInstance-source
     a sh:PropertyShape ;
-    sh:message "dcterms:source must be an IRI." ;
+    sh:message "dcterms:source must be text or an xsd:anyURI." ;
     sh:name "source" ;
-    sh:nodeKind sh:IRI ;
+    sh:nodeKind sh:Literal ;
     sh:path dcterms:source ;
 .
 

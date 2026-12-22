@@ -36,13 +36,6 @@ vocab-shapes:InstrumentType
             sh:path skos:exactMatch ;
         ] ,
         [
-            sh:message "At least 1 dcterms:source, as an IRI or text." ;
-            sh:minCount 1 ;
-            sh:name "source" ;
-            sh:nodeKind sh:IRIOrLiteral ;
-            sh:path dcterms:source ;
-        ] ,
-        [
             sh:class skos:ConceptScheme ;
             sh:hasValue <http://linked.data.gov.au/def/tern-cv/a3088b5c-622d-4e25-8a75-4c4961b0dfe8> ;
             sh:message "skos:inScheme must include the instrument types scheme, and each value must be a skos:ConceptScheme." ;
@@ -114,6 +107,13 @@ vocab-shapes:InstrumentType
             sh:path skos:hiddenLabel ;
         ] ,
         [
+            sh:message "At least 1 dcterms:source, as text or an xsd:anyURI." ;
+            sh:minCount 1 ;
+            sh:name "source" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:source ;
+        ] ,
+        [
             sh:class skos:Concept ;
             sh:message "skos:related must be a skos:Concept." ;
             sh:name "related" ;
@@ -141,12 +141,6 @@ vocab-shapes:InstrumentType
             sh:path dcterms:modified ;
         ] ,
         [
-            sh:message "rdfs:seeAlso must be an IRI." ;
-            sh:name "see also" ;
-            sh:nodeKind sh:IRI ;
-            sh:path rdfs:seeAlso ;
-        ] ,
-        [
             sh:class skos:Concept ;
             sh:message "skos:narrower must be a skos:Concept." ;
             sh:name "narrower" ;
@@ -164,6 +158,12 @@ vocab-shapes:InstrumentType
             sh:name "note" ;
             sh:nodeKind sh:Literal ;
             sh:path skos:note ;
+        ] ,
+        [
+            sh:datatype xsd:anyURI ;
+            sh:message "rdfs:seeAlso must be an xsd:anyURI." ;
+            sh:name "see also" ;
+            sh:path rdfs:seeAlso ;
         ] ;
     sh:sparql 
         [

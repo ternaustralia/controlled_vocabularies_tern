@@ -659,19 +659,19 @@ vocab-shapes:OrganisationInstance-resultedFrom
 
 vocab-shapes:OrganisationInstance-rorID
     a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
     sh:maxCount 1 ;
-    sh:message "At most 1 tern-org:rorID: an IRI like https://ror.org/00rqy9422." ;
+    sh:message "At most 1 tern-org:rorID: an xsd:anyURI like https://ror.org/00rqy9422." ;
     sh:name "ROR ID" ;
-    sh:nodeKind sh:IRI ;
     sh:path tern-org:rorID ;
     sh:pattern "^https://ror\\.org/0[a-z0-9]{6}[0-9]{2}$" ;
 .
 
 vocab-shapes:OrganisationInstance-sameAs
     a sh:PropertyShape ;
-    sh:message "schema:sameAs must be an IRI." ;
+    sh:datatype xsd:anyURI ;
+    sh:message "schema:sameAs must be an xsd:anyURI." ;
     sh:name "same as" ;
-    sh:nodeKind sh:IRI ;
     sh:path sdo:sameAs ;
 .
 
@@ -703,9 +703,9 @@ vocab-shapes:OrganisationInstance-telephone
 
 vocab-shapes:OrganisationInstance-url
     a sh:PropertyShape ;
-    sh:message "schema:url must be an IRI." ;
+    sh:datatype xsd:anyURI ;
+    sh:message "schema:url must be an xsd:anyURI." ;
     sh:name "website" ;
-    sh:nodeKind sh:IRI ;
     sh:path sdo:url ;
 .
 

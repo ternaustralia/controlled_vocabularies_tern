@@ -49,10 +49,10 @@ vocab-shapes:ProjectInstance
             sh:path sdo:funder ;
         ] ,
         [
+            sh:datatype xsd:anyURI ;
             sh:maxCount 1 ;
-            sh:message "At most 1 tern-org:raidID: an IRI like https://raid.org/10.26259/0e59e9a5." ;
+            sh:message "At most 1 tern-org:raidID: an xsd:anyURI like https://raid.org/10.26259/0e59e9a5." ;
             sh:name "RAiD" ;
-            sh:nodeKind sh:IRI ;
             sh:path tern-org:raidID ;
             sh:pattern "^https://raid\\.org/10\\.[0-9]+/[^/\\s]+$" ;
         ] ,
@@ -653,19 +653,19 @@ vocab-shapes:ProjectInstance-resultedFrom
 
 vocab-shapes:ProjectInstance-rorID
     a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
     sh:maxCount 1 ;
-    sh:message "At most 1 tern-org:rorID: an IRI like https://ror.org/00rqy9422." ;
+    sh:message "At most 1 tern-org:rorID: an xsd:anyURI like https://ror.org/00rqy9422." ;
     sh:name "ROR ID" ;
-    sh:nodeKind sh:IRI ;
     sh:path tern-org:rorID ;
     sh:pattern "^https://ror\\.org/0[a-z0-9]{6}[0-9]{2}$" ;
 .
 
 vocab-shapes:ProjectInstance-sameAs
     a sh:PropertyShape ;
-    sh:message "schema:sameAs must be an IRI." ;
+    sh:datatype xsd:anyURI ;
+    sh:message "schema:sameAs must be an xsd:anyURI." ;
     sh:name "same as" ;
-    sh:nodeKind sh:IRI ;
     sh:path sdo:sameAs ;
 .
 
@@ -697,9 +697,9 @@ vocab-shapes:ProjectInstance-telephone
 
 vocab-shapes:ProjectInstance-url
     a sh:PropertyShape ;
-    sh:message "schema:url must be an IRI." ;
+    sh:datatype xsd:anyURI ;
+    sh:message "schema:url must be an xsd:anyURI." ;
     sh:name "website" ;
-    sh:nodeKind sh:IRI ;
     sh:path sdo:url ;
 .
 

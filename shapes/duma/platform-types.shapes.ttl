@@ -39,12 +39,6 @@ vocab-shapes:PlatformType
             sh:path dcterms:description ;
         ] ,
         [
-            sh:message "dcterms:source must be an IRI or text." ;
-            sh:name "source" ;
-            sh:nodeKind sh:IRIOrLiteral ;
-            sh:path dcterms:source ;
-        ] ,
-        [
             sh:datatype xsd:dateTime ;
             sh:maxCount 1 ;
             sh:message "At most 1 dcterms:created, as xsd:dateTime." ;
@@ -85,6 +79,12 @@ vocab-shapes:PlatformType
             sh:name "top concept of" ;
             sh:nodeKind sh:IRI ;
             sh:path skos:topConceptOf ;
+        ] ,
+        [
+            sh:message "dcterms:source must be text or an xsd:anyURI." ;
+            sh:name "source" ;
+            sh:nodeKind sh:Literal ;
+            sh:path dcterms:source ;
         ] ,
         [
             sh:datatype xsd:boolean ;

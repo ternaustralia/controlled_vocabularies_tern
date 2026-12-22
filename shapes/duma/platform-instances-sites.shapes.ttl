@@ -162,11 +162,11 @@ vocab-shapes:SiteInstance
                 ] ;
         ] ,
         [
+            sh:datatype xsd:anyURI ;
             sh:maxCount 1 ;
-            sh:message "At most 1 rdfs:seeAlso, as an IRI." ;
-            sh:name "supersite URL" ;
-            sh:nodeKind sh:IRI ;
-            sh:path rdfs:seeAlso ;
+            sh:message "At most 1 schema:sameAs, as an xsd:anyURI." ;
+            sh:name "DEIMS ID" ;
+            sh:path sdo:sameAs ;
         ] ,
         [
             sh:datatype xsd:decimal ;
@@ -184,11 +184,11 @@ vocab-shapes:SiteInstance
             sh:path tern:polygon ;
         ] ,
         [
+            sh:datatype xsd:anyURI ;
             sh:maxCount 1 ;
-            sh:message "At most 1 schema:sameAs, as an IRI." ;
-            sh:name "DEIMS ID" ;
-            sh:nodeKind sh:IRI ;
-            sh:path sdo:sameAs ;
+            sh:message "At most 1 rdfs:seeAlso, as an xsd:anyURI." ;
+            sh:name "supersite URL" ;
+            sh:path rdfs:seeAlso ;
         ] ,
         [
             sh:class sdo:Organization ;

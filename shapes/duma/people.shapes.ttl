@@ -24,12 +24,6 @@ vocab-shapes:Person
             sh:severity sh:Warning ;
         ] ,
         [
-            sh:message "schema:url must be an IRI." ;
-            sh:name "website" ;
-            sh:nodeKind sh:IRI ;
-            sh:path sdo:url ;
-        ] ,
-        [
             sh:class org:Site ;
             sh:message "org:basedAt must be an org:Site." ;
             sh:name "based at" ;
@@ -52,6 +46,12 @@ vocab-shapes:Person
             sh:name "honorific prefix" ;
             sh:nodeKind sh:Literal ;
             sh:path sdo:honorificPrefix ;
+        ] ,
+        [
+            sh:datatype xsd:anyURI ;
+            sh:message "schema:url must be an xsd:anyURI." ;
+            sh:name "website" ;
+            sh:path sdo:url ;
         ] ,
         [
             sh:maxCount 1 ;
@@ -85,18 +85,18 @@ vocab-shapes:Person
         ] ,
         [
             sh:maxCount 1 ;
-            sh:message "At most 1 tern-org:orcID: an IRI like https://orcid.org/0000-0002-1825-0097." ;
-            sh:name "ORCID" ;
-            sh:nodeKind sh:IRI ;
-            sh:path tern-org:orcID ;
-            sh:pattern "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$" ;
-        ] ,
-        [
-            sh:maxCount 1 ;
             sh:message "At most 1 schema:description, as text." ;
             sh:name "description" ;
             sh:nodeKind sh:Literal ;
             sh:path sdo:description ;
+        ] ,
+        [
+            sh:datatype xsd:anyURI ;
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-org:orcID: an xsd:anyURI like https://orcid.org/0000-0002-1825-0097." ;
+            sh:name "ORCID" ;
+            sh:path tern-org:orcID ;
+            sh:pattern "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$" ;
         ] ,
         [
             sh:message "schema:telephone must be E.164 text, e.g. +61733461234." ;
@@ -121,9 +121,9 @@ vocab-shapes:Person
             sh:path sdo:givenName ;
         ] ,
         [
-            sh:message "schema:sameAs must be an IRI." ;
+            sh:datatype xsd:anyURI ;
+            sh:message "schema:sameAs must be an xsd:anyURI." ;
             sh:name "same as" ;
-            sh:nodeKind sh:IRI ;
             sh:path sdo:sameAs ;
         ] ,
         [
