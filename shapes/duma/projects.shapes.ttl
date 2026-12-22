@@ -48,6 +48,14 @@ vocab-shapes:ProjectInstance
             sh:name "funder" ;
             sh:path sdo:funder ;
         ] ,
+        [
+            sh:maxCount 1 ;
+            sh:message "At most 1 tern-org:raidID: an IRI like https://raid.org/10.26259/0e59e9a5." ;
+            sh:name "RAiD" ;
+            sh:nodeKind sh:IRI ;
+            sh:path tern-org:raidID ;
+            sh:pattern "^https://raid\\.org/10\\.[0-9]+/[^/\\s]+$" ;
+        ] ,
         vocab-shapes:ProjectInstance-agorID ,
         vocab-shapes:ProjectInstance-alternateName ,
         vocab-shapes:ProjectInstance-changedBy ,
